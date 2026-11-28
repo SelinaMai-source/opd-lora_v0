@@ -1,0 +1,8 @@
+POT==0.9.6.post1
+nltk==3.9.2
+scikit-learn==1.7.2
+sentence-transformers==3.4.1
+scipy==1.15.3
+joblib==1.5.2
+threadpoolctl==3.6.0
+click==8.3.0

@@ -1,0 +1,22 @@
+[
+  {
+    "reproduction_candidate": "legacy_reproduction_v0_sft_instrdialog_format_normalize",
+    "reproduction_of": "v0_sft_instrdialog",
+    "stream": "instrdialog",
+    "source_rows": ["T03-R003", "T04-R001"],
+    "status": "blocked",
+    "known_commit": "a6dc1e6b43662af9d8e99e2188b1d3944664e83b",
+    "reason": "The original training was from a dirty worktree with changes to the trainer, formatter, model and LoRA code. The diff and dataset hash were not captured. The stage prediction dumps were capped and the complete formatted evaluation diagonal is absent.",
+    "evidence": "Legacy Git v1, results/runs/v0_sft_instrdialog/run_manifest.json, config_snapshot.yaml and eval_debug"
+  },
+  {
+    "reproduction_candidate": "legacy_reproduction_v0_sft_instrdialogpp_format_normalize",
+    "reproduction_of": "v0_sft_instrdialogpp",
+    "stream": "instrdialogpp",
+    "source_rows": ["T03-R004", "T04-R002"],
+    "status": "blocked",
+    "known_commit": "a6dc1e6b43662af9d8e99e2188b1d3944664e83b",
+    "reason": "The original training was from a dirty worktree with changes to the trainer, formatter, model and LoRA code. The diff and dataset hash were not captured. The stage prediction dumps were capped and the complete formatted evaluation diagonal is absent.",
+    "evidence": "Legacy Git v1, results/runs/v0_sft_instrdialogpp/run_manifest.json, config_snapshot.yaml and eval_debug"
+  }
+]

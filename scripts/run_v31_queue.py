@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import signal
 import sys
 from datetime import datetime, timezone
 from importlib.metadata import version
@@ -15,6 +16,7 @@ from importlib.metadata import version
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+STOP_AFTER_RUN = False
 MANIFEST = ROOT / "experiments/v3_1/manifest.json"
 
 
@@ -77,9 +79,15 @@ def validate_result(entry, attempt):
         values = json.loads((folder / "eval_metrics.json").read_text())
         if sorted(row["segment_id"] for row in values["extra"]["per_segment_accuracy"]) != list(range(stage + 1)):
             raise ValueError(f"Incomplete stage matrix at {stage}")
-        if not (folder / "train_metrics.json").is_file():
-            raise ValueError(f"Missing training metrics at {stage}")
+        training = json.loads((folder / "train_metrics.json").read_text())
+        if training.get("batches", 0) <= 0:
+            raise ValueError(f"No effective optimizer steps recorded at stage {stage}")
     return run
+
+
+def request_stop(_signal, _frame):
+    global STOP_AFTER_RUN
+    STOP_AFTER_RUN = True
 
 
 def run():
@@ -88,6 +96,7 @@ def run():
     parser.add_argument("--run-id")
     parser.add_argument("--resume", action="store_true", help="Start a new attempt, resuming a compatible stage checkpoint")
     args = parser.parse_args()
+    signal.signal(signal.SIGUSR1, request_stop)
     root = Path(os.environ["OPD_RUN_ROOT"]).resolve()
     data_root = Path(os.environ["OPD_DATA_ROOT"]).resolve(strict=True)
     model_root = Path(os.environ["OPD_MODEL_ROOT"]).resolve(strict=True)
@@ -116,11 +125,30 @@ def execute(root, data_root, model_root, args):
     if not model_files or not any(name.endswith(".safetensors") for name in model_files):
         raise ValueError("The registered run requires the local unquantized safetensors model")
     atomic_json(root / "caches/model_files.json", model_files)
+    if args.stage == "2" and any(statuses[entry["run_id"]]["status"] in {"planned", "running"}
+                                  for entry in manifest if entry["stage"] == 1):
+        raise RuntimeError("Finish the initial phase-one queue before starting phase two")
     for entry in sorted(manifest, key=lambda item: (item["stage"], item["experiment_group"].endswith("extension"))):
+        if STOP_AFTER_RUN:
+            break
         run_id = entry["run_id"]
         if args.run_id and args.run_id != run_id or args.stage != "all" and int(args.stage) != entry["stage"]:
             continue
         status = statuses[run_id]
+        if status["status"] == "running" and status["attempts"] and args.resume:
+            previous = status["attempts"][-1]
+            try:
+                completed = validate_result(entry, Path(previous["attempt_dir"]))
+            except (OSError, KeyError, ValueError, TypeError):
+                pid = previous.get("pid")
+                if pid:
+                    stat = Path(f"/proc/{pid}/stat")
+                    if stat.is_file() and stat.read_text().rsplit(")", 1)[1].split()[0] != "Z":
+                        raise RuntimeError(f"Previous training process is still live: {pid}")
+            else:
+                status.update(status="completed", result_dir=str(completed))
+                previous.update(end_time=now(), recovered_completion=True)
+                atomic_json(statuses_path, statuses)
         if status["status"] == "completed" or status["status"] in {"failed", "blocked", "running"} and not args.resume:
             continue
         config_file = ROOT / entry["config"]
@@ -134,57 +162,72 @@ def execute(root, data_root, model_root, args):
             raise RuntimeError(f"Checkpoint has no recorded execution provenance: {checkpoint}")
         exec_sha = status["attempts"][-1]["git_sha"] if checkpoint.is_file() else sha
         checkout = revision_checkout(root, exec_sha)
-        attempt = root / "runs" / run_id / "attempts" / f"{len(status['attempts'])+1:03d}"
-        attempt.mkdir(parents=True)
-        cfg["paths"]["results_dir"] = str(attempt)
-        cfg["paths"]["processed_stream_dir"] = str(dataset.parent)
-        cfg["model"]["hf_model_name_or_path"] = str(model_root)
-        cfg["output"]["v31_checkpoint"] = str(checkpoint)
-        identity = {**entry, "git_sha": exec_sha, "model_sha256": model_id, "data_sha256": data_id}
-        cfg["v31"]["model_identity"] = model_id
-        cfg["v31"]["execution_identity"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-        compiled = attempt / "effective_config.yaml"
-        compiled.write_text(yaml.safe_dump(cfg, sort_keys=True))
-        env = os.environ.copy()
-        env.update(PYTHONHASHSEED=str(entry["seed"]), PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1")
-        env["PYTHONPATH"] = str(checkout)
-        if cfg["v31"]["policy"] == "inscl":
-            env["PYTHONPATH"] += os.pathsep + str(root / "caches/inscl_deps")
-            env["NLTK_DATA"] = str(root / "caches/nltk_data")
-            env["HF_HOME"] = str(root / "caches/phrase_bert_hf")
-            env["HF_HUB_OFFLINE"] = "1"
-        command = [sys.executable, "-m", "core.trainer", "--config", str(compiled)]
-        record = {
-            **identity, "attempt_dir": str(attempt), "start_time": now(), "command": command,
-            "effective_config_sha256": sha256(compiled), "resumed_checkpoint": checkpoint.is_file(),
-            "python_hash_seed": env["PYTHONHASHSEED"],
-            "packages": {x: version(x) for x in ("torch", "transformers", "peft", "numpy", "PyYAML")},
-        }
-        status["attempts"].append(record)
-        status["status"] = "running"
-        atomic_json(statuses_path, statuses)
-        print(f"{now()} starting {run_id}, attempt {attempt.name}", flush=True)
-        with (attempt / "console.log").open("w") as console:
-            process = subprocess.Popen(command, cwd=checkout, stdout=console, stderr=subprocess.STDOUT, env=env)
-            record["pid"] = process.pid
+        gradient_checkpointing = bool(
+            status["attempts"] and (
+                status["attempts"][-1].get("oom") or status["attempts"][-1].get("gradient_checkpointing")
+            )
+        )
+        while True:
+            attempt = root / "runs" / run_id / "attempts" / f"{len(status['attempts'])+1:03d}"
+            attempt.mkdir(parents=True)
+            cfg["paths"]["results_dir"] = str(attempt)
+            cfg["paths"]["processed_stream_dir"] = str(dataset.parent)
+            cfg["model"]["hf_model_name_or_path"] = str(model_root)
+            cfg["output"]["v31_checkpoint"] = str(checkpoint)
+            cfg["v31"]["gradient_checkpointing"] = gradient_checkpointing
+            identity = {**entry, "git_sha": exec_sha, "model_sha256": model_id, "data_sha256": data_id}
+            cfg["v31"]["model_identity"] = model_id
+            cfg["v31"]["execution_identity"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+            compiled = attempt / "effective_config.yaml"
+            compiled.write_text(yaml.safe_dump(cfg, sort_keys=True))
+            env = os.environ.copy()
+            env.update(PYTHONHASHSEED=str(entry["seed"]), PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1")
+            env["PYTHONPATH"] = str(checkout)
+            if cfg["v31"]["policy"] == "inscl":
+                env["PYTHONPATH"] += os.pathsep + str(root / "caches/inscl_deps")
+                env["NLTK_DATA"] = str(root / "caches/nltk_data")
+                env["HF_HOME"] = str(root / "caches/phrase_bert_hf")
+                env["HF_HUB_OFFLINE"] = "1"
+            command = [sys.executable, "-m", "core.trainer", "--config", str(compiled)]
+            record = {
+                **identity, "attempt_dir": str(attempt), "start_time": now(), "command": command,
+                "effective_config_sha256": sha256(compiled), "resumed_checkpoint": checkpoint.is_file(),
+                "python_hash_seed": env["PYTHONHASHSEED"], "gradient_checkpointing": gradient_checkpointing,
+                "packages": {x: version(x) for x in ("torch", "transformers", "peft", "numpy", "PyYAML")},
+            }
+            status["attempts"].append(record)
+            status["status"] = "running"
             atomic_json(statuses_path, statuses)
-            ret = process.wait()
-        record.update(end_time=now(), exit_code=ret)
-        try:
-            if ret:
-                lines = (attempt / "console.log").read_text(errors="replace").splitlines()
-                last = next((line[:1600] for line in reversed(lines) if "Error:" in line), f"exit {ret}")
-                raise RuntimeError(last)
-            status["result_dir"] = str(validate_result(entry, attempt))
-        except (OSError, KeyError, TypeError, ValueError, RuntimeError) as exc:
-            error = str(exc)
-            status.update(status="blocked" if "InsCL tag validation" in error or "ModuleNotFoundError" in error
-                          or "LookupError:" in error else "failed", reason=error)
-        else:
-            status["status"] = "completed"
-            status.pop("reason", None)
-        atomic_json(statuses_path, statuses)
-        print(f"{now()} {run_id}: {status['status']}", flush=True)
+            print(f"{now()} starting {run_id}, attempt {attempt.name}", flush=True)
+            with (attempt / "console.log").open("w") as console:
+                process = subprocess.Popen(command, cwd=checkout, stdout=console, stderr=subprocess.STDOUT, env=env)
+                record["pid"] = process.pid
+                atomic_json(statuses_path, statuses)
+                ret = process.wait()
+            record.update(end_time=now(), exit_code=ret)
+            try:
+                if ret:
+                    with (attempt / "console.log").open("rb") as log:
+                        log.seek(max(0, log.seek(0, os.SEEK_END) - 64 * 1024))
+                        lines = log.read().decode(errors="replace").splitlines()
+                    last = next((line[:1600] for line in reversed(lines) if "Error:" in line), f"exit {ret}")
+                    raise RuntimeError(last)
+                status["result_dir"] = str(validate_result(entry, attempt))
+            except (OSError, KeyError, TypeError, ValueError, RuntimeError) as exc:
+                error = str(exc)
+                record["oom"] = "out of memory" in error.lower()
+                status.update(status="blocked" if "InsCL tag validation" in error or "ModuleNotFoundError" in error
+                              or "LookupError:" in error else "failed", reason=error)
+            else:
+                status["status"] = "completed"
+                status.pop("reason", None)
+            atomic_json(statuses_path, statuses)
+            print(f"{now()} {run_id}: {status['status']}", flush=True)
+            if not record.get("oom") or gradient_checkpointing or STOP_AFTER_RUN:
+                break
+            gradient_checkpointing = True
+            print(f"{now()} retrying {run_id} with non-reentrant gradient checkpointing", flush=True)
+
 
 
 if __name__ == "__main__":

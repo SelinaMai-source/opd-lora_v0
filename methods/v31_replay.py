@@ -60,8 +60,9 @@ class V31Replay(CeOpsdReplayMethod):
         distinct_picks = len(picks)
         if self.fixed and picks and len(picks) < n_history:
             picks += self.stage_rng(sid, "shortfall").choices(picks, k=n_history - len(picks))
-        if len(picks) != n_history:
-            raise RuntimeError(f"Replay presentation mismatch at stage {sid}: {len(picks)} != {n_history}")
+        expected_history = min(n_history, len(history)) if self.policy == "perturb" else n_history
+        if len(picks) != expected_history:
+            raise RuntimeError(f"Replay presentation mismatch at stage {sid}: {len(picks)} != {expected_history}")
 
         replacement_target = half_up(len(picks) * self.protocol["perturbation"])
         replaced = 0
@@ -105,7 +106,7 @@ class V31Replay(CeOpsdReplayMethod):
             replay_unique_shortage=max(0, n_history - distinct_picks),
             replacement_target=replacement_target, replacement_actual=replaced,
             replacement_fraction=replaced / len(picks) if picks else 0.0,
-            presentations=n_current + n_history,
+            presentations=n_current + len(picks),
         )
         if self.fixed:
             # Keep the relative order of current presentations fixed across selectors.

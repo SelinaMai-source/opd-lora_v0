@@ -139,6 +139,9 @@ def main() -> None:
         backbone = build_backbone(cfg.get("model", {}), mode=mode, seed=seed, debug_loading=debug_loading)
         print("Calling build_lora_wrapper...", file=sys.stderr)
         lora = build_lora_wrapper(backbone, cfg.get("lora", {}))
+        if cfg.get("v31", {}).get("gradient_checkpointing"):
+            backbone.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            logger.log("Enabled non-reentrant gradient checkpointing for this attempt")
         print("Done build_lora_wrapper.", file=sys.stderr)
         logger.log(f"LoRA: {json.dumps(_summarize_lora_info(lora), ensure_ascii=False)}")
 

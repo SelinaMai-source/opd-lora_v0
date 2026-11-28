@@ -1,0 +1,19 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Existing corrected results.}
+The released v3c report contains 36 run-level entries at display precision. Those entries provide context for the follow-up. On InstrDialog, the released three-seed mean accuracy for PGDR+OPSD is 0.388 versus 0.382 for Random+OPSD, while the mean forgetting is 0.061 versus 0.059. On InstrDialog++, PGDR+OPSD has lower reported accuracy (0.408 versus 0.428) and higher forgetting (0.109 versus 0.085). In the shorter stream the reported forgetting decreases when OPSD is added to either Random (0.087 to 0.059) or PGDR (0.080 to 0.061). Under PGDR on the longer stream it rises (0.102 to 0.109). These are descriptive comparisons of released rounded results. Their original stage artifacts are needed for a common full-precision analysis of task acquisition and backward transfer.
+
+\paragraph{Historical replay and complementary selection.}
+The matched no-replay controls test whether additional presentations are more effective when allocated to historical examples or to current fit examples. The Related-only and Degraded-only controls test how allocation changes the balance between acquisition and retention at the same historical budget. Results are interpreted together with Learning Accuracy and Historical Accuracy. The same comparison includes the reference adaptations only when data and metrics are available.
+
+\input{generated/comparison}
+
+\paragraph{Replay perturbation and ratio sensitivity.}
+Perturbation uses a fixed replacement rule and retains the original training labels. Actual replacements can be lower when suitable alternatives are scarce. The ratio experiment changes the current-to-history mix under the separate fixed56 protocol. The default comparison uses $\rho=0.20$. The two extra seeds extend that condition for both selectors and appear in a separate sensitivity table. Neither the ratio sweep nor the seed extension selects hyperparameters on held-out scores.
+
+\input{generated/rates}
+\input{generated/five_seed}
+
+\paragraph{Interpretation.}
+\input{generated/interpretation}

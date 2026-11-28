@@ -14,7 +14,8 @@ STUDENT = "default"
 
 class SDFTEMAMethod(V31Replay):
     def prepare_adapters(self, lora):
-        with torch.random.fork_rng(devices=[lora.backbone.device]):
+        device = lora.backbone.device
+        with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
             lora.create_adapter(TEACHER)
         lora.copy_adapter_weights(STUDENT, TEACHER)
         lora.freeze_adapter(TEACHER)

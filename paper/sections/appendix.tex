@@ -1,0 +1,15 @@
+\section{Implementation and Complete Results}
+\label{sec:followup-appendix}
+
+\paragraph{SDFT-LoRA (EMA-adapter adaptation).}
+The student sees only the instruction and input during rollout. The teacher sees a same-example reference demonstration and scores the identical student completion prefix. We use full-vocabulary forward KL, averaging across valid completion tokens and then across samples, with no cross-entropy term and zero skipped leading loss tokens. One frozen backbone serves both adapters. The teacher is excluded from the optimizer and evaluated without gradients. Its FP32 EMA shadow is updated by matching student and teacher parameter names, then copied to the teacher after each optimizer step. The shadow persists across stages. Weight averaging is in the LoRA parameterization. Averaging the two low-rank factors independently generally differs from averaging their product. The reference is the Self-Distillation implementation pinned in the repository's protocol notes.
+
+\paragraph{InsCL (local tags, matched memory).}
+We use a frozen Llama-3.1 backbone to embed seen fit instructions and generate intent tags greedily, with a 256-token cap, JSON validation, and a cache keyed by prompt and model identity. Tagging has at most two corrective retries. Normalized tag phrases are embedded by the pinned phrase-BERT revision and merged with cosine DBSCAN ($\epsilon=0.1$, minimum five samples) over observed fit instructions. Tag information is $\sum_z\log(N/f_z)$ across the normalized tags. Task quotas grow with empirical Wasserstein distance computed using POT and cosine ground cost. Remaining quota is redistributed among tasks with lawful capacity. A zero-distance vector uses uniform quota weights, and zero within-task information uses uniform sampling. Time and cache artifacts are recorded separately.
+
+\paragraph{Measured tables and figures.}
+The formal summary tables apply the fixed three- or five-seed completeness rule. A dash denotes a pending measurement. Per-seed exports include the strict and task-aware triangular matrices, per-stage acquisition and retention, per-run costs, and the recorded evidence for source identity. The accompanying public CSV and JSON retain numeric precision.
+
+\input{generated/metrics_a}
+\input{generated/metrics_b}
+\input{generated/figures}

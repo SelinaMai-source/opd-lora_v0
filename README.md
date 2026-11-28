@@ -52,3 +52,13 @@ python scripts/smoke_v3c_cpu.py
 `docs/ACL_v3_Corrected_Method_Results.md` 是 36 行实测。图在 `results/figures/`，重画脚本是 `results/figures/plot_v3c_corrected.py`。要从原始 json 重写表时，把 `OPD_RUNS_DIR` 指到含 `v3c_*/final_metrics.json` 的目录，再运行 `python scripts/write_v3c_results.py`。这两步依赖数据盘上的实测文件。
 
 方法、配额和旧协议见 `docs/method.md`、`docs/algorithms.md`、`docs/legacy_vs_corrected.md`。源码对应关系见 `docs/source_inventory.md`，实现边界见 `docs/repository_audit.md`。
+
+## v3.1 follow-up
+
+The [registered 98-run matrix](experiments/v3_1/manifest.json) specifies the
+matched-current controls, two reference adaptations, fixed56 replay-rate
+comparison, and paired seed extension. See the [reproduction guide](docs/v31_reproduction.md)
+for environment setup, a single run or phase, resumption, result exports,
+and plotting. The [numeric results](results/v3_1/aggregate/coverage.json)
+report current coverage. Historical metric provenance is summarized
+[separately](results/history_backfill/summary.json).

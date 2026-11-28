@@ -235,7 +235,10 @@ def allocate_v31(*, fit_count: int, history_count: int, policy: str, rho: float)
         replay = half_up(56 * rho)
         current = 56 - replay
     else:
-        replay = min(history_count, mixed_batch_n_replay(fit_count, 0.20))
+        desired = mixed_batch_n_replay(fit_count, 0.20)
+        # Perturbation starts from the unmodified dual selector. At task two,
+        # the original 6+5 split realizes 6+4, not 5+5.
+        replay = desired if policy == "perturb" else min(history_count, desired)
         current = fit_count
     if policy in {"matched_current", "sdft"}:
         return current + replay, 0, 0, 0
