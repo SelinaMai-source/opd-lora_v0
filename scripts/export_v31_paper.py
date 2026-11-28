@@ -38,7 +38,11 @@ def method_label(method):
 
 def cell(row, metric):
     mu, sd = row[metric + "_mean"], row[metric + "_sd"]
-    return f"${mu:.3f}\\pm{sd:.3f}$" if mu is not None else "---"
+    if mu is None:
+        return "---"
+    mean_text = "$" + format(mu, ".3f") + "$"
+    sd_text = r"$\pm" + format(sd, ".3f") + "$"
+    return rf"\shortstack[r]{{{mean_text}\\{sd_text}}}"
 
 
 def table(rows, metrics, caption):
