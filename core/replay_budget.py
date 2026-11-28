@@ -223,3 +223,27 @@ def _as_fraction(value: float) -> Fraction:
 def _weights_equal(weights: Sequence[float]) -> bool:
     head = float(weights[0])
     return all(abs(float(w) - head) <= 1e-12 for w in weights)
+
+
+def allocate_v31(*, fit_count: int, history_count: int, policy: str, rho: float) -> tuple[int, int, int, int]:
+    """Return (current, replay, related, degraded) presentation counts."""
+    if history_count < 0 or fit_count <= 0:
+        raise ValueError("Invalid fit or history capacity")
+    if not history_count:
+        return fit_count, 0, 0, 0
+    if policy.startswith("fixed_"):
+        replay = half_up(56 * rho)
+        current = 56 - replay
+    else:
+        replay = min(history_count, mixed_batch_n_replay(fit_count, 0.20))
+        current = fit_count
+    if policy in {"matched_current", "sdft"}:
+        return current + replay, 0, 0, 0
+    if policy == "related_only":
+        return current, replay, replay, 0
+    if policy == "degraded_only":
+        return current, replay, 0, replay
+    if policy in {"fixed_random", "inscl"}:
+        return current, replay, 0, 0
+    split = largest_remainder(replay, ("related", "degraded"))
+    return current, replay, split["related"], split["degraded"]

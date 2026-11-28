@@ -75,6 +75,12 @@ class CeOpsdMethod:
         epochs: int,
         batch_size: int,
     ) -> Dict[str, Any]:
+        train_examples = self._training_examples(segment=segment, model=model, lora=lora)
+        return self.train_presentations(
+            train_examples=train_examples, model=model, lora=lora, lr=lr, epochs=epochs, batch_size=batch_size,
+        )
+
+    def train_presentations(self, *, train_examples, model, lora, lr, epochs, batch_size):
         import torch
 
         tokenizer = model.tokenizer
@@ -93,8 +99,9 @@ class CeOpsdMethod:
         rollout_count = 0
         skipped_long = 0
 
-        train_examples = self._training_examples(segment=segment, model=model, lora=lora)
         batch_idx = 0
+        supervised_examples = 0
+        supervised_tokens = 0
         for _ in range(max(1, epochs)):
             for batch in _batch_examples(train_examples, batch_size):
                 ce_rows: List[Dict[str, Any]] = []
@@ -104,6 +111,9 @@ class CeOpsdMethod:
                     enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, ce_gold, max_len)
                     if not _has_supervised(enc.labels):
                         continue
+                    if "v31" in self.cfg:
+                        supervised_examples += 1
+                        supervised_tokens += sum(label != -100 for label in enc.labels[1:])
                     ce_rows.append(
                         {
                             "ex": ex,
@@ -248,6 +258,12 @@ class CeOpsdMethod:
         metrics["lr"] = sum(lr_values) / max(1, len(lr_values))
         metrics["train.n_steps"] = int(metrics.get("batches", 0))
         metrics["active_adapter"] = lora.get_active_adapter_name()
+        if "v31" in self.cfg:
+            metrics.update(
+                num_total_tokens=supervised_tokens, supervised_examples=supervised_examples,
+                skipped_unsupervised=len(train_examples) * max(1, epochs) - supervised_examples,
+                rollout_completion_tokens=rollout_token_total, opsd_effective_examples=rollout_count,
+            )
         return metrics
 
 

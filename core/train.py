@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+import time
 import argparse
 import csv
 import json
@@ -14,6 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from core.continual_metrics import continual_metrics
 from core.data import ContinualStream, Segment, load_continual_stream
 from core.evaluate import evaluate_stream
 from core.methods.drift_detector import AnchorSet, DriftDetector, DriftEvent, build_anchor_set
@@ -502,7 +504,28 @@ def run_baseline(
         target_segment_idx = int(debug_tools.get("single_segment_index", 0))
         stream_segments = [stream.stream[target_segment_idx]]
         logger.log(f"Single-segment mode enabled: segment_index={target_segment_idx}")
-    for seg in stream_segments:
+    checkpoint = output_cfg.get("v31_checkpoint")
+    diagonal: Dict[int, float] = {}
+    if checkpoint:
+        import torch
+        from core.v31_state import resume_stage, save_stage
+
+        if any(len(seg.train) != 50 or len(seg.eval) != 10 for seg in stream_segments):
+            raise ValueError("v3.1 requires 50 source-fit and 10 evaluation examples per task")
+        if hasattr(method, "prepare_adapters"):
+            method.prepare_adapters(lora)
+        if Path(checkpoint).is_file():
+            rows, historical_best_per_segment, historical_best_task_aware_per_segment = resume_stage(
+                checkpoint, lora=lora, method=method, new_run_dir=run_paths.run_dir,
+                config_id=cfg["v31"]["execution_identity"],
+            )
+            segment_metrics_rows.extend(rows)
+            seen_segments = list(stream_segments[:len(rows)])
+            diagonal.update((row["segment_id"], row["eval.current_score"]) for row in rows)
+    for seg in stream_segments[len(seen_segments):]:
+        train_started = time.monotonic()
+        if checkpoint:
+            torch.cuda.reset_peak_memory_stats()
         logger.log(f"=== Segment {seg.segment_id}: {seg.segment_name} ===")
 
         if baseline_name == "bank_no_router" and drift is not None and drift_anchor_set is None:
@@ -548,6 +571,12 @@ def run_baseline(
                 segment=seg, model=backbone, lora=lora, lr=lr, epochs=epochs, batch_size=batch_size
             )
 
+        if checkpoint:
+            train_metrics["training_seconds"] = time.monotonic() - train_started
+            train_metrics["optimizer"] = [
+                {k: v for k, v in group.items() if k != "params"}
+                for group in lora._optimizer.param_groups
+            ]
         logger.log(f"Train metrics: {json.dumps(train_metrics, ensure_ascii=False)}")
 
         replay_log = train_metrics.get("replay_log")
@@ -564,6 +593,7 @@ def run_baseline(
         # Evaluate on seen segments (unified)
         seen_segments.append(seg)
         active_adapter_before_eval = lora.get_active_adapter_name()
+        evaluation_started = time.monotonic()
         eval_metrics = evaluate_stream(
             model=backbone,
             segments_seen=seen_segments,
@@ -577,6 +607,17 @@ def run_baseline(
             historical_best_task_aware_per_segment=historical_best_task_aware_per_segment,
             debug_max_examples=debug_max_examples,
         )
+        if checkpoint:
+            from core.metrics_utils import _NLG_METRIC_LIBS
+
+            diagonal[seg.segment_id] = eval_metrics["current_score"]
+            scores = {r["segment_id"]: r["accuracy"] for r in eval_metrics["extra"]["per_segment_accuracy"]}
+            eval_metrics.update(continual_metrics(scores, diagonal, list(diagonal)))
+            eval_metrics["task_aware_score_mean"] = eval_metrics["extra"]["task_aware_score_mean"]
+            eval_metrics["extra"]["metric_libraries"] = dict(_NLG_METRIC_LIBS)
+            eval_metrics["extra"]["requested_max_new_tokens"] = eval_max_new_tokens
+            eval_metrics["evaluation_seconds"] = time.monotonic() - evaluation_started
+            eval_metrics["peak_gpu_bytes"] = torch.cuda.max_memory_allocated()
         last_eval_metrics = eval_metrics
         if hasattr(method, "on_eval_end"):
             method.on_eval_end(eval_metrics)
@@ -667,6 +708,12 @@ def run_baseline(
         append_jsonl(str(Path(run_paths.run_dir) / "metrics.jsonl"), row)
         if tracker is not None:
             tracker.log_segment_row(row)
+        if checkpoint:
+            save_stage(
+                checkpoint, lora=lora, method=method, row_history=segment_metrics_rows,
+                strict_best=historical_best_per_segment, aware_best=historical_best_task_aware_per_segment,
+                run_dir=run_paths.run_dir, config_id=cfg["v31"]["execution_identity"],
+            )
 
     # Optional: persist the final adapter weights (e.g. SFT adapters later reused by OPSD runs).
     final_adapter_dir = ""
@@ -1057,6 +1104,19 @@ def _build_baseline_method(baseline_name: str, cfg: Dict[str, Any]) -> Any:
 
         return CeOpsdMethod(cfg)
     if baseline_name == "ce_opsd_replay":
+        if "v31" in cfg:
+            policy = cfg["v31"]["policy"]
+            if policy == "sdft":
+                from baselines.sdft import SDFTEMAMethod
+
+                return SDFTEMAMethod(cfg)
+            if policy == "inscl":
+                from baselines.inscl import InsCLMatchedMemory
+
+                return InsCLMatchedMemory(cfg)
+            from methods.v31_replay import V31Replay
+
+            return V31Replay(cfg)
         from baselines.basic_baselines.ce_opsd_replay.method import CeOpsdReplayMethod
 
         return CeOpsdReplayMethod(cfg)

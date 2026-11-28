@@ -9,9 +9,12 @@ from pathlib import Path
 __path__ = [str(Path(__file__).resolve().parent / "sdft")]
 
 from baselines.sdft.method import SDFTMethod
+from baselines.sdft.ema import SDFTEMAMethod
 
 BASELINE_NAME = "sdft"
 
 
 def build(cfg):
+    if cfg.get("v31", {}).get("policy") == "sdft":
+        return SDFTEMAMethod(cfg)
     return SDFTMethod(cfg)

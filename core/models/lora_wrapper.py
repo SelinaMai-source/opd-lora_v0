@@ -75,8 +75,9 @@ def _cdma_lora_forward(self, x: torch.Tensor, *args: Any, **kwargs: Any) -> torc
         out_dim = result.shape[-1]
         
         # Apply CDMA encoding
-        c_in = get_code(active_adapter + "_in", in_dim, x_cast.device, x_cast.dtype)
-        c_out = get_code(active_adapter + "_out", out_dim, result.device, result.dtype)
+        code_adapter = getattr(self, "_cdma_adapter_aliases", {}).get(active_adapter, active_adapter)
+        c_in = get_code(code_adapter + "_in", in_dim, x_cast.device, x_cast.dtype)
+        c_out = get_code(code_adapter + "_out", out_dim, result.device, result.dtype)
         
         delta = lora_B(lora_A(dropout(x_cast * c_in))) * (scaling * weight)
         delta = delta * c_out

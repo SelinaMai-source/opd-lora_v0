@@ -493,7 +493,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
             picked.extend(extra)
         return picked, fallback
 
-    def _select_true_prototype_related(self, n: int) -> tuple:
+    def _select_true_prototype_related(self, n: int, *, rng=random) -> tuple:
         """Fill Related from explicit L2 cosine, then sample inside the segment buffer.
 
         Cached frozen instruction vectors are reused. This method does not call
@@ -518,19 +518,19 @@ class CeOpsdReplayMethod(CeOpsdMethod):
                 break
             mem = by_id[sid]
             avail = [ex for ex in mem.examples if id(ex) not in used]
-            chunk = _sample_examples(avail, n - len(picked))
+            chunk = _sample_examples(avail, n - len(picked), rng=rng)
             for ex in chunk:
                 used.add(id(ex))
             picked.extend(chunk)
         fallback = 0
         if len(picked) < n:
             rest = [ex for mem in self._memories for ex in mem.examples if id(ex) not in used]
-            extra = _sample_examples(rest, n - len(picked))
+            extra = _sample_examples(rest, n - len(picked), rng=rng)
             fallback = len(extra)
             picked.extend(extra)
         return picked, fallback, order
 
-    def _select_degraded_excluding(self, n: int, banned_ids: set) -> List[Example]:
+    def _select_degraded_excluding(self, n: int, banned_ids: set, *, rng=random) -> List[Example]:
         """Train-holdout forgetting slot, without repeating Related rows.
 
         The forgotten segment is chosen the same way as ``select_forgotten``.
@@ -550,19 +550,19 @@ class CeOpsdReplayMethod(CeOpsdMethod):
                 best_sid = int(sid)
         if best_sid is None or best_f <= 0:
             pool = [ex for mem in self._memories for ex in mem.examples if id(ex) not in banned]
-            return _sample_examples(pool, n)
+            return _sample_examples(pool, n, rng=rng)
         primary: List[Example] = []
         for mem in self._memories:
             if int(mem.segment_id) == best_sid:
                 primary = [ex for ex in mem.examples if id(ex) not in banned]
                 break
-        picked = _sample_examples(primary, n)
+        picked = _sample_examples(primary, n, rng=rng)
         if len(picked) >= n:
             return picked
         used = set(banned)
         used.update(id(ex) for ex in picked)
         rest = [ex for mem in self._memories for ex in mem.examples if id(ex) not in used]
-        picked.extend(_sample_examples(rest, n - len(picked)))
+        picked.extend(_sample_examples(rest, n - len(picked), rng=rng))
         return picked
 
     def _compatible_ids_by_segment(self) -> List[int]:
@@ -739,7 +739,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         for ex in pool:
             by_pair.setdefault(_pair_key(ex), []).append(ex)
         keys = list(by_pair.keys())
-        random.shuffle(keys)
+        rng.shuffle(keys)
         keys.sort(
             key=lambda k: (
                 int(self._pair_cover_n.get(k, 0)),
@@ -893,6 +893,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         model: Any,
         lora: Any,
         source_examples: Optional[List[Example]] = None,
+        *, rng=random,
     ) -> SegmentMemory:
         pool = list(segment.train if source_examples is None else source_examples)
         instruction = str(pool[0].instruction) if pool else str(segment.segment_name)
@@ -905,7 +906,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         task_score_type = _majority(score_types) if score_types else "strict_em"
         mean_gold_len = sum(gold_lens) / max(1, len(gold_lens))
         embedding = _frozen_instruction_embed(model, lora, instruction)
-        examples = _pick_diverse_k(pool, self.buffer_k)
+        examples = _pick_diverse_k(pool, self.buffer_k, rng=rng)
         return SegmentMemory(
             segment_id=int(segment.segment_id),
             instruction=instruction,
@@ -1108,22 +1109,22 @@ def _majority(items: List[str]) -> str:
     return max(counts, key=counts.get) if counts else "strict_em"
 
 
-def _sample_examples(pool: List[Example], n: int) -> List[Example]:
+def _sample_examples(pool: List[Example], n: int, *, rng=random) -> List[Example]:
     if n <= 0 or not pool:
         return []
     if n >= len(pool):
         return list(pool)
-    return random.sample(pool, k=n)
+    return rng.sample(pool, k=n)
 
 
-def _pick_diverse_k(examples: List[Example], k: int) -> List[Example]:
+def _pick_diverse_k(examples: List[Example], k: int, *, rng=random) -> List[Example]:
     if k <= 0 or not examples:
         return []
     by_input: Dict[str, List[Example]] = {}
     for ex in examples:
         by_input.setdefault(str(ex.input), []).append(ex)
     keys = list(by_input.keys())
-    random.shuffle(keys)
+    rng.shuffle(keys)
     picked: List[Example] = []
     idx = 0
     while len(picked) < min(k, len(examples)) and keys:
