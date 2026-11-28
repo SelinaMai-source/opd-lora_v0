@@ -368,7 +368,7 @@ def migrate(source, legacy, output, publish):
     evaluations = index(legacy)
     rescored = formatted_v0(legacy, evaluations)
     computed = {}
-    table_sizes, maps, corrections, changed, diagnostics = [], [], [], [], []
+    table_sizes, maps, corrections, changed, diagnostics, original_rows = [], [], [], [], [], []
     table, row_id = 0, 0
     in_results = False
     for line_number, line in enumerate(original.decode("utf-8").splitlines(), 1):
@@ -383,6 +383,7 @@ def migrate(source, legacy, output, publish):
                 changed.append("|" + "|".join(parts[:-1] + ["---"] * 3 + parts[-1:]) + "|")
                 continue
             row_id += 1
+            original_rows.append(tuple(parts[:-1]))
             source_id = f"T{table:02d}-R{row_id:03d}"
             version = unescape(parts[0]).lower()
             content = unescape(parts[1])
@@ -446,6 +447,14 @@ def migrate(source, legacy, output, publish):
                 ])
     if table_sizes != EXPECTED_COUNTS or len(maps) != 363:
         raise ValueError(f"Unexpected historical layout: {table_sizes}, {len(maps)}")
+    output_rows = []
+    for line in changed:
+        if line.startswith("|"):
+            parts = cells(line)
+            if len(parts) == 18 and parts[0] != "版本" and any(p.strip("-: ") for p in parts):
+                output_rows.append(tuple(parts[:14]))
+    if original_rows != output_rows or len({r["source_row_id"] for r in maps}) != 363:
+        raise RuntimeError("Historical row identity or an original cell changed during the migration")
     evaluation_counts = Counter(r.get("evaluation_view_id") for r in maps if r.get("evaluation_view_id"))
     for r in maps:
         r["shared_evaluation"] = evaluation_counts.get(r.get("evaluation_view_id"), 0) > 1
@@ -458,7 +467,23 @@ def migrate(source, legacy, output, publish):
         "statuses": {key: dict(Counter(r[f"{key}_status"] for r in maps)) for key in NEW_KEYS},
         "original_metrics_changed": 0, "interpretation_rows_annotated": len(corrections),
     }
-    markdown = "\n".join(changed[:2]) + "\n\n" + TABLE_INTRO + "\n".join(changed[2:]) + "\n"
+    missing = [
+        f"- `{row['source_row_id']}`（{row['stream']}）"
+        "保留同一轨迹的格式归一化末点。阶段记录使用较早评分协议，Learning Accuracy 和 BWT 待恢复。"
+        for row in maps if row["learning_accuracy_status"] == "unresolved" and row["mixed_metric_protocol"]
+    ]
+    stat_lines = ["## 历史恢复状态", "", "|指标|已恢复|不适用|待恢复|", "|---|---:|---:|---:|"]
+    for key, label in zip(NEW_KEYS, NEW_NAMES):
+        counts = summary["statuses"][key]
+        stat_lines.append(f"|{label}|{counts.get('original_log', 0) + counts.get('rescored_prediction', 0)}|"
+                          f"{counts.get('not_applicable', 0)}|{counts.get('unresolved', 0)}|")
+    stat_lines.extend([
+        "", *missing, "",
+        "两个 v0_SFT 训练身份的历史复现列在独立清单。原运行含未保存的代码改动，"
+        "且日志未记录数据哈希，因此相同协议的复现目前受阻。",
+    ])
+    markdown = ("\n".join(changed[:2]) + "\n\n" + TABLE_INTRO + "\n".join(changed[2:]) +
+                "\n\n" + "\n".join(stat_lines) + "\n")
     for name in ("Lora实验版本+结果_14指标_更新版.md", "Lora_experiment_versions_results_14metrics.md"):
         (output / name).write_text(markdown)
     (output / "history_row_map.json").write_text(json.dumps(maps, ensure_ascii=False, indent=2))
@@ -480,7 +505,7 @@ def migrate(source, legacy, output, publish):
 
 def write_csv(path, rows):
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=sorted({key for row in rows for key in row}))
+        writer = csv.DictWriter(handle, fieldnames=sorted({key for row in rows for key in row}), lineterminator="\n")
         writer.writeheader()
         writer.writerows({key: json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else value
                           for key, value in row.items()} for row in rows)

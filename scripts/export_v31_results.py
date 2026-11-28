@@ -280,6 +280,21 @@ def aggregate(run_root, original_root, destination):
     (out / "status.json").write_text(json.dumps(public_state, indent=2) + "\n")
     (out / "mean_std_3seed.md").write_text("# Three-seed main results\n\n" + summary_table(three) + "\n")
     (out / "seed_sensitivity_5seed.md").write_text("# Five-seed fixed56 rho=0.20 sensitivity\n\n" + summary_table(five) + "\n")
+    (out / "per_seed.md").write_text("# Per-seed results\n\n" + table(
+        per_seed, ["Run", "Training", "Metrics", *METRIC_LABELS],
+        lambda r: [r["run_id"], r["training_status"], r["metrics_status"], *(fmt(r[k]) for k in METRICS)],
+    ) + "\n")
+    (out / "paired_effects.md").write_text("# Measured paired effects\n\n" + table(
+        [r for r in effects if r["status"] == "complete"],
+        ["Contrast", "Stream", "Seed", *METRIC_LABELS],
+        lambda r: [r["contrast"], r["stream"], r["seed"], *(fmt(r[k]) for k in METRICS)],
+    ) + "\n")
+    (out / "costs.md").write_text("# Recorded training and evaluation costs\n\n" + table(
+        costs, ["Run", "Optimizer steps", "Train seconds", "Eval seconds", "Peak GPU GiB", "InsCL preprocessing seconds"],
+        lambda r: [r["run_id"], r["batches"] if r["batches"] is not None else "—", fmt(r["training_seconds"]),
+                   fmt(r["evaluation_seconds"]), fmt(r["peak_gpu_bytes"] / 2**30 if r["peak_gpu_bytes"] else None),
+                   fmt(r["inscl_seconds"])],
+    ) + "\n")
     display = old_display_rows()
     coverage = {
         "corrected": dict(Counter(r["metrics_status"] for r in per_seed if r["stage"] == 0)),

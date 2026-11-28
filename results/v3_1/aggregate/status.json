@@ -1,0 +1,547 @@
+{
+  "v31_no_replay_ce_instrdialog_seed456": {
+    "status": "completed",
+    "stage": 1,
+    "attempts": [
+      {
+        "git_sha": "41cca9c64a597611f880c3bb1d69dc3df42ca588",
+        "data_sha256": "66d95a685fbea6f13fd12dbff980f9b393941ffaa77a4df96d2a9a817ee53136",
+        "model_sha256": "3f63542c186c27f80ddc0a95f37a2fc26a64034a61a587539f959969224b3312",
+        "effective_config_sha256": "e4c8f474af9a400f172c95fc5a31857a7cf7e530e53d034ce643b90bf5a1424e",
+        "start_time": "2026-11-28T16:51:03.571560+00:00",
+        "end_time": "2026-11-28T16:59:11.933393+00:00",
+        "resumed_checkpoint": false,
+        "exit_code": 0,
+        "python_hash_seed": "456",
+        "packages": {
+          "torch": "2.8.0",
+          "transformers": "4.48.3",
+          "peft": "0.20.0",
+          "numpy": "2.2.6",
+          "PyYAML": "6.0.3"
+        }
+      }
+    ]
+  },
+  "v31_no_replay_ce_instrdialog_seed789": {
+    "status": "completed",
+    "stage": 1,
+    "attempts": [
+      {
+        "git_sha": "41cca9c64a597611f880c3bb1d69dc3df42ca588",
+        "data_sha256": "66d95a685fbea6f13fd12dbff980f9b393941ffaa77a4df96d2a9a817ee53136",
+        "model_sha256": "3f63542c186c27f80ddc0a95f37a2fc26a64034a61a587539f959969224b3312",
+        "effective_config_sha256": "50efee01ee0e57a35166f657b95bdbc6ec5197e9befa49c72b27e124b967274d",
+        "start_time": "2026-11-28T16:59:11.963960+00:00",
+        "end_time": "2026-11-28T17:07:19.349721+00:00",
+        "resumed_checkpoint": false,
+        "exit_code": 0,
+        "python_hash_seed": "789",
+        "packages": {
+          "torch": "2.8.0",
+          "transformers": "4.48.3",
+          "peft": "0.20.0",
+          "numpy": "2.2.6",
+          "PyYAML": "6.0.3"
+        }
+      }
+    ]
+  },
+  "v31_no_replay_ce_instrdialog_seed42": {
+    "status": "running",
+    "stage": 1,
+    "attempts": [
+      {
+        "git_sha": "41cca9c64a597611f880c3bb1d69dc3df42ca588",
+        "data_sha256": "66d95a685fbea6f13fd12dbff980f9b393941ffaa77a4df96d2a9a817ee53136",
+        "model_sha256": "3f63542c186c27f80ddc0a95f37a2fc26a64034a61a587539f959969224b3312",
+        "effective_config_sha256": "9d4cca7049418baa354bdb2cd293e83ed89693d43c833250d373e7a2de98c983",
+        "start_time": "2026-11-28T17:07:19.378727+00:00",
+        "resumed_checkpoint": false,
+        "python_hash_seed": "42",
+        "packages": {
+          "torch": "2.8.0",
+          "transformers": "4.48.3",
+          "peft": "0.20.0",
+          "numpy": "2.2.6",
+          "PyYAML": "6.0.3"
+        }
+      }
+    ]
+  },
+  "v31_no_replay_ce_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_no_replay_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_related_only_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_related_only_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_related_only_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_related_only_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_related_only_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_related_only_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_degraded_only_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_degraded_only_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_degraded_only_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_degraded_only_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_degraded_only_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_dual_replay_degraded_only_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_sdft_reference_ema_adapter_forward_kl_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_sdft_reference_ema_adapter_forward_kl_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_sdft_reference_ema_adapter_forward_kl_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_sdft_reference_ema_adapter_forward_kl_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_sdft_reference_ema_adapter_forward_kl_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_sdft_reference_ema_adapter_forward_kl_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_inscl_reference_local_tags_matched_memory_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_inscl_reference_local_tags_matched_memory_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_inscl_reference_local_tags_matched_memory_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_inscl_reference_local_tags_matched_memory_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_inscl_reference_local_tags_matched_memory_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_inscl_reference_local_tags_matched_memory_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 1,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace25_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace25_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace25_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace25_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace25_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace25_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace50_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace50_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace50_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace50_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace50_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_replay_perturbation_replace50_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_no_replay_rho00_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_no_replay_rho00_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_no_replay_rho00_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_no_replay_rho00_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_no_replay_rho00_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_no_replay_rho00_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho10_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho10_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho10_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho10_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho10_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho10_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialog_seed2024": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialog_seed2025": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialogpp_seed2024": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho20_fixed56_ce_opsd_instrdialogpp_seed2025": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho40_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho40_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho40_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho40_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho40_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_pgdr_rho40_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho10_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho10_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho10_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho10_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho10_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho10_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialog_seed2024": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialog_seed2025": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialogpp_seed2024": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho20_fixed56_ce_opsd_instrdialogpp_seed2025": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho40_fixed56_ce_opsd_instrdialog_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho40_fixed56_ce_opsd_instrdialog_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho40_fixed56_ce_opsd_instrdialog_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho40_fixed56_ce_opsd_instrdialogpp_seed456": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho40_fixed56_ce_opsd_instrdialogpp_seed789": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  },
+  "v31_random_rho40_fixed56_ce_opsd_instrdialogpp_seed42": {
+    "status": "planned",
+    "stage": 2,
+    "attempts": []
+  }
+}

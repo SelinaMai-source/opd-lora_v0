@@ -1,0 +1,34 @@
+{
+  "source_sha256": "c3daa9866d42c6454a50de663b03aa8582e6cffc4de3bbb07a9bcdbf53a43779",
+  "table_rows": [
+    8,
+    38,
+    48,
+    45,
+    44,
+    64,
+    94,
+    22
+  ],
+  "rows": 363,
+  "identified_training_runs": 157,
+  "identified_evaluations": 159,
+  "statuses": {
+    "historical_accuracy": {
+      "original_log": 359,
+      "rescored_prediction": 4
+    },
+    "learning_accuracy": {
+      "original_log": 339,
+      "unresolved": 4,
+      "not_applicable": 20
+    },
+    "bwt": {
+      "original_log": 339,
+      "unresolved": 4,
+      "not_applicable": 20
+    }
+  },
+  "original_metrics_changed": 0,
+  "interpretation_rows_annotated": 23
+}

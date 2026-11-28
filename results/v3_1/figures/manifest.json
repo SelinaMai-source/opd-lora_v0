@@ -1,0 +1,12 @@
+{
+  "figures": [
+    "learning_and_retention"
+  ],
+  "input_tables": [
+    "aggregate/mean_std_3seed.json",
+    "aggregate/per_seed.json",
+    "aggregate/costs.json",
+    "runs/<run_id>/numeric.json"
+  ],
+  "source": "scripts/plot_v31_results.py"
+}
