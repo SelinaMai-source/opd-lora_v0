@@ -48,7 +48,7 @@
     ]
   },
   "v31_no_replay_ce_instrdialog_seed42": {
-    "status": "running",
+    "status": "completed",
     "stage": 1,
     "attempts": [
       {
@@ -57,6 +57,7 @@
         "model_sha256": "3f63542c186c27f80ddc0a95f37a2fc26a64034a61a587539f959969224b3312",
         "effective_config_sha256": "9d4cca7049418baa354bdb2cd293e83ed89693d43c833250d373e7a2de98c983",
         "start_time": "2026-11-28T17:07:19.378727+00:00",
+        "end_time": "2026-11-28T17:15:20.886083+00:00",
         "resumed_checkpoint": false,
         "python_hash_seed": "42",
         "packages": {
@@ -65,14 +66,33 @@
           "peft": "0.20.0",
           "numpy": "2.2.6",
           "PyYAML": "6.0.3"
-        }
+        },
+        "recovered_completion": true
       }
     ]
   },
   "v31_no_replay_ce_instrdialogpp_seed456": {
-    "status": "planned",
+    "status": "running",
     "stage": 1,
-    "attempts": []
+    "attempts": [
+      {
+        "git_sha": "0143861671d30809b372795ee362aa8d0484215c",
+        "data_sha256": "2c9092686875bc4c6d4e88b54a9f0586dcdad334243db1912b5ec89d31bdf8d2",
+        "model_sha256": "3f63542c186c27f80ddc0a95f37a2fc26a64034a61a587539f959969224b3312",
+        "effective_config_sha256": "dfd5af2c367c8cdf85b1851e402380d225d6e24d88cbc39134a142c1d3838c31",
+        "start_time": "2026-11-28T17:15:20.982635+00:00",
+        "resumed_checkpoint": false,
+        "python_hash_seed": "456",
+        "packages": {
+          "torch": "2.8.0",
+          "transformers": "4.48.3",
+          "peft": "0.20.0",
+          "numpy": "2.2.6",
+          "PyYAML": "6.0.3"
+        },
+        "gradient_checkpointing": false
+      }
+    ]
   },
   "v31_no_replay_ce_instrdialogpp_seed789": {
     "status": "planned",

@@ -22,7 +22,7 @@
 | dual_replay_related_only_ce_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | inscl_reference_local_tags_matched_memory | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | inscl_reference_local_tags_matched_memory | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| no_replay_ce | instrdialog | 2/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| no_replay_ce | instrdialog | 3/3 | complete | 0.304 ± 0.037 | 0.307 ± 0.032 | 0.139 ± 0.035 | 0.139 ± 0.034 | 0.389 ± 0.029 | 0.385 ± 0.031 | 0.429 ± 0.019 | 0.379 ± 0.030 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.307 ± 0.032 | 0.320 ± 0.039 | 0.400 ± 0.011 | -0.102 ± 0.036 |
 | no_replay_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | no_replay_ce_opsd | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | no_replay_ce_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

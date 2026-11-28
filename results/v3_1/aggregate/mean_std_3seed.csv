@@ -19,7 +19,7 @@ bleu_mean_mean,bleu_mean_sd,bwt_mean,bwt_sd,current_score_mean,current_score_sd,
 ,,,,,,,,3,,,,,,,,,dual_replay_related_only_ce_opsd,0,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_matched_current
 ,,,,,,,,3,,,,,,,,,inscl_reference_local_tags_matched_memory,0,,,,,,,incomplete,instrdialog,,,,,,,v3c_matched_current
 ,,,,,,,,3,,,,,,,,,inscl_reference_local_tags_matched_memory,0,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_matched_current
-,,,,,,,,3,,,,,,,,,no_replay_ce,2,,,,,,,incomplete,instrdialog,,,,,,,v3c_matched_current
+0.42883991944481853,0.019328977260704105,-0.10185185185185186,0.03571722504071465,0.0,0.0,0.0,0.0,3,0.1388888888888889,0.03469443332443555,0.32037037037037036,0.03902093982538051,0.37856090695569306,0.0300410072656934,0.4,0.010526315789473661,no_replay_ce,3,0.3846824560877353,0.031012061149883034,0.30350877192982456,0.03696720615036049,0.30701754385964913,0.032158425929514685,complete,instrdialog,0.1388888888888889,0.03379312516832343,0.30701754385964913,0.032158425929514685,0.38902911347652325,0.028823335045117048,v3c_matched_current
 ,,,,,,,,3,,,,,,,,,no_replay_ce,0,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_matched_current
 ,,,,,,,,3,,,,,,,,,no_replay_ce_opsd,0,,,,,,,incomplete,instrdialog,,,,,,,v3c_matched_current
 ,,,,,,,,3,,,,,,,,,no_replay_ce_opsd,0,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_matched_current

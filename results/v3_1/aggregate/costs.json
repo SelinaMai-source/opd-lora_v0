@@ -34,5 +34,23 @@
     "replay_repeated": 0,
     "evaluation_seconds": 199.53867844119668,
     "peak_gpu_bytes": 27337657856
+  },
+  {
+    "run_id": "v31_no_replay_ce_instrdialog_seed42",
+    "stream": "instrdialog",
+    "method_id": "no_replay_ce",
+    "training_seconds": 267.4682117663324,
+    "batches": 527,
+    "rollout_completion_tokens": 0,
+    "opsd_effective_examples": 0,
+    "opsd_skipped_long": 0,
+    "num_total_tokens": 10400,
+    "inscl_seconds": null,
+    "replacement_target": 0,
+    "replacement_actual": 0,
+    "n_replay_actual": 0,
+    "replay_repeated": 0,
+    "evaluation_seconds": 187.4264431335032,
+    "peak_gpu_bytes": 27337657856
   }
 ]

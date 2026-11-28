@@ -1,5 +1,8 @@
 {
   "figures": [
+    "main_methods",
+    "all_metrics_first_panel",
+    "all_metrics_second_panel",
     "learning_and_retention"
   ],
   "input_tables": [
