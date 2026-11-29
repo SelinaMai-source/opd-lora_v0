@@ -3,13 +3,13 @@
     "missing": 36
   },
   "phase1": {
-    "completed": 3,
-    "running": 1,
-    "planned": 32
+    "completed": 33,
+    "blocked": 3
   },
   "phase2": {
-    "planned": 62
+    "running": 1,
+    "planned": 61
   },
-  "three_seed_complete": 1,
+  "three_seed_complete": 11,
   "five_seed_complete": 0
 }
