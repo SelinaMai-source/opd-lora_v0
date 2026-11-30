@@ -9,6 +9,7 @@
     "fixed56_rho20_five_seed",
     "replay_replacement",
     "v3c_original_vs_reproduction",
+    "v3c_learning_and_retention",
     "v3c_paired_seed_differences"
   ],
   "input_tables": [

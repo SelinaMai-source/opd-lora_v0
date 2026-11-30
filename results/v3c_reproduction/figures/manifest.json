@@ -1,6 +1,7 @@
 {
   "figures": [
     "original_vs_reproduction",
+    "learning_and_retention",
     "paired_seed_differences"
   ],
   "input_tables": [

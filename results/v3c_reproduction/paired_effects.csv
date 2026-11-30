@@ -35,7 +35,7 @@ bleu_mean,bwt,contrast,current_score,current_task_aware_score,forgetting,histori
 ,,matched_no_replay_opsd_effect,,,,,,,[],,456,,,incomplete,instrdialogpp,,,
 ,,matched_no_replay_opsd_effect,,,,,,,[],,789,,,incomplete,instrdialogpp,,,
 ,,matched_no_replay_opsd_effect,,,,,,,[],,42,,,incomplete,instrdialogpp,,,
-,,R_opsd_effect,,,,,,,"[[""v3c_reference_commit_reproduction"", ""citb_multiref_strict_greedy_adaptive64_v3c_reference""]]",,456,,,incomplete,instrdialog,,,
+-0.037405964431271976,-0.04444444444444444,R_opsd_effect,0.0,0.0,0.033333333333333326,-0.04999999999999999,-0.0397146578830625,-0.0052631578947368585,"[[""v3c_reference_commit_reproduction"", ""citb_multiref_strict_greedy_adaptive64_v3c_reference""]]",-0.043217680398036196,456,-0.04736842105263156,-0.03684210526315784,complete,instrdialog,0.027777777777777762,-0.03684210526315784,-0.042924105452536054
 ,,R_opsd_effect,,,,,,,"[[""v3c_reference_commit_reproduction"", ""citb_multiref_strict_greedy_adaptive64_v3c_reference""]]",,789,,,incomplete,instrdialog,,,
 ,,R_opsd_effect,,,,,,,"[[""v3c_reference_commit_reproduction"", ""citb_multiref_strict_greedy_adaptive64_v3c_reference""]]",,42,,,incomplete,instrdialog,,,
 ,,R_opsd_effect,,,,,,,"[[""v3c_reference_commit_reproduction"", ""citb_multiref_strict_greedy_adaptive64_v3c_reference""]]",,456,,,incomplete,instrdialogpp,,,

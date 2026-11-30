@@ -927,7 +927,7 @@
     "contrast": "R_opsd_effect",
     "stream": "instrdialog",
     "expected_n": 3,
-    "n": 0,
+    "n": 1,
     "status": "incomplete",
     "seen_avg_score_mean": null,
     "seen_avg_score_sd": null,
