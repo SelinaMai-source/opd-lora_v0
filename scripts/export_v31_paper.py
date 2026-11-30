@@ -75,8 +75,12 @@ def write_generated(paper, results):
     coverage = json.loads((aggregates / "coverage.json").read_text())
     current = [row for row in three if row["training_protocol_id"] == "v3c_matched_current"]
     fixed = [row for row in three if row["training_protocol_id"] == "v31_fixed56"]
+    reference = [row for row in three if row["training_protocol_id"] == "v3c_reference_commit_reproduction"]
     status = "Entries are mean and sample standard deviation for complete seed sets."
-    (generated / "comparison.tex").write_text(table(current, CORE_METRICS, f"Matched-current comparisons. {status}"))
+    (generated / "comparison.tex").write_text(
+        table(current, CORE_METRICS, f"Matched-current comparisons. {status}")
+        + (table(reference, CORE_METRICS, f"Frozen-reference v3c reproduction. {status}") if reference else "")
+    )
     (generated / "rates.tex").write_text(table(fixed, CORE_METRICS, f"Fixed56 rate study. {status}"))
     (generated / "five_seed.tex").write_text(table(five, CORE_METRICS, f"Five-seed sensitivity at 20\\%. {status}"))
     (generated / "metrics_a.tex").write_text(table(three, METRICS[:5], "Main results with strict and task-aware accuracy, forgetting, and Token F1."))
@@ -86,9 +90,24 @@ def write_generated(paper, results):
     one = coverage["phase1"].get("completed", 0)
     two = coverage["phase2"].get("completed", 0)
     interpretations = [f"The validated follow-up currently includes {one} of 36 phase-one runs and {two} of 62 phase-two runs."]
+    if reference:
+        validated = coverage.get("corrected", {}).get("complete", 0)
+        interpretations.append(
+            f"The v3c panel has {validated} of 36 validated full-precision conditions. "
+            "The reference reproduction carries its own training and evaluation identifiers."
+        )
     pairs = json.loads((aggregates / "paired_effects_summary.json").read_text())
     for row in pairs:
-        if row["status"] != "complete" or not row["contrast"].startswith("fixed56_rho"):
+        if row["status"] != "complete":
+            continue
+        if not row["contrast"].startswith("fixed56_rho"):
+            if row["contrast"] in {"pgdr_minus_random_ce", "pgdr_minus_random_opsd", "pgdr_minus_compat_ce",
+                                   "pgdr_minus_compat_opsd", "R_opsd_effect", "P_opsd_effect",
+                                   "U_opsd_effect", "factorial_interaction"}:
+                stream = STREAM_LABELS[STREAMS.index(row["stream"])]
+                values = ", ".join(f"{SHORT[key]} {row[key + '_mean']:+.3f}" for key in CORE_METRICS)
+                name = tex(row["contrast"].replace("_", " "))
+                interpretations.append(f"On {stream}, {name} across three seeds gives {values}.")
             continue
         ratio = row["contrast"].split("rho", 1)[1].split("_", 1)[0]
         stream = STREAM_LABELS[STREAMS.index(row["stream"])]

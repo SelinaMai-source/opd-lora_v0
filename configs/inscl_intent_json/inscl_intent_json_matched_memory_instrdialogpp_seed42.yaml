@@ -1,0 +1,95 @@
+experiment_name: inscl_intent_json_matched_memory
+mode: baseline
+seed: 42
+baseline_name: ce_opsd_replay
+paths:
+  project_root: .
+  processed_stream_dir: ${OPD_DATA_ROOT}/instrdialogpp
+  processed_stream_file: citb_cl_38_random_tasks_train50_eval10_multiref.json
+  assets_dir: assets
+  results_dir: ${OPD_RUN_ROOT}
+data:
+  stream_format: citb_processed
+  split: default
+  max_segments: -1
+  max_train_examples_per_segment: -1
+  max_eval_examples_per_segment: -1
+model:
+  backbone_name: llama31-8b-instruct
+  hf_model_name_or_path: ${OPD_MODEL_ROOT}
+  torch_dtype: bfloat16
+  device: auto
+  mask_eos_token_in_labels: false
+  mask_all_special_tokens_in_labels: false
+  max_seq_len: 2048
+  gen_max_new_tokens: 64
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - v_proj
+train:
+  epochs_per_segment: 1
+  batch_size: 2
+  lr: 0.0002
+  weight_decay: 0.0
+  grad_clip_norm: 1.0
+  log_every: 50
+opsd:
+  divergence: jsd
+  beta: 0.5
+  rollout_temperature: 1.0
+  rollout_top_p: 1.0
+  rollout_max_new_tokens: 64
+  teacher_format_constraint: true
+ce_opsd:
+  lambda_opsd: 0.0
+output:
+  run_name: inscl_intent_json_matched_memory_instrdialogpp_seed42
+  save_every_segment: true
+  save_segment_adapters: false
+  write_tables: true
+  write_logs: true
+  tracking:
+    use_wandb: false
+  save_final_adapter: true
+eval:
+  debug_max_examples: 0
+eval_normalization:
+  format_normalize: true
+replay:
+  strategy: true_prototype
+  replay_ratio: 0.2
+  buffer_k: 10
+  neighbor_ratio: 0.1
+  forgotten_ratio: 0.1
+  transfer_slot: neighbor
+  coverage_dedup: false
+  monitor: train_holdout
+  holdout_n: 5
+  holdout_seed: 456
+  budget_policy: unified
+  ratio_definition: mixed_batch
+  target_fraction: 0.2
+teacher_proto:
+  mode: none
+v31:
+  run_id: inscl_intent_json_matched_memory_instrdialogpp_seed42
+  stage: 1
+  experiment_group: inscl_intent_json
+  condition: intent_json_matched_memory
+  method_id: inscl_intent_json_matched_memory
+  stream: instrdialogpp
+  seed: 42
+  monitor_seed: 456
+  target_rho: 0.2
+  training_protocol_id: v31_inscl_intent_json_v1
+  evaluation_protocol_id: citb_multiref_strict_greedy_adaptive64_v3c
+  status: planned
+  policy: inscl
+  perturbation: 0.0
+  source_run_id: v31_inscl_reference_local_tags_matched_memory_instrdialogpp_seed42
+  tagging_protocol: inscl_intent_json_v1

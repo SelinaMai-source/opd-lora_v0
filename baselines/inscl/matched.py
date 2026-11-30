@@ -94,6 +94,10 @@ class InsCLMatchedMemory(V31Replay):
         return super()._build_memory(segment, model, lora, source_examples)
 
     def get_tags(self, model, lora, instruction):
+        if self.protocol.get("tagging_protocol") == "inscl_intent_json_v1":
+            from baselines.inscl.intent_tags import constrained_tags
+
+            return constrained_tags(self.cache, self.protocol["model_identity"], model, lora, instruction)
         prompt = (
             "You are a tagging system for instruction intentions. Identify the main intentions of the "
             f"following instruction using coarse-grained English tags.\n[begin]\n{instruction}\n[end]\n"

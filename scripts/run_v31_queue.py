@@ -94,6 +94,7 @@ def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("1", "2", "all"), default="all")
     parser.add_argument("--run-id")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--resume", action="store_true", help="Start a new attempt, resuming a compatible stage checkpoint")
     args = parser.parse_args()
     signal.signal(signal.SIGUSR1, request_stop)
@@ -111,7 +112,7 @@ def run():
 
 def execute(root, data_root, model_root, args):
     sha = git_head(ROOT)
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(args.manifest.read_text())
     statuses_path = root / "status.json"
     statuses = json.loads(statuses_path.read_text()) if statuses_path.is_file() else {}
     known = {entry["run_id"] for entry in manifest}
@@ -185,6 +186,8 @@ def execute(root, data_root, model_root, args):
             env["PYTHONPATH"] = str(checkout)
             if cfg["v31"]["policy"] == "inscl":
                 env["PYTHONPATH"] += os.pathsep + str(root / "caches/inscl_deps")
+                if cfg["v31"].get("tagging_protocol"):
+                    env["PYTHONPATH"] += os.pathsep + str(root / "caches/inscl_json_deps")
                 env["NLTK_DATA"] = str(root / "caches/nltk_data")
                 env["HF_HOME"] = str(root / "caches/phrase_bert_hf")
                 env["HF_HUB_OFFLINE"] = "1"
@@ -195,6 +198,9 @@ def execute(root, data_root, model_root, args):
                 "python_hash_seed": env["PYTHONHASHSEED"], "gradient_checkpointing": gradient_checkpointing,
                 "packages": {x: version(x) for x in ("torch", "transformers", "peft", "numpy", "PyYAML")},
             }
+            if cfg["v31"].get("tagging_protocol"):
+                record["tagging_protocol"] = cfg["v31"]["tagging_protocol"]
+                record["package_lock_sha256"] = sha256(ROOT / "experiments/inscl_intent_json/requirements.txt")
             status["attempts"].append(record)
             status["status"] = "running"
             atomic_json(statuses_path, statuses)

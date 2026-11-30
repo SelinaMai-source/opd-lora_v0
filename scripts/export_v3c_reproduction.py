@@ -110,7 +110,7 @@ def original_and_reproduction(root):
     return recovery, rows
 
 
-def comparison_report(path, per_seed, three, comparisons, coverage):
+def comparison_report(path, per_seed, three, comparisons, coverage, effects=()):
     report = ["# v3c recovery and reproduction", "The historical results were released to three decimals. "
               "Differences use those displayed values and full-precision recovered or reproduced measurements.",
               f"{coverage.get('complete', 0)} of 36 experimental conditions have validated records.",
@@ -123,15 +123,23 @@ def comparison_report(path, per_seed, three, comparisons, coverage):
                     lambda r: [r["original_run_id"], r["actual_run_id"] or "—",
                                *(fmt(r[f"{prefix}{metric}"]) for metric in ("seen_avg_score", "forgetting")
                                  for prefix in ("old_", "measured_", "delta_")), r["status"]])]
+    observed = [r for r in effects if r["status"] == "complete"]
+    if observed:
+        report.extend(["## Paired effects within the same protocol",
+                       table(observed, ["Contrast", "Benchmark", "n", "Accuracy Δ", "Forgetting Δ",
+                                        "Historical Accuracy Δ", "Learning Accuracy Δ", "BWT Δ"],
+                             lambda r: [r["contrast"], r["stream"], r["n"],
+                                        *(fmt(r[m + "_mean"]) for m in ("seen_avg_score", "forgetting",
+                                         "historical_accuracy", "learning_accuracy", "bwt"))])])
     atomic_bytes(path, ("\n\n".join(report) + "\n").encode())
 
 
-def export_all(root):
-    destination = root / "numeric"
+def export_all(root, destination=None):
+    destination = destination or root / "numeric"
     destination.mkdir(parents=True, exist_ok=True)
     recover, index = original_and_reproduction(root)
     display = old_display_rows()
-    per_seed, comparisons = [], []
+    per_seed, comparisons, replay_audits = [], [], []
     for entry in corrected_entries():
         source = entry["run_id"]
         record = index[source]
@@ -141,7 +149,18 @@ def export_all(root):
             info.update(training_protocol_id=PROTOCOL["training_protocol_id"],
                         evaluation_protocol_id=PROTOCOL["evaluation_protocol_id"])
         if record["validation_status"] == "complete":
-            info.update(numeric_run(Path(record["path"]), entry["stream"])["final"], metrics_status="complete")
+            path = Path(record["path"])
+            numeric = numeric_run(path, entry["stream"])
+            info.update(numeric["final"], metrics_status="complete")
+            replay_audits.extend(
+                {"original_run_id": source, "actual_run_id": record["actual_run_id"], **audit}
+                for audit in numeric["training"]
+            )
+            if record["provenance_type"] == "reference_commit_reproduction" and destination != root / "numeric":
+                import shutil
+
+                source_dir = root / "numeric/runs" / record["actual_run_id"]
+                shutil.copytree(source_dir, destination / "runs" / record["actual_run_id"], dirs_exist_ok=True)
         per_seed.append(info)
         comparison = {"original_run_id": source, "actual_run_id": info["actual_run_id"],
                       "status": record["validation_status"], "provenance_type": info["provenance_type"],
@@ -158,12 +177,21 @@ def export_all(root):
         "recovery_manifest": [{k: v for k, v in row.items() if k != "original_path"} for row in recover],
         "run_manifest": [{k: v for k, v in row.items() if k != "path"} for row in index.values()],
         "per_seed": per_seed, "mean_std_3seed": three, "original_vs_reproduced": comparisons,
-        "paired_effects": pairs, "paired_effects_summary": effects,
+        "paired_effects": pairs, "paired_effects_summary": effects, "replay_budget_by_stage": replay_audits,
     }.items():
         write_csv(destination / f"{name}.csv", data)
         atomic_json(destination / f"{name}.json", data)
     atomic_json(destination / "coverage.json", coverage)
-    comparison_report(destination / "ACL_v3c_Reproduction_14Metrics.md", per_seed, three, comparisons, coverage)
+    retained = [
+        {"actual_run_id": info["actual_run_id"], "stream": info["stream"],
+         **json.loads((destination / "runs" / info["actual_run_id"] / "numeric.json").read_text())["strict_matrix"][
+             str(18 if info["stream"] == "instrdialog" else 37)
+         ]}
+        for info in per_seed if info["provenance_type"] == "reference_commit_reproduction"
+        and info["metrics_status"] == "complete"
+    ]
+    write_csv(destination / "final_task_retention.csv", retained)
+    comparison_report(destination / "ACL_v3c_Reproduction_14Metrics.md", per_seed, three, comparisons, coverage, effects)
     return coverage
 
 

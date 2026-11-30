@@ -38,3 +38,23 @@ python -m scripts.export_v3c_reproduction --root "$OPD_RUN_ROOT/v3c_reproduction
 Run the same queue command to resume an interrupted trajectory. Use
 `--retry-failed` after checking the recorded failure. Each retry has a separate
 attempt directory. Send SIGUSR1 to the queue to stop after the active run.
+
+
+## Structured-intent InsCL
+
+The six structured-intent experiments retain the original InsCL replay and
+budget behavior. They add a system prompt that classifies the purpose of
+the supplied benchmark instruction and greedy decoding constrained to a
+bounded JSON tag schema. The local frozen model, maximum generation length,
+transport and memory settings are shared with the earlier adaptation.
+Tests reject incomplete arrays, isolated POS codes, and duplicate tags.
+The six experiments use separate cache keys, run IDs and protocol identifiers.
+The original 98-condition manifest retains the previous three blocked runs.
+
+```bash
+python -m pip install --no-deps --target "$OPD_RUN_ROOT/caches/inscl_json_deps" \
+  -r experiments/inscl_intent_json/requirements.txt
+python -m scripts.run_p0_inscl --v31-root "$OPD_RUN_ROOT" \
+  --run-root "$OPD_RUN_ROOT/inscl_intent_json" \
+  --model-root "$OPD_MODEL_ROOT" --data-root "$OPD_DATA_ROOT"
+```

@@ -114,15 +114,15 @@ def summarize(per_seed, seeds):
     groups = defaultdict(dict)
     for row in per_seed:
         if row["seed"] in seeds:
-            key = (row["training_protocol_id"], row["method_id"], row["stream"])
+            key = (row["training_protocol_id"], row.get("evaluation_protocol_id", ""), row["method_id"], row["stream"])
             if row["seed"] in groups[key]:
                 raise ValueError(f"Duplicate seed in {key}")
             groups[key][row["seed"]] = row
     result = []
-    for (protocol, method, stream), by_seed in sorted(groups.items()):
+    for (protocol, evaluation, method, stream), by_seed in sorted(groups.items()):
         n = sum(by_seed[seed]["metrics_status"] == "complete" for seed in seeds if seed in by_seed)
         record = {
-            "training_protocol_id": protocol, "method_id": method, "stream": stream,
+            "training_protocol_id": protocol, "evaluation_protocol_id": evaluation, "method_id": method, "stream": stream,
             "n": n, "expected_n": len(seeds), "status": "complete" if n == len(seeds) else "incomplete",
         }
         for metric in METRICS:
@@ -158,8 +158,14 @@ def contrasts(per_seed):
             runs = []
             for seed in seeds:
                 values = [groups.get((method, stream, seed)) for method in terms]
-                complete = all(value and value["metrics_status"] == "complete" for value in values)
-                row = dict(contrast=name, stream=stream, seed=seed, status="complete" if complete else "incomplete")
+                protocols = {(value["training_protocol_id"], value.get("evaluation_protocol_id"))
+                             for value in values if value}
+                complete = len(protocols) == 1 and all(
+                    value and value["metrics_status"] == "complete" for value in values
+                )
+                row = dict(contrast=name, stream=stream, seed=seed, status="complete" if complete else "incomplete",
+                           protocols=sorted([list(x) for x in protocols]))
+
                 for key in METRICS:
                     row[key] = sum(sign * value[key] for sign, value in zip(terms.values(), values)) if complete else None
                 rows.append(row)
@@ -167,9 +173,11 @@ def contrasts(per_seed):
             for size in ({3, 5} if len(seeds) == 5 else {3}):
                 considered = runs[:size]
                 n = sum(row["status"] == "complete" for row in considered)
-                record = dict(contrast=name, stream=stream, expected_n=size, n=n, status="complete" if n == size else "incomplete")
+                same_cohort = len({tuple(tuple(p) for p in row["protocols"]) for row in considered
+                                   if row["status"] == "complete"}) == 1
+                record = dict(contrast=name, stream=stream, expected_n=size, n=n, status="complete" if n == size and same_cohort else "incomplete")
                 for key in METRICS:
-                    vals = [row[key] for row in considered] if n == size else []
+                    vals = [row[key] for row in considered] if n == size and same_cohort else []
                     record[key + "_mean"] = mean(vals) if vals else None
                     record[key + "_sd"] = stdev(vals) if vals else None
                     favorable = [-v for v in vals] if "forgetting" in key else vals
@@ -228,30 +236,49 @@ def old_display_rows():
     return display
 
 
-def aggregate(run_root, original_root, destination):
+def aggregate(run_root, original_root, destination, reproduction_root=None):
     out = destination / "aggregate"
     out.mkdir(parents=True, exist_ok=True)
     resolved, public_state = safe_status(run_root / "status.json")
     records = list(corrected_entries()) + json.loads((ROOT / "experiments/v3_1/manifest.json").read_text())
+    reproduction_root = reproduction_root or run_root / "v3c_reproduction"
+    index = {}
+    if (reproduction_root / "recovery_manifest.json").is_file():
+        from scripts.export_v3c_reproduction import original_and_reproduction
+        from scripts.run_v3c_reproduction import PROTOCOL
+
+        _, index = original_and_reproduction(reproduction_root)
     per_seed, costs, evidence = [], [], {}
     for run in records:
         rid = run["run_id"]
         run_status = resolved.get(rid, {})
+        artifact_id = rid
+        provenance_type = "v3_1"
+        reference = index.get(rid, {})
+        if run["stage"] == 0 and reference.get("provenance_type") != "original" and reference:
+            run = dict(run, training_protocol_id=PROTOCOL["training_protocol_id"],
+                       evaluation_protocol_id=PROTOCOL["evaluation_protocol_id"])
         if run["stage"] == 0:
-            path = original_root / rid
-            training_status = "reported_completed" if not (path / "final_metrics.json").is_file() else "completed"
+            path = Path(reference["path"]) if reference.get("path") else original_root / rid
+            artifact_id = reference.get("actual_run_id") or rid
+            provenance_type = reference.get("provenance_type") or "historical_display"
+            training_status = "completed" if (path / "final_metrics.json").is_file() else "reported_completed"
+            if provenance_type == "historical_display" and training_status == "completed":
+                provenance_type = "original"
         else:
             training_status = run_status.get("status", "planned")
             path = Path(run_status["result_dir"]) if training_status == "completed" else None
         record = {
             **{key: value for key, value in run.items() if key != "status"},
             "training_status": training_status, "metrics_status": "missing",
+            "source_run_id": rid, "actual_run_id": artifact_id if training_status == "completed" else None,
+            "provenance_type": provenance_type,
             **dict.fromkeys(METRICS),
         }
         if path and (path / "final_metrics.json").is_file():
             try:
                 numeric = numeric_run(path, run["stream"])
-                if json.loads((path / "final_metrics.json").read_text()).get("run_id") != rid:
+                if json.loads((path / "final_metrics.json").read_text()).get("run_id") != artifact_id:
                     raise ValueError("Artifact run ID does not match the registered identity")
             except (ValueError, KeyError, OSError) as err:
                 record["missing_reason"] = str(err)
@@ -259,10 +286,13 @@ def aggregate(run_root, original_root, destination):
                 record.update(numeric["final"], metrics_status="complete")
                 record["missing_reason"] = None
                 evidence[rid] = numeric
-                folder = destination / "runs" / rid
+                folder = destination / "runs" / artifact_id
                 folder.mkdir(parents=True, exist_ok=True)
                 if run["stage"]:
                     numeric["provenance"] = public_state[rid]
+                elif provenance_type == "reference_commit_reproduction":
+                    portable = json.loads((reproduction_root / "numeric/runs" / artifact_id / "run_metadata.json").read_text())
+                    numeric["provenance"] = portable
                 (folder / "numeric.json").write_text(json.dumps(numeric, ensure_ascii=False, indent=2) + "\n")
                 cost = {"run_id": rid, "stream": run["stream"], "method_id": run["method_id"]}
                 for key in ("training_seconds", "batches", "rollout_completion_tokens", "opsd_effective_examples",
@@ -283,7 +313,7 @@ def aggregate(run_root, original_root, destination):
     five = summarize([row for row in per_seed if row["training_protocol_id"] == FIXED_PROTOCOL and
                       row["target_rho"] == 0.2], MAIN_SEEDS + EXTRA_SEEDS)
     effects, effect_summary = contrasts(per_seed)
-    assert len(per_seed) == 134 and len(three) == 42 and len(five) == 4
+    assert len(per_seed) == 134 and len(five) == 4
     tables = {
         "per_seed": per_seed, "mean_std_3seed": three, "seed_sensitivity_5seed": five,
         "paired_effects": effects, "paired_effects_summary": effect_summary, "costs": costs,
@@ -312,6 +342,8 @@ def aggregate(run_root, original_root, destination):
     display = old_display_rows()
     coverage = {
         "corrected": dict(Counter(r["metrics_status"] for r in per_seed if r["stage"] == 0)),
+        "corrected_provenance": dict(Counter(r["provenance_type"] for r in per_seed if r["stage"] == 0)),
+
         **{f"phase{stage}": dict(Counter(r["training_status"] for r in per_seed if r["stage"] == stage))
            for stage in (1, 2)},
         "three_seed_complete": sum(r["status"] == "complete" for r in three),
@@ -331,7 +363,7 @@ def export_zh(run_root, per_seed, three, five, effects, display, coverage):
         lambda r: [r["run_id"], r["stream"], *(
             [fmt(r[k]) for k in METRICS] if r["metrics_status"] == "complete" else
             [*display[r["run_id"]], "—", "—", "—"]
-        ), "原始记录" if r["metrics_status"] == "complete" else "既有报告展示精度；新增三项待恢复"],
+        ), r["actual_run_id"] if r["metrics_status"] == "complete" else "原报告展示精度"],
     )
     new = table(
         [r for r in per_seed if r["stage"]],
@@ -367,7 +399,7 @@ def analysis_text(per_seed, three, five):
              "短流中加入 OPSD 后，Random 和 PGDR 的平均遗忘分别降低 0.028 和 0.019。"
              "长流中 PGDR 加 OPSD 后的平均遗忘增加 0.007。"
              "这些差异随流变化，现有证据无法确定选择器差异的原因。"
-             "旧 v3c 的原始记录仍待恢复，因此暂不能核对这些设置下的新任务学习或 BWT。"]
+             "各批次的逐 seed 表注明结果出处。"]
     for aggregate_rows, label in ((three, "三 seed"), (five, "五 seed")):
         valid = {(r["method_id"], r["stream"]): r for r in aggregate_rows if r["status"] == "complete"}
         rates = sorted({int(r["target_rho"] * 100) for r in per_seed if r["target_rho"] > 0})

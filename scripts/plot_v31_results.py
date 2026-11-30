@@ -18,6 +18,7 @@ STREAM_LABELS = ("InstrDialog", "InstrDialog++")
 METHOD_NAMES = {
     "v3c_R_ce": "Random + CE", "v3c_P_ce": "PGDR + CE", "v3c_R_opsd": "Random + OPSD",
     "v3c_P_opsd": "PGDR + OPSD", "v3c_U_opsd": "Compat-uniform + OPSD",
+    "v3c_U_ce": "Compat-uniform + CE",
     "no_replay_ce": "No replay + CE", "no_replay_ce_opsd": "No replay + OPSD",
     "dual_replay_related_only_ce_opsd": "Related only",
     "dual_replay_degraded_only_ce_opsd": "Degraded only",
@@ -191,7 +192,7 @@ def plot(root):
     costs = json.loads((agg / "costs.json").read_text())
     by_group = {(r["stream"], r["method_id"]): r for r in rows}
     measured = [
-        (record, root / "runs" / record["run_id"] / "numeric.json")
+        (record, root / "runs" / (record.get("actual_run_id") or record["run_id"]) / "numeric.json")
         for record in per_seed if record["metrics_status"] == "complete"
     ]
     # Keep the per-stage plot readable. The full triangular matrices remain in numeric.json.
@@ -230,3 +231,65 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-root", type=Path, default=ROOT / "results/v3_1")
     print(json.dumps(plot(parser.parse_args().results_root), indent=2))
+
+
+def plot_v3c_reproduction(root):
+    directory = root / "figures"
+    directory.mkdir(parents=True, exist_ok=True)
+    rows = json.loads((root / "mean_std_3seed.json").read_text())
+    per_seed = json.loads((root / "per_seed.json").read_text())
+    comparisons = json.loads((root / "original_vs_reproduced.json").read_text())
+    effects = json.loads((root / "paired_effects.json").read_text())
+    protocols = sorted({r["training_protocol_id"] for r in rows if r["status"] == "complete"})
+    methods = [f"v3c_{selector}_{objective}" for selector in "RUP" for objective in ("ce", "opsd")]
+    figures = []
+    if protocols:
+        selected = [r for r in rows if r["training_protocol_id"] == protocols[-1]]
+        figures.extend([
+            groups_plot(directory, "component_ablation", [m for m in methods if "_U_" not in m], selected),
+            groups_plot(directory, "factorial_accuracy_and_forgetting", methods, selected, METRICS[:4]),
+            groups_plot(directory, "historical_learning_and_bwt", methods, selected, METRICS[-3:]),
+            groups_plot(directory, "metrics_first_panel", methods, selected, METRICS[:7]),
+            groups_plot(directory, "metrics_second_panel", methods, selected, METRICS[7:]),
+        ])
+    observed = [row for row in comparisons if row["measured_seen_avg_score"] is not None]
+    if observed:
+        fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+        for ax, metric in zip(axes, ("seen_avg_score", "forgetting")):
+            x = [r["old_" + metric] for r in observed]
+            y = [r["measured_" + metric] for r in observed]
+            ax.scatter(x, y, alpha=.8)
+            low, high = min(x + y), max(x + y)
+            ax.plot([low, high], [low, high], color="gray", linestyle=":")
+            ax.set(xlabel="Original displayed value", ylabel="Measured full precision",
+                   title=NAMES[metric])
+        figures.append(save(fig, directory, "original_vs_reproduction"))
+    measured = [(r, root / "runs" / r["actual_run_id"] / "numeric.json") for r in per_seed
+                if r["actual_run_id"] and r["seed"] == MAIN_SEEDS[0]
+                and r["method_id"] in {"v3c_R_opsd", "v3c_P_opsd"}]
+    measured = [(r, f) for r, f in measured if f.is_file()]
+    figures.append(trajectories(directory, measured))
+    pairs = [r for r in effects if r["status"] == "complete" and r["contrast"] in {
+        "pgdr_minus_random_ce", "pgdr_minus_random_opsd", "pgdr_minus_compat_ce",
+        "pgdr_minus_compat_opsd", "factorial_interaction", "R_opsd_effect", "P_opsd_effect", "U_opsd_effect",
+    }]
+    if pairs:
+        keys = list(dict.fromkeys(r["contrast"] for r in pairs))
+        fig, axes = plt.subplots(1, 2, figsize=(11, max(4, len(keys)*.55)), sharey=True)
+        for ax, metric in zip(axes, ("seen_avg_score", "bwt")):
+            for stream, label, shift in zip(STREAMS, STREAM_LABELS, (-.12, .12)):
+                selected = [r for r in pairs if r["stream"] == stream]
+                ax.scatter([r[metric] for r in selected],
+                           [keys.index(r["contrast"]) + shift for r in selected], label=label)
+            ax.axvline(0, color="gray", linestyle=":")
+            ax.set(title=NAMES[metric], yticks=range(len(keys)), yticklabels=[k.replace("_", " ") for k in keys])
+            ax.legend()
+        figures.append(save(fig, directory, "paired_seed_differences"))
+    manifest = {
+        "figures": [f for f in figures if f],
+        "input_tables": ["mean_std_3seed.json", "per_seed.json", "original_vs_reproduced.json",
+                         "paired_effects.json", "runs/<actual_run_id>/numeric.json"],
+        "source": "scripts/plot_v31_results.py",
+    }
+    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest

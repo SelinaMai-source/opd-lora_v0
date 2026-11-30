@@ -974,6 +974,7 @@ class HFCausalLMBackbone(BaseBackbone):
         *,
         num_beams: Optional[int] = None,
         do_sample: Optional[bool] = None,
+        prefix_allowed_tokens_fn=None,
     ) -> List[str]:
         import torch
 
@@ -995,7 +996,9 @@ class HFCausalLMBackbone(BaseBackbone):
         gen_cfg = self._make_generation_config(max_new_tokens, num_beams=num_beams, do_sample=do_sample)
 
         with torch.no_grad():
-            outputs = self.model.generate(**inputs, generation_config=gen_cfg)
+            constraints = ({"prefix_allowed_tokens_fn": prefix_allowed_tokens_fn}
+                           if prefix_allowed_tokens_fn is not None else {})
+            outputs = self.model.generate(**inputs, generation_config=gen_cfg, **constraints)
 
         # Slice off prompt part to return only generated continuation.
         # For batched generation with padding, generated sequences are aligned to the
