@@ -1043,27 +1043,27 @@
     "contrast": "R_opsd_effect",
     "stream": "instrdialogpp",
     "seed": 789,
-    "status": "incomplete",
+    "status": "complete",
     "protocols": [
       [
         "v3c_reference_commit_reproduction",
         "citb_multiref_strict_greedy_adaptive64_v3c_reference"
       ]
     ],
-    "seen_avg_score": null,
-    "seen_avg_task_aware_score": null,
-    "forgetting": null,
-    "task_aware_forgetting": null,
-    "token_f1_mean": null,
-    "rouge_l_mean": null,
-    "bleu_mean": null,
-    "lcs_overlap_mean": null,
-    "current_score": null,
-    "current_task_aware_score": null,
-    "task_aware_score_mean": null,
-    "historical_accuracy": null,
-    "learning_accuracy": null,
-    "bwt": null
+    "seen_avg_score": -0.06578947368421056,
+    "seen_avg_task_aware_score": -0.05263157894736842,
+    "forgetting": 0.06486486486486487,
+    "task_aware_forgetting": 0.04864864864864865,
+    "token_f1_mean": -0.02415075870828598,
+    "rouge_l_mean": -0.02547373631440497,
+    "bleu_mean": -0.036043326111008134,
+    "lcs_overlap_mean": -0.0205835281552878,
+    "current_score": -0.1,
+    "current_task_aware_score": -0.1,
+    "task_aware_score_mean": -0.05263157894736842,
+    "historical_accuracy": -0.06486486486486481,
+    "learning_accuracy": 0.01315789473684209,
+    "bwt": -0.08108108108108109
   },
   {
     "contrast": "R_opsd_effect",

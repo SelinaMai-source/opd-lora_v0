@@ -22,6 +22,7 @@
 | v3c_R_ce_instrdialogpp_seed42 | 1059 | 849.912 | 691.036 | 42.938 | — |
 | v3c_P_ce_instrdialogpp_seed789 | 1059 | 829.441 | 666.717 | 42.938 | — |
 | v3c_P_ce_instrdialogpp_seed42 | 1059 | 820.919 | 656.556 | 42.938 | — |
+| v3c_R_opsd_instrdialogpp_seed789 | 1059 | 1734.041 | 698.863 | 44.627 | — |
 | v31_no_replay_ce_instrdialog_seed456 | 527 | 281.741 | 194.372 | 25.460 | — |
 | v31_no_replay_ce_instrdialog_seed789 | 527 | 276.143 | 199.539 | 25.460 | — |
 | v31_no_replay_ce_instrdialog_seed42 | 527 | 267.468 | 187.426 | 25.460 | — |
