@@ -26,7 +26,7 @@ def write_jsonl(dest, rows):
 
 def write_matrix(path, matrix):
     buffer = io.StringIO()
-    writer = csv.writer(buffer)
+    writer = csv.writer(buffer, lineterminator="\n")
     stages = sorted(map(int, matrix))
     writer.writerow(["stage", *(f"task_{s+1}" for s in stages)])
     for stage in stages:
@@ -160,7 +160,10 @@ def export_all(root, destination=None):
                 import shutil
 
                 source_dir = root / "numeric/runs" / record["actual_run_id"]
-                shutil.copytree(source_dir, destination / "runs" / record["actual_run_id"], dirs_exist_ok=True)
+                target_dir = destination / "runs" / record["actual_run_id"]
+                shutil.copytree(source_dir, target_dir, dirs_exist_ok=True)
+                write_matrix(target_dir / "strict_accuracy_matrix.csv", numeric["strict_matrix"])
+                write_matrix(target_dir / "task_aware_accuracy_matrix.csv", numeric["task_aware_matrix"])
         per_seed.append(info)
         comparison = {"original_run_id": source, "actual_run_id": info["actual_run_id"],
                       "status": record["validation_status"], "provenance_type": info["provenance_type"],

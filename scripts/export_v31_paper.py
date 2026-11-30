@@ -130,6 +130,11 @@ def write_generated(paper, results):
             r". Means and error bars use the indicated complete seed set.}\end{figure}" + "\n"
         )
     (generated / "figures.tex").write_text("\n".join(copied))
+    inscl_summary = results.parent / "inscl_intent_json/mean_std_3seed.json"
+    inscl = json.loads(inscl_summary.read_text()) if inscl_summary.is_file() else []
+    (generated / "inscl_intent_json.tex").write_text(
+        table(inscl, CORE_METRICS, "Structured-intent InsCL, a separately registered cohort.") if inscl else ""
+    )
 
 
 def export(results, destination):

@@ -177,6 +177,8 @@ def main():
                     revision = push_snapshot(args.run_root, args.original, args.history)
                 except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
                     print(f"Publication will retry: {error}", flush=True)
+                    if isinstance(error, subprocess.CalledProcessError) and error.stdout:
+                        print(error.stdout[:2500], flush=True)
                     if args.once:
                         raise
                 else:
