@@ -1,5 +1,10 @@
 {
   "figures": [
+    "component_ablation",
+    "factorial_accuracy_and_forgetting",
+    "historical_learning_and_bwt",
+    "metrics_first_panel",
+    "metrics_second_panel",
     "original_vs_reproduction",
     "learning_and_retention",
     "paired_seed_differences"

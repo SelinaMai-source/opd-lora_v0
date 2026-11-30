@@ -33,7 +33,7 @@ bleu_mean_mean,bleu_mean_sd,bwt_mean,bwt_sd,current_score_mean,current_score_sd,
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_P_ce,1,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_P_opsd,1,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_P_opsd,1,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
-,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_ce,2,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
+0.4936274780012065,0.017049541493853248,-0.03703703703703704,0.01951046991269025,0.0,0.0,0.0,0.0,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,0.07962962962962962,0.00848625128695525,0.39444444444444443,0.01469861839480329,0.4707713289768125,0.012102856211325237,0.4087719298245614,0.00803960648237866,v3c_R_ce,3,0.4727103898722316,0.015276696640256562,0.3736842105263158,0.013925006900339942,0.3789473684210526,0.009116056881941456,complete,instrdialog,0.07592592592592592,0.0032075014954979176,0.3789473684210526,0.009116056881941456,0.4780969435477623,0.012789719348007843,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_ce,1,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_opsd,1,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_opsd,1,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction

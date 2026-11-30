@@ -1,6 +1,7 @@
 {
   "figures": [
     "main_methods",
+    "factorial_ablation",
     "replay_pools",
     "all_metrics_first_panel",
     "all_metrics_second_panel",
@@ -8,6 +9,11 @@
     "fixed56_replay_rates",
     "fixed56_rho20_five_seed",
     "replay_replacement",
+    "v3c_component_ablation",
+    "v3c_factorial_accuracy_and_forgetting",
+    "v3c_historical_learning_and_bwt",
+    "v3c_metrics_first_panel",
+    "v3c_metrics_second_panel",
     "v3c_original_vs_reproduction",
     "v3c_learning_and_retention",
     "v3c_paired_seed_differences"
