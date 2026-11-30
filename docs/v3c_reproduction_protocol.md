@@ -16,6 +16,20 @@ The original per-run scorer installations were unavailable. The recorded
 reproduction uses the local evaluator's implementation and reports the observed
 scorer backend. Every reproduced trajectory has its own identity.
 
+The reference and published v3.1 code have identical evaluator, answer
+normalization, metric helpers and standalone OPSD source at the audited
+checkpoints. The newer trainer adds checkpoint and diagnostic hooks, the
+replay-budget module adds v3.1 allocations, and the CE+OPSD replay code
+adds method-specific RNG entry points. The frozen reproduction retains
+the reference path, including its original underfilled replay behavior.
+
+The local datasets contain 19 and 38 distinct task stages, respectively.
+The fit, monitor, and official evaluation examples have no within-stage
+or cross-stage overlap in either stream. The local PyTorch build is
+`2.8.0+cu128`, and the recorded Transformers and PEFT versions match the
+reference environment lock. ROUGE-L and BLEU use the locally observed
+built-in backends. The original run-specific backend is undocumented.
+
 R and P are scheduled first for both objectives and streams, using seeds 456,
 789, and 42. U follows under the same protocol. The queue verifies split
 isolation and records actual replay shortfalls, allocations, optimizer steps

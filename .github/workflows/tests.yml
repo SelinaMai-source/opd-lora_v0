@@ -23,4 +23,6 @@ jobs:
             tests.test_prototype_retrieval \
             tests.test_public_wrappers \
             tests.test_benchmark_isolation \
-            tests.test_corrected_factorial
+            tests.test_corrected_factorial \
+            tests.test_v3c_reproduction \
+            tests.test_continual_metrics
