@@ -1,5 +1,7 @@
 {
-  "figures": [],
+  "figures": [
+    "original_vs_reproduction"
+  ],
   "input_tables": [
     "mean_std_3seed.json",
     "per_seed.json",

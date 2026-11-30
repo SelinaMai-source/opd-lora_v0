@@ -2,13 +2,13 @@
 
 The historical results were released to three decimals. Differences use those displayed values and full-precision recovered or reproduced measurements.
 
-0 of 36 experimental conditions have validated records.
+1 of 36 experimental conditions have validated records.
 
 ## Per-seed results
 
 | Source run | Actual run | Status | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v3c_R_ce_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce_instrdialog_seed456 | v3c_repro_R_ce_instrdialog_seed456 | complete | 0.384 | 0.384 | 0.072 | 0.078 | 0.485 | 0.480 | 0.501 | 0.471 | 0.000 | 0.000 | 0.384 | 0.406 | 0.400 | -0.017 |
 | v3c_U_ce_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_P_ce_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_R_opsd_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -53,7 +53,7 @@ The historical results were released to three decimals. Differences use those di
 | v3c_P_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_P_opsd | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_P_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| v3c_R_ce | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_R_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_R_opsd | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_R_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -66,9 +66,9 @@ The historical results were released to three decimals. Differences use those di
 
 | Original run | Actual run | Old Acc | Measured Acc | Δ Acc | Old Forgetting | Measured Forgetting | Δ Forgetting | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v3c_R_ce_instrdialog_seed456 | — | 0.379 | — | — | 0.067 | — | — | running |
+| v3c_R_ce_instrdialog_seed456 | v3c_repro_R_ce_instrdialog_seed456 | 0.379 | 0.384 | 0.005 | 0.067 | 0.072 | 0.005 | complete |
 | v3c_U_ce_instrdialog_seed456 | — | 0.379 | — | — | 0.089 | — | — | pending |
-| v3c_P_ce_instrdialog_seed456 | — | 0.395 | — | — | 0.033 | — | — | pending |
+| v3c_P_ce_instrdialog_seed456 | — | 0.395 | — | — | 0.033 | — | — | running |
 | v3c_R_opsd_instrdialog_seed456 | — | 0.426 | — | — | 0.028 | — | — | pending |
 | v3c_U_opsd_instrdialog_seed456 | — | 0.395 | — | — | 0.061 | — | — | pending |
 | v3c_P_opsd_instrdialog_seed456 | — | 0.374 | — | — | 0.083 | — | — | pending |
