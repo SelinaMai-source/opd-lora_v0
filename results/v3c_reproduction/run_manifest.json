@@ -157,14 +157,14 @@
     "source_run_id": "v3c_P_opsd_instrdialogpp_seed789",
     "reproduction_run_id": "v3c_repro_P_opsd_instrdialogpp_seed789",
     "actual_run_id": null,
-    "validation_status": "running",
+    "validation_status": "failed",
     "provenance_type": null
   },
   {
     "source_run_id": "v3c_P_opsd_instrdialogpp_seed42",
     "reproduction_run_id": "v3c_repro_P_opsd_instrdialogpp_seed42",
     "actual_run_id": null,
-    "validation_status": "pending",
+    "validation_status": "running",
     "provenance_type": null
   },
   {

@@ -1042,7 +1042,7 @@
   {
     "original_run_id": "v3c_P_opsd_instrdialogpp_seed789",
     "actual_run_id": null,
-    "status": "running",
+    "status": "failed",
     "provenance_type": null,
     "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c_reference",
     "old_seen_avg_score": 0.403,
@@ -1082,7 +1082,7 @@
   {
     "original_run_id": "v3c_P_opsd_instrdialogpp_seed42",
     "actual_run_id": null,
-    "status": "pending",
+    "status": "running",
     "provenance_type": null,
     "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c_reference",
     "old_seen_avg_score": 0.405,
