@@ -33,7 +33,7 @@
 | sdft_reference_ema_adapter_forward_kl | instrdialog | 3/3 | complete | 0.000 ± 0.000 | 0.004 ± 0.006 | 0.002 ± 0.003 | 0.006 ± 0.010 | 0.053 ± 0.006 | 0.045 ± 0.005 | 0.052 ± 0.001 | 0.142 ± 0.021 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.004 ± 0.006 | 0.000 ± 0.000 | 0.002 ± 0.003 | -0.002 ± 0.003 |
 | sdft_reference_ema_adapter_forward_kl | instrdialogpp | 3/3 | complete | 0.000 ± 0.000 | 0.026 ± 0.022 | 0.000 ± 0.000 | 0.060 ± 0.059 | 0.071 ± 0.021 | 0.063 ± 0.020 | 0.078 ± 0.014 | 0.183 ± 0.065 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.026 ± 0.022 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
 | v3c_P_ce | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| v3c_P_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce | instrdialogpp | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_P_opsd | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_P_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_R_ce | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

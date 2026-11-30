@@ -3,6 +3,7 @@
 | Contrast | Stream | Seed | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | pgdr_minus_random_ce | instrdialog | 456 | -0.074 | -0.074 | 0.078 | 0.078 | -0.076 | -0.076 | -0.058 | -0.075 | 0.000 | 0.000 | -0.074 | -0.078 | -0.047 | -0.028 |
+| pgdr_minus_random_ce | instrdialogpp | 456 | 0.034 | 0.037 | -0.038 | -0.043 | 0.034 | 0.034 | 0.022 | 0.039 | -0.100 | -0.100 | 0.037 | 0.038 | -0.011 | 0.046 |
 | pgdr_minus_random_opsd | instrdialog | 456 | 0.063 | 0.058 | -0.050 | -0.050 | 0.079 | 0.077 | 0.065 | 0.085 | 0.000 | 0.000 | 0.058 | 0.067 | -0.011 | 0.078 |
 | factorial_interaction | instrdialog | 456 | 0.137 | 0.132 | -0.128 | -0.128 | 0.155 | 0.153 | 0.123 | 0.160 | 0.000 | 0.000 | 0.132 | 0.144 | 0.037 | 0.106 |
 | matched_no_replay_opsd_effect | instrdialog | 456 | -0.121 | -0.116 | 0.100 | 0.094 | -0.095 | -0.098 | -0.069 | -0.102 | 0.000 | 0.000 | -0.116 | -0.128 | -0.047 | -0.078 |
