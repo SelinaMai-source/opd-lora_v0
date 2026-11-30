@@ -6,7 +6,7 @@ bleu_mean_mean,bleu_mean_sd,bwt_mean,bwt_sd,current_score_mean,current_score_sd,
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_ce,1,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_ce,1,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_opsd,1,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
-,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_opsd,0,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
+,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_R_opsd,1,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_U_ce,0,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_U_ce,0,,,,,,,incomplete,instrdialogpp,,,,,,,v3c_reference_commit_reproduction
 ,,,,,,,,citb_multiref_strict_greedy_adaptive64_v3c_reference,3,,,,,,,,,v3c_U_opsd,0,,,,,,,incomplete,instrdialog,,,,,,,v3c_reference_commit_reproduction
