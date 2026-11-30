@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import fcntl
 import json
 import os
@@ -172,6 +171,12 @@ def attempt_run(row, state, args, model_files, execution_commit):
             if status["status"] == "complete":
                 raise RuntimeError(f"Validated run later lost its artifacts: {name}")
         else:
+            if not (previous / "run_metadata.json").is_file():
+                pending_file = previous.parent.parent / "attempt_metadata.json"
+                recovered = json.loads(pending_file.read_text())
+                recovered.update(status="complete", recovered_completion=True, end_time=now(), exit_code=0)
+                atomic_json(previous / "run_metadata.json", recovered)
+                atomic_json(previous / "environment.json", args.environment)
             status.update(status="complete", result_dir=str(previous))
             export_run(previous, row, args.root / "numeric")
             atomic_json(args.state_path, state)
@@ -196,10 +201,12 @@ def attempt_run(row, state, args, model_files, execution_commit):
     cfg = compiled_config(args.frozen, row, actual, dataset, args.model_root, attempt, checkpoint, identity, args.smoke)
     config = attempt / "effective_config.yaml"
     atomic_yaml(config, cfg)
+    (attempt / "reference_config.yaml").write_bytes(config_path.read_bytes())
     result = attempt / "runs" / actual
     command = [sys.executable, str(ROOT / "scripts/v3c_repro_instrument.py"), str(args.frozen), "--config", str(config)]
     metadata.update(start_time=now(), command=command, effective_config_sha256=sha256(config),
                     resumed_checkpoint=checkpoint.is_file(), status="running")
+    atomic_json(attempt / "attempt_metadata.json", metadata)
     record = {"result_dir": str(result), "start_time": metadata["start_time"]}
     status["attempts"].append(record)
     status.update(status="running")
@@ -209,6 +216,8 @@ def attempt_run(row, state, args, model_files, execution_commit):
         returncode = subprocess.run(command, cwd=args.frozen, stdout=log, stderr=subprocess.STDOUT, env={
             **os.environ, "PYTHONHASHSEED": str(row["seed"]), "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONUNBUFFERED": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+            "OPD_V3C_SMOKE_STOP_AFTER": str(args.smoke_stop_after) if args.smoke_stop_after else "",
+
         }).returncode
     metadata.update(end_time=now(), exit_code=returncode, status="failed")
     result.mkdir(parents=True, exist_ok=True)
@@ -249,6 +258,7 @@ def main():
     parser.add_argument("--run-id")
     parser.add_argument("--recover-only", action="store_true")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--smoke-stop-after", type=int, choices=[1])
     parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args()
     if git(args.frozen, "rev-parse", "HEAD") != REFERENCE or git(args.frozen, "status", "--porcelain"):
@@ -269,6 +279,8 @@ def main():
         parser.error("CUDA device unavailable")
     if args.smoke and not args.run_id:
         parser.error("Specify one registered identity for the smoke test")
+    if args.smoke_stop_after and not args.smoke:
+        parser.error("A simulated interruption is supported only for smoke tests")
     signal.signal(signal.SIGUSR1, request_stop)
     with (args.root / "queue.lock").open("a") as queue:
         fcntl.flock(queue, fcntl.LOCK_EX | fcntl.LOCK_NB)

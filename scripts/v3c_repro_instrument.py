@@ -146,6 +146,7 @@ def instrument(trainer, evaluator, state):
     trainer._v3c_resume_stage = state.resume_stage
     trainer._v3c_torch = torch
     trainer._v3c_time = time
+    trainer._v3c_smoke_stop = os.environ.get("OPD_V3C_SMOKE_STOP_AFTER")
 
     source = inspect.getsource(trainer.run_baseline)
     source = patch_once(source, "    for seg in stream_segments:\n", """    repro = cfg["reproduction"]
@@ -181,6 +182,8 @@ def instrument(trainer, evaluator, state):
             strict_best=historical_best_per_segment, aware_best=historical_best_task_aware_per_segment,
             run_dir=run_paths.run_dir, config_id=repro["identity"],
         )
+        if _v3c_smoke_stop and len(segment_metrics_rows) == int(_v3c_smoke_stop):
+            raise RuntimeError("Intentional smoke interruption after durable stage checkpoint")
 """)
     exec(compile(source, str(Path(trainer.__file__)), "exec"), trainer.__dict__)
 
