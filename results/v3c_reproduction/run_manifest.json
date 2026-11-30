@@ -149,15 +149,15 @@
   {
     "source_run_id": "v3c_R_opsd_instrdialogpp_seed42",
     "reproduction_run_id": "v3c_repro_R_opsd_instrdialogpp_seed42",
-    "actual_run_id": null,
-    "validation_status": "running",
-    "provenance_type": null
+    "actual_run_id": "v3c_repro_R_opsd_instrdialogpp_seed42",
+    "validation_status": "complete",
+    "provenance_type": "reference_commit_reproduction"
   },
   {
     "source_run_id": "v3c_P_opsd_instrdialogpp_seed789",
     "reproduction_run_id": "v3c_repro_P_opsd_instrdialogpp_seed789",
     "actual_run_id": null,
-    "validation_status": "pending",
+    "validation_status": "running",
     "provenance_type": null
   },
   {
