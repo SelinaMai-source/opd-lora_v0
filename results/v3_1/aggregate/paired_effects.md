@@ -2,6 +2,7 @@
 
 | Contrast | Stream | Seed | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pgdr_minus_random_ce | instrdialog | 456 | -0.074 | -0.074 | 0.078 | 0.078 | -0.076 | -0.076 | -0.058 | -0.075 | 0.000 | 0.000 | -0.074 | -0.078 | -0.047 | -0.028 |
 | matched_no_replay_opsd_effect | instrdialog | 456 | -0.121 | -0.116 | 0.100 | 0.094 | -0.095 | -0.098 | -0.069 | -0.102 | 0.000 | 0.000 | -0.116 | -0.128 | -0.047 | -0.078 |
 | matched_no_replay_opsd_effect | instrdialog | 789 | 0.074 | 0.063 | -0.056 | -0.050 | 0.071 | 0.076 | 0.035 | 0.069 | 0.000 | 0.000 | 0.063 | 0.078 | -0.016 | 0.094 |
 | matched_no_replay_opsd_effect | instrdialog | 42 | 0.058 | 0.063 | -0.067 | -0.078 | 0.062 | 0.060 | 0.038 | 0.064 | 0.000 | 0.000 | 0.063 | 0.061 | -0.016 | 0.078 |

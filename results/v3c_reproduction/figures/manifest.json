@@ -1,6 +1,7 @@
 {
   "figures": [
-    "original_vs_reproduction"
+    "original_vs_reproduction",
+    "paired_seed_differences"
   ],
   "input_tables": [
     "mean_std_3seed.json",

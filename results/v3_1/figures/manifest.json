@@ -8,7 +8,8 @@
     "fixed56_replay_rates",
     "fixed56_rho20_five_seed",
     "replay_replacement",
-    "v3c_original_vs_reproduction"
+    "v3c_original_vs_reproduction",
+    "v3c_paired_seed_differences"
   ],
   "input_tables": [
     "aggregate/mean_std_3seed.json",
