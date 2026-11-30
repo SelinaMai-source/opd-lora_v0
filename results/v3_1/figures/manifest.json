@@ -4,7 +4,10 @@
     "replay_pools",
     "all_metrics_first_panel",
     "all_metrics_second_panel",
-    "learning_and_retention"
+    "learning_and_retention",
+    "fixed56_replay_rates",
+    "fixed56_rho20_five_seed",
+    "replay_replacement"
   ],
   "input_tables": [
     "aggregate/mean_std_3seed.json",

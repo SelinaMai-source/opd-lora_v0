@@ -7,9 +7,8 @@
     "blocked": 3
   },
   "phase2": {
-    "running": 1,
-    "planned": 61
+    "completed": 62
   },
-  "three_seed_complete": 11,
-  "five_seed_complete": 0
+  "three_seed_complete": 29,
+  "five_seed_complete": 4
 }
