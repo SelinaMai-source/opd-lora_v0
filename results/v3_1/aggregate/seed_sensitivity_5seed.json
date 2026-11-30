@@ -1,6 +1,7 @@
 [
   {
     "training_protocol_id": "v31_fixed56",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
     "method_id": "pgdr_rho20_fixed56_ce_opsd",
     "stream": "instrdialog",
     "n": 5,
@@ -37,6 +38,7 @@
   },
   {
     "training_protocol_id": "v31_fixed56",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
     "method_id": "pgdr_rho20_fixed56_ce_opsd",
     "stream": "instrdialogpp",
     "n": 5,
@@ -73,6 +75,7 @@
   },
   {
     "training_protocol_id": "v31_fixed56",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
     "method_id": "random_rho20_fixed56_ce_opsd",
     "stream": "instrdialog",
     "n": 5,
@@ -109,6 +112,7 @@
   },
   {
     "training_protocol_id": "v31_fixed56",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
     "method_id": "random_rho20_fixed56_ce_opsd",
     "stream": "instrdialogpp",
     "n": 5,

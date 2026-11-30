@@ -2,6 +2,9 @@
   "corrected": {
     "missing": 36
   },
+  "corrected_provenance": {
+    "historical_display": 36
+  },
   "phase1": {
     "completed": 33,
     "blocked": 3
@@ -10,5 +13,12 @@
     "completed": 62
   },
   "three_seed_complete": 29,
-  "five_seed_complete": 4
+  "five_seed_complete": 4,
+  "inscl_intent_json": {
+    "completed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "running": 0,
+    "planned": 6
+  }
 }

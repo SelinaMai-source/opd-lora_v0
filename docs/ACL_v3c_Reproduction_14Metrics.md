@@ -1,0 +1,104 @@
+# v3c recovery and reproduction
+
+The historical results were released to three decimals. Differences use those displayed values and full-precision recovered or reproduced measurements.
+
+0 of 36 experimental conditions have validated records.
+
+## Per-seed results
+
+| Source run | Actual run | Status | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v3c_R_ce_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd_instrdialog_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce_instrdialog_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce_instrdialog_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce_instrdialog_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce_instrdialog_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd_instrdialog_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd_instrdialog_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd_instrdialog_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd_instrdialog_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce_instrdialogpp_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce_instrdialogpp_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce_instrdialogpp_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce_instrdialogpp_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd_instrdialogpp_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd_instrdialogpp_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd_instrdialogpp_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd_instrdialogpp_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialog_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialog_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialog_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialog_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialogpp_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialogpp_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialogpp_seed789 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialogpp_seed42 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+
+## Three-seed results
+
+| Method | Stream | n | Status | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v3c_P_ce | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_P_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_R_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd | instrdialog | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+
+## Comparison with historical values
+
+| Original run | Actual run | Old Acc | Measured Acc | Δ Acc | Old Forgetting | Measured Forgetting | Δ Forgetting | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v3c_R_ce_instrdialog_seed456 | — | 0.379 | — | — | 0.067 | — | — | running |
+| v3c_U_ce_instrdialog_seed456 | — | 0.379 | — | — | 0.089 | — | — | pending |
+| v3c_P_ce_instrdialog_seed456 | — | 0.395 | — | — | 0.033 | — | — | pending |
+| v3c_R_opsd_instrdialog_seed456 | — | 0.426 | — | — | 0.028 | — | — | pending |
+| v3c_U_opsd_instrdialog_seed456 | — | 0.395 | — | — | 0.061 | — | — | pending |
+| v3c_P_opsd_instrdialog_seed456 | — | 0.374 | — | — | 0.083 | — | — | pending |
+| v3c_R_ce_instrdialogpp_seed456 | — | 0.434 | — | — | 0.100 | — | — | pending |
+| v3c_U_ce_instrdialogpp_seed456 | — | 0.403 | — | — | 0.105 | — | — | pending |
+| v3c_P_ce_instrdialogpp_seed456 | — | 0.400 | — | — | 0.103 | — | — | pending |
+| v3c_R_opsd_instrdialogpp_seed456 | — | 0.442 | — | — | 0.068 | — | — | pending |
+| v3c_U_opsd_instrdialogpp_seed456 | — | 0.403 | — | — | 0.116 | — | — | pending |
+| v3c_P_opsd_instrdialogpp_seed456 | — | 0.416 | — | — | 0.105 | — | — | pending |
+| v3c_R_ce_instrdialog_seed789 | — | 0.411 | — | — | 0.050 | — | — | pending |
+| v3c_R_ce_instrdialog_seed42 | — | 0.316 | — | — | 0.144 | — | — | pending |
+| v3c_P_ce_instrdialog_seed789 | — | 0.374 | — | — | 0.106 | — | — | pending |
+| v3c_P_ce_instrdialog_seed42 | — | 0.353 | — | — | 0.100 | — | — | pending |
+| v3c_R_opsd_instrdialog_seed789 | — | 0.368 | — | — | 0.061 | — | — | pending |
+| v3c_R_opsd_instrdialog_seed42 | — | 0.353 | — | — | 0.089 | — | — | pending |
+| v3c_P_opsd_instrdialog_seed789 | — | 0.395 | — | — | 0.056 | — | — | pending |
+| v3c_P_opsd_instrdialog_seed42 | — | 0.395 | — | — | 0.044 | — | — | pending |
+| v3c_R_ce_instrdialogpp_seed789 | — | 0.421 | — | — | 0.095 | — | — | pending |
+| v3c_R_ce_instrdialogpp_seed42 | — | 0.432 | — | — | 0.078 | — | — | pending |
+| v3c_P_ce_instrdialogpp_seed789 | — | 0.408 | — | — | 0.097 | — | — | pending |
+| v3c_P_ce_instrdialogpp_seed42 | — | 0.411 | — | — | 0.105 | — | — | pending |
+| v3c_R_opsd_instrdialogpp_seed789 | — | 0.429 | — | — | 0.086 | — | — | pending |
+| v3c_R_opsd_instrdialogpp_seed42 | — | 0.413 | — | — | 0.100 | — | — | pending |
+| v3c_P_opsd_instrdialogpp_seed789 | — | 0.403 | — | — | 0.116 | — | — | pending |
+| v3c_P_opsd_instrdialogpp_seed42 | — | 0.405 | — | — | 0.105 | — | — | pending |
+| v3c_U_ce_instrdialog_seed789 | — | 0.389 | — | — | 0.061 | — | — | pending |
+| v3c_U_ce_instrdialog_seed42 | — | 0.374 | — | — | 0.072 | — | — | pending |
+| v3c_U_opsd_instrdialog_seed789 | — | 0.426 | — | — | 0.044 | — | — | pending |
+| v3c_U_opsd_instrdialog_seed42 | — | 0.347 | — | — | 0.056 | — | — | pending |
+| v3c_U_ce_instrdialogpp_seed789 | — | 0.418 | — | — | 0.097 | — | — | pending |
+| v3c_U_ce_instrdialogpp_seed42 | — | 0.421 | — | — | 0.116 | — | — | pending |
+| v3c_U_opsd_instrdialogpp_seed789 | — | 0.439 | — | — | 0.089 | — | — | pending |
+| v3c_U_opsd_instrdialogpp_seed42 | — | 0.405 | — | — | 0.116 | — | — | pending |

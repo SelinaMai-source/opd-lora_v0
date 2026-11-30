@@ -4,6 +4,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -24,6 +30,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -44,6 +56,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -64,6 +82,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -84,6 +108,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -104,6 +134,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -124,6 +160,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -144,6 +186,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -164,6 +212,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -184,6 +238,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -204,6 +264,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -224,6 +290,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -244,6 +316,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -264,6 +342,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -284,6 +368,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -304,6 +394,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -324,6 +420,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -344,6 +446,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -364,6 +472,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -384,6 +498,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -404,6 +524,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -424,6 +550,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -444,6 +576,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -464,6 +602,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -484,6 +628,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -504,6 +654,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -524,6 +680,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -544,6 +706,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -564,6 +732,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -584,6 +758,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -604,6 +784,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.12105263157894736,
     "seen_avg_task_aware_score": -0.1157894736842105,
     "forgetting": 0.10000000000000003,
@@ -624,6 +810,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.0736842105263158,
     "seen_avg_task_aware_score": 0.06315789473684214,
     "forgetting": -0.05555555555555558,
@@ -644,6 +836,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.05789473684210522,
     "seen_avg_task_aware_score": 0.06315789473684208,
     "forgetting": -0.06666666666666668,
@@ -664,6 +862,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.05526315789473679,
     "seen_avg_task_aware_score": 0.055263157894736736,
     "forgetting": -0.02702702702702703,
@@ -684,6 +888,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.10263157894736835,
     "seen_avg_task_aware_score": 0.10263157894736835,
     "forgetting": -0.08648648648648644,
@@ -704,6 +914,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.023684210526315808,
     "seen_avg_task_aware_score": -0.026315789473684126,
     "forgetting": 0.024324324324324298,
@@ -724,6 +940,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -744,6 +966,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -764,6 +992,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -784,6 +1018,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -804,6 +1044,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -824,6 +1070,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -844,6 +1096,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -864,6 +1122,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -884,6 +1148,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -904,6 +1174,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -924,6 +1200,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -944,6 +1226,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -964,6 +1252,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -984,6 +1278,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1004,6 +1304,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1024,6 +1330,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1044,6 +1356,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1064,6 +1382,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1084,6 +1408,16 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1104,6 +1438,16 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1124,6 +1468,16 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1144,6 +1498,16 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1164,6 +1528,16 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1184,6 +1558,16 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1204,6 +1588,16 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1224,6 +1618,16 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1244,6 +1648,16 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1264,6 +1678,16 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1284,6 +1708,16 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1304,6 +1738,16 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1324,6 +1768,16 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1344,6 +1798,16 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1364,6 +1828,16 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1384,6 +1858,16 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1404,6 +1888,16 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1424,6 +1918,16 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1444,6 +1948,16 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1464,6 +1978,16 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1484,6 +2008,16 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1504,6 +2038,16 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1524,6 +2068,16 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1544,6 +2098,16 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "incomplete",
+    "protocols": [
+      [
+        "v3c_matched_current",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ],
+      [
+        "v3c_reference_commit_reproduction",
+        "citb_multiref_strict_greedy_adaptive64_v3c_reference"
+      ]
+    ],
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,
     "forgetting": null,
@@ -1564,6 +2128,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.0052631578947367474,
     "seen_avg_task_aware_score": 0.021052631578947323,
     "forgetting": -0.005555555555555536,
@@ -1584,6 +2154,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.0368421052631579,
     "seen_avg_task_aware_score": 0.02631578947368418,
     "forgetting": -0.03333333333333334,
@@ -1604,6 +2180,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.01578947368421052,
     "seen_avg_task_aware_score": 0.021052631578947434,
     "forgetting": -0.011111111111111127,
@@ -1624,6 +2206,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.0052631578947368585,
     "seen_avg_task_aware_score": -0.0052631578947368585,
     "forgetting": -0.0027027027027026612,
@@ -1644,6 +2232,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.01578947368421063,
     "seen_avg_task_aware_score": 0.01842105263157906,
     "forgetting": 0.00810810810810808,
@@ -1664,6 +2258,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.0026315789473684292,
     "seen_avg_task_aware_score": -0.0026315789473683737,
     "forgetting": 0.008108108108108109,
@@ -1684,6 +2284,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.04210526315789476,
     "seen_avg_task_aware_score": 0.02631578947368418,
     "forgetting": -0.05555555555555555,
@@ -1704,6 +2310,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.0052631578947368585,
     "seen_avg_task_aware_score": -0.0052631578947369695,
     "forgetting": 0.027777777777777818,
@@ -1724,6 +2336,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.07368421052631585,
     "seen_avg_task_aware_score": 0.07368421052631585,
     "forgetting": -0.07222222222222222,
@@ -1744,6 +2362,12 @@
     "stream": "instrdialog",
     "seed": 2024,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.005263157894736803,
     "seen_avg_task_aware_score": 0.005263157894736803,
     "forgetting": -0.005555555555555564,
@@ -1764,6 +2388,12 @@
     "stream": "instrdialog",
     "seed": 2025,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.036842105263157954,
     "seen_avg_task_aware_score": 0.03157894736842115,
     "forgetting": 0.011111111111111086,
@@ -1784,6 +2414,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 5.551115123125783e-17,
     "seen_avg_task_aware_score": -0.005263157894736803,
     "forgetting": -0.00540540540540542,
@@ -1804,6 +2440,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.01578947368421063,
     "seen_avg_task_aware_score": -0.018421052631579005,
     "forgetting": 0.005405405405405406,
@@ -1824,6 +2466,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.002631578947368318,
     "seen_avg_task_aware_score": 0.0,
     "forgetting": -0.005405405405405406,
@@ -1844,6 +2492,12 @@
     "stream": "instrdialogpp",
     "seed": 2024,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.0026315789473683737,
     "seen_avg_task_aware_score": 0.0052631578947368585,
     "forgetting": -0.002702702702702675,
@@ -1864,6 +2518,12 @@
     "stream": "instrdialogpp",
     "seed": 2025,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.023684210526315808,
     "seen_avg_task_aware_score": 0.021052631578947434,
     "forgetting": -0.03513513513513515,
@@ -1884,6 +2544,12 @@
     "stream": "instrdialog",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.021052631578947267,
     "seen_avg_task_aware_score": 0.02631578947368418,
     "forgetting": -0.05,
@@ -1904,6 +2570,12 @@
     "stream": "instrdialog",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.05263157894736842,
     "seen_avg_task_aware_score": 0.05789473684210528,
     "forgetting": -0.011111111111111113,
@@ -1924,6 +2596,12 @@
     "stream": "instrdialog",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.057894736842105166,
     "seen_avg_task_aware_score": -0.05789473684210522,
     "forgetting": 0.03888888888888889,
@@ -1944,6 +2622,12 @@
     "stream": "instrdialogpp",
     "seed": 456,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": 0.005263157894736914,
     "seen_avg_task_aware_score": 0.010526315789473772,
     "forgetting": -0.0027027027027027167,
@@ -1964,6 +2648,12 @@
     "stream": "instrdialogpp",
     "seed": 789,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.026315789473684292,
     "seen_avg_task_aware_score": -0.028947368421052555,
     "forgetting": 0.027027027027027015,
@@ -1984,6 +2674,12 @@
     "stream": "instrdialogpp",
     "seed": 42,
     "status": "complete",
+    "protocols": [
+      [
+        "v31_fixed56",
+        "citb_multiref_strict_greedy_adaptive64_v3c"
+      ]
+    ],
     "seen_avg_score": -0.015789473684210575,
     "seen_avg_task_aware_score": -0.013157894736842146,
     "forgetting": 0.018918918918918934,

@@ -1,0 +1,11 @@
+{
+  "figures": [],
+  "input_tables": [
+    "mean_std_3seed.json",
+    "per_seed.json",
+    "original_vs_reproduced.json",
+    "paired_effects.json",
+    "runs/<actual_run_id>/numeric.json"
+  ],
+  "source": "scripts/plot_v31_results.py"
+}
