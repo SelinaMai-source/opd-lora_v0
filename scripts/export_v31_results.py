@@ -40,9 +40,9 @@ def corrected_entries():
         }
 
 
-def numeric_run(path, stream):
+def numeric_run(path, stream, *, task_count=None):
     stages = sorted(path.glob("segment_*/eval_metrics.json"))
-    count = expected_tasks(stream)
+    count = expected_tasks(stream) if task_count is None else task_count
     if len(stages) != count:
         raise ValueError(f"Expected {count} stages, found {len(stages)}")
     train, eval_rows, strict_matrix, aware_matrix, diag = [], [], {}, {}, {}
@@ -59,10 +59,23 @@ def numeric_run(path, stream):
         strict_matrix[index], aware_matrix[index], diag[index] = strict, aware, strict[index]
         metrics = {key: payload.get(key, extra.get(key)) for key in OLD_KEYS}
         metrics.update(continual_metrics(strict, diag, ids))
+        if not isclose(metrics["seen_avg_score"], mean(strict.values()), abs_tol=1e-12):
+            raise ValueError(f"Stage {index} seen accuracy does not match its matrix")
+        if not isclose(metrics["seen_avg_task_aware_score"], mean(aware.values()), abs_tol=1e-12):
+            raise ValueError(f"Stage {index} task-aware accuracy does not match its matrix")
+        task_counts = extra.get("task_counts")
+        if task_counts is not None:
+            for task in ids:
+                item = task_counts[str(task)]
+                if item["n"] <= 0 or not (
+                    isclose(item["strict_correct"] / item["n"], strict[task], abs_tol=1e-12)
+                    and isclose(item["task_aware_correct"] / item["n"], aware[task], abs_tol=1e-12)
+                ):
+                    raise ValueError(f"Per-task counts disagree with accuracy at stage {index}, task {task}")
         eval_rows.append({
             "stage": index, **metrics,
             "evaluation_seconds": payload.get("evaluation_seconds"), "peak_gpu_bytes": payload.get("peak_gpu_bytes"),
-            "metric_libraries": extra.get("metric_libraries"),
+            "metric_libraries": extra.get("metric_libraries"), "task_counts": task_counts,
         })
         train_path = src.with_name("train_metrics.json")
         train_payload = json.loads(train_path.read_text()) if train_path.is_file() else {}
@@ -77,7 +90,8 @@ def numeric_run(path, stream):
                 "presentations", "n_replay_actual", "n_replay_target", "n_related", "n_degraded",
                 "replacement_target", "replacement_actual", "replacement_fraction", "replay_repeated",
                 "replay_unique_shortage", "memory_plan_sha256", "current_plan_sha256", "current_permutation_sha256",
-                "memory_ids", "current_ids",
+                "memory_ids", "current_ids", "n_current", "n_unique", "fallback_count", "shortfall",
+                "replay_source_segment_ids", "replay_example_sha256",
             )},
             "inscl_seconds": sum(
                 v for k, v in train_payload.get("inscl_audit", {}).items() if k.endswith("_seconds")

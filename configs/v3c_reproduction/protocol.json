@@ -1,0 +1,8 @@
+{
+  "reference_commit": "9d94b1449ac386cdc178c7fbede260fe3833d3fe",
+  "training_protocol_id": "v3c_reference_commit_reproduction",
+  "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c_reference",
+  "seeds": [456, 789, 42],
+  "priority_selectors": [["R", "P"], ["U"]],
+  "checkpoint_retention": "Latest atomic adapter/optimizer/RNG resume state until completion; all stages keep losslessly compressed predictions and full precision metrics; the final adapter and checksums are retained after validation."
+}

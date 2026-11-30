@@ -53,10 +53,10 @@ def resume_stage(path, *, lora, method, new_run_dir, config_id):
             sid = row["segment_id"]
             stage = f"segment_{sid:03d}"
             shutil.copytree(old / stage, new / stage)
-            debug = old / "eval_debug" / f"eval_segment_{sid:03d}.json"
-            if debug.is_file():
-                (new / "eval_debug").mkdir(exist_ok=True)
-                shutil.copy2(debug, new / "eval_debug" / debug.name)
+            for debug in (old / "eval_debug").glob(f"eval_segment_{sid:03d}.json*"):
+                if debug.name.endswith((".json", ".json.gz")):
+                    (new / "eval_debug").mkdir(exist_ok=True)
+                    shutil.copy2(debug, new / "eval_debug" / debug.name)
         save_jsonl(str(new / "metrics.jsonl"), state["rows"])
         logs = old / "replay_log.jsonl"
         if logs.exists():
