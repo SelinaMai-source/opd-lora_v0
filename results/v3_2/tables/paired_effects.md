@@ -6,12 +6,12 @@
 | fixed56_P_minus_R | instrdialog | 5 | 0.031 | 0.034 | complete |
 | fixed56_P_minus_R | instrdialogpp | 3 | -0.004 | -0.002 | complete |
 | fixed56_P_minus_R | instrdialogpp | 5 | 0.003 | 0.007 | complete |
-| fixed56_U_minus_R | instrdialog | 2 | — | — | incomplete |
-| fixed56_U_minus_R | instrdialog | 2 | — | — | incomplete |
+| fixed56_U_minus_R | instrdialog | 3 | 0.058 | 0.056 | complete |
+| fixed56_U_minus_R | instrdialog | 3 | — | — | incomplete |
 | fixed56_U_minus_R | instrdialogpp | 2 | — | — | incomplete |
 | fixed56_U_minus_R | instrdialogpp | 2 | — | — | incomplete |
-| fixed56_P_minus_U | instrdialog | 2 | — | — | incomplete |
-| fixed56_P_minus_U | instrdialog | 2 | — | — | incomplete |
+| fixed56_P_minus_U | instrdialog | 3 | -0.021 | -0.019 | complete |
+| fixed56_P_minus_U | instrdialog | 3 | — | — | incomplete |
 | fixed56_P_minus_U | instrdialogpp | 2 | — | — | incomplete |
 | fixed56_P_minus_U | instrdialogpp | 2 | — | — | incomplete |
 | component_full_minus_related | instrdialog | 0 | — | — | incomplete |
