@@ -53,9 +53,8 @@ def export_run(path, row, public_root):
         return
     numeric = numeric_run(path, row["stream"])
     public_meta = {k: v for k, v in meta.items() if k != "command"}
-    public_meta["command"] = (
-        "python scripts/v3c_repro_instrument.py ${FROZEN_WORKTREE} --config ${EFFECTIVE_CONFIG}"
-    )
+    launcher = "v3c_repro_offload.py" if meta.get("cpu_offload_stages") else "v3c_repro_instrument.py"
+    public_meta["command"] = "python scripts/" + launcher + " ${FROZEN_WORKTREE} --config ${EFFECTIVE_CONFIG}"
     public_meta["environment"] = json.loads((path / "environment.json").read_text())
     public_meta["splits"] = json.loads((path / "splits.json").read_text())
     numeric["provenance"] = public_meta

@@ -72,3 +72,9 @@ python -m scripts.run_p0_inscl --v31-root "$OPD_RUN_ROOT" \
   --run-root "$OPD_RUN_ROOT/inscl_intent_json" \
   --model-root "$OPD_MODEL_ROOT" --data-root "$OPD_DATA_ROOT"
 ```
+
+For a failed stage that exceeded GPU memory, `--retry-failed --run-id <original ID>
+--cpu-offload-stage <one-based stage>` resumes the checkpoint and stores autograd
+saved tensors on CPU for that stage only. The training source, random streams,
+precision, batching and optimizer are the same. The run metadata records the
+offloaded stages and the launcher hash.

@@ -199,11 +199,17 @@ def attempt_run(row, state, args, model_files, execution_commit):
     attempt = attempts / f"{len(status['attempts'])+1:03d}"
     attempt.mkdir(parents=True)
     cfg = compiled_config(args.frozen, row, actual, dataset, args.model_root, attempt, checkpoint, identity, args.smoke)
+    launcher = "v3c_repro_instrument.py"
+    if args.cpu_offload_stage:
+        launcher = "v3c_repro_offload.py"
+        cfg["reproduction"]["cpu_offload_stages"] = sorted(set(args.cpu_offload_stage))
+        metadata.update(cpu_offload_stages=cfg["reproduction"]["cpu_offload_stages"],
+                        offload_launcher_sha256=sha256(ROOT / "scripts" / launcher))
     config = attempt / "effective_config.yaml"
     atomic_yaml(config, cfg)
     (attempt / "reference_config.yaml").write_bytes(config_path.read_bytes())
     result = attempt / "runs" / actual
-    command = [sys.executable, str(ROOT / "scripts/v3c_repro_instrument.py"), str(args.frozen), "--config", str(config)]
+    command = [sys.executable, str(ROOT / "scripts" / launcher), str(args.frozen), "--config", str(config)]
     metadata.update(start_time=now(), command=command, effective_config_sha256=sha256(config),
                     resumed_checkpoint=checkpoint.is_file(), status="running")
     atomic_json(attempt / "attempt_metadata.json", metadata)
@@ -260,6 +266,8 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--smoke-stop-after", type=int, choices=[1])
     parser.add_argument("--retry-failed", action="store_true")
+    parser.add_argument("--cpu-offload-stage", action="append", type=int, default=[],
+                        help="Store autograd tensors on CPU during this one-based stage; repeatable")
     args = parser.parse_args()
     if git(args.frozen, "rev-parse", "HEAD") != REFERENCE or git(args.frozen, "status", "--porcelain"):
         parser.error("Expected a clean detached reference worktree")
@@ -273,6 +281,13 @@ def main():
         return
     if args.run_id and args.run_id not in {row["original_run_id"] for row in manifest}:
         parser.error("Unregistered original run ID")
+    if args.cpu_offload_stage:
+        row = next((row for row in manifest if row["original_run_id"] == args.run_id), None)
+        if row is None:
+            parser.error("Specify the run receiving CPU offload with --run-id")
+        stage_count = 2 if args.smoke else expected_tasks(row["stream"])
+        if any(stage < 1 or stage > stage_count for stage in args.cpu_offload_stage):
+            parser.error(f"CPU offload stage must be between 1 and {stage_count}")
     args.state_path = args.root / ("smoke_status.json" if args.smoke else "status.json")
     args.environment = environment()
     if not args.environment["gpu"]:

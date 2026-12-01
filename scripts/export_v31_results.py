@@ -85,6 +85,7 @@ def numeric_run(path, stream, *, task_count=None):
             **{key: train_payload.get(key) for key in (
                 "batches", "training_seconds", "rollout_completion_tokens", "num_total_tokens",
                 "opsd_effective_examples", "opsd_skipped_long", "skipped_unsupervised", "optimizer",
+                "saved_tensor_device",
             )},
             **{key: replay.get(key) for key in (
                 "presentations", "n_replay_actual", "n_replay_target", "n_related", "n_degraded",
