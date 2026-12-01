@@ -644,7 +644,7 @@
   {
     "contrast": "fixed56_U_minus_R",
     "stream": "instrdialogpp",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v31_fixed56",
@@ -751,7 +751,7 @@
   {
     "contrast": "fixed56_U_minus_R",
     "stream": "instrdialogpp",
-    "n": 0,
+    "n": 1,
     "expected_n": 5,
     "status": "incomplete",
     "training_protocol_id": "v31_fixed56",
@@ -1072,7 +1072,7 @@
   {
     "contrast": "fixed56_P_minus_U",
     "stream": "instrdialogpp",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v31_fixed56",
@@ -1179,7 +1179,7 @@
   {
     "contrast": "fixed56_P_minus_U",
     "stream": "instrdialogpp",
-    "n": 0,
+    "n": 1,
     "expected_n": 5,
     "status": "incomplete",
     "training_protocol_id": "v31_fixed56",

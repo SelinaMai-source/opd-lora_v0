@@ -3,7 +3,7 @@
 | Method | Stream | n | Status | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | compat_uniform_rho20_fixed56_ce_opsd | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| compat_uniform_rho20_fixed56_ce_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| compat_uniform_rho20_fixed56_ce_opsd | instrdialogpp | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | no_replay_rho00_fixed56_ce_opsd | instrdialog | 3/3 | complete | 0.344 ± 0.030 | 0.351 ± 0.034 | 0.093 ± 0.037 | 0.089 ± 0.035 | 0.436 ± 0.026 | 0.431 ± 0.027 | 0.462 ± 0.029 | 0.422 ± 0.028 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.351 ± 0.034 | 0.363 ± 0.032 | 0.395 ± 0.014 | -0.054 ± 0.025 |
 | no_replay_rho00_fixed56_ce_opsd | instrdialogpp | 3/3 | complete | 0.345 ± 0.011 | 0.352 ± 0.017 | 0.149 ± 0.010 | 0.143 ± 0.012 | 0.465 ± 0.013 | 0.459 ± 0.014 | 0.528 ± 0.009 | 0.460 ± 0.014 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.352 ± 0.017 | 0.354 ± 0.012 | 0.439 ± 0.024 | -0.096 ± 0.025 |
 | pgdr_rho10_fixed56_ce_opsd | instrdialog | 3/3 | complete | 0.363 ± 0.018 | 0.374 ± 0.019 | 0.094 ± 0.024 | 0.085 ± 0.023 | 0.469 ± 0.029 | 0.466 ± 0.028 | 0.493 ± 0.021 | 0.458 ± 0.030 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.374 ± 0.019 | 0.383 ± 0.019 | 0.382 ± 0.027 | -0.020 ± 0.045 |
