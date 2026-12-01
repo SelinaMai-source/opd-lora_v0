@@ -8,6 +8,7 @@
     "all_metrics_panel_1",
     "all_metrics_panel_2",
     "stability_plasticity_tradeoff",
+    "prototype_paired_seed_effects",
     "factorial_interaction",
     "replay_task_coverage",
     "replay_concentration",

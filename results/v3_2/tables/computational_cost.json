@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "run_id": "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456",
+    "steps": 527,
+    "training_seconds": 772.1464252192527,
+    "evaluation_seconds": 196.28087733872235,
+    "peak_gpu_bytes": 37137682432
+  }
+]
