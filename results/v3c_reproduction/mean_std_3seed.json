@@ -374,7 +374,7 @@
     "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c_reference",
     "method_id": "v3c_U_opsd",
     "stream": "instrdialog",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "seen_avg_score_mean": null,
