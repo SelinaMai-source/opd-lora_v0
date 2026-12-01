@@ -2,7 +2,7 @@
 
 The historical results were released to three decimals. Differences use those displayed values and full-precision recovered or reproduced measurements.
 
-26 of 36 experimental conditions have validated records.
+27 of 36 experimental conditions have validated records.
 
 ## Per-seed results
 
@@ -18,7 +18,7 @@ The historical results were released to three decimals. Differences use those di
 | v3c_U_ce_instrdialogpp_seed456 | v3c_repro_U_ce_instrdialogpp_seed456 | complete | 0.408 | 0.408 | 0.111 | 0.114 | 0.532 | 0.524 | 0.581 | 0.522 | 0.000 | 0.000 | 0.408 | 0.419 | 0.429 | -0.022 |
 | v3c_P_ce_instrdialogpp_seed456 | v3c_repro_P_ce_instrdialogpp_seed456 | complete | 0.439 | 0.442 | 0.078 | 0.078 | 0.571 | 0.564 | 0.602 | 0.561 | 0.000 | 0.000 | 0.442 | 0.451 | 0.453 | -0.014 |
 | v3c_R_opsd_instrdialogpp_seed456 | v3c_repro_R_opsd_instrdialogpp_seed456 | complete | 0.411 | 0.411 | 0.114 | 0.116 | 0.533 | 0.526 | 0.579 | 0.521 | 0.100 | 0.100 | 0.411 | 0.419 | 0.461 | -0.051 |
-| v3c_U_opsd_instrdialogpp_seed456 | — | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd_instrdialogpp_seed456 | v3c_repro_U_opsd_instrdialogpp_seed456 | complete | 0.461 | 0.463 | 0.062 | 0.062 | 0.580 | 0.571 | 0.606 | 0.569 | 0.100 | 0.100 | 0.463 | 0.470 | 0.450 | 0.011 |
 | v3c_P_opsd_instrdialogpp_seed456 | v3c_repro_P_opsd_instrdialogpp_seed456 | complete | 0.426 | 0.426 | 0.086 | 0.086 | 0.557 | 0.549 | 0.594 | 0.548 | 0.200 | 0.200 | 0.426 | 0.432 | 0.445 | -0.019 |
 | v3c_R_ce_instrdialog_seed789 | v3c_repro_R_ce_instrdialog_seed789 | complete | 0.358 | 0.368 | 0.089 | 0.078 | 0.463 | 0.455 | 0.474 | 0.458 | 0.000 | 0.000 | 0.368 | 0.378 | 0.411 | -0.056 |
 | v3c_R_ce_instrdialog_seed42 | v3c_repro_R_ce_instrdialog_seed42 | complete | 0.379 | 0.384 | 0.078 | 0.072 | 0.486 | 0.483 | 0.506 | 0.483 | 0.000 | 0.000 | 0.384 | 0.400 | 0.416 | -0.039 |
@@ -60,7 +60,7 @@ The historical results were released to three decimals. Differences use those di
 | v3c_U_ce | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_U_ce | instrdialogpp | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_U_opsd | instrdialog | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| v3c_U_opsd | instrdialogpp | 0/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_opsd | instrdialogpp | 1/3 | incomplete | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Comparison with historical values
 
@@ -76,7 +76,7 @@ The historical results were released to three decimals. Differences use those di
 | v3c_U_ce_instrdialogpp_seed456 | v3c_repro_U_ce_instrdialogpp_seed456 | 0.403 | 0.408 | 0.005 | 0.105 | 0.111 | 0.006 | complete |
 | v3c_P_ce_instrdialogpp_seed456 | v3c_repro_P_ce_instrdialogpp_seed456 | 0.400 | 0.439 | 0.039 | 0.103 | 0.078 | -0.025 | complete |
 | v3c_R_opsd_instrdialogpp_seed456 | v3c_repro_R_opsd_instrdialogpp_seed456 | 0.442 | 0.411 | -0.031 | 0.068 | 0.114 | 0.046 | complete |
-| v3c_U_opsd_instrdialogpp_seed456 | — | 0.403 | — | — | 0.116 | — | — | running |
+| v3c_U_opsd_instrdialogpp_seed456 | v3c_repro_U_opsd_instrdialogpp_seed456 | 0.403 | 0.461 | 0.058 | 0.116 | 0.062 | -0.054 | complete |
 | v3c_P_opsd_instrdialogpp_seed456 | v3c_repro_P_opsd_instrdialogpp_seed456 | 0.416 | 0.426 | 0.010 | 0.105 | 0.086 | -0.019 | complete |
 | v3c_R_ce_instrdialog_seed789 | v3c_repro_R_ce_instrdialog_seed789 | 0.411 | 0.358 | -0.053 | 0.050 | 0.089 | 0.039 | complete |
 | v3c_R_ce_instrdialog_seed42 | v3c_repro_R_ce_instrdialog_seed42 | 0.316 | 0.379 | 0.063 | 0.144 | 0.078 | -0.066 | complete |
@@ -94,7 +94,7 @@ The historical results were released to three decimals. Differences use those di
 | v3c_R_opsd_instrdialogpp_seed42 | v3c_repro_R_opsd_instrdialogpp_seed42 | 0.413 | 0.392 | -0.021 | 0.100 | 0.127 | 0.027 | complete |
 | v3c_P_opsd_instrdialogpp_seed789 | — | 0.403 | — | — | 0.116 | — | — | failed |
 | v3c_P_opsd_instrdialogpp_seed42 | v3c_repro_P_opsd_instrdialogpp_seed42 | 0.405 | 0.424 | 0.019 | 0.105 | 0.095 | -0.010 | complete |
-| v3c_U_ce_instrdialog_seed789 | — | 0.389 | — | — | 0.061 | — | — | pending |
+| v3c_U_ce_instrdialog_seed789 | — | 0.389 | — | — | 0.061 | — | — | running |
 | v3c_U_ce_instrdialog_seed42 | — | 0.374 | — | — | 0.072 | — | — | pending |
 | v3c_U_opsd_instrdialog_seed789 | — | 0.426 | — | — | 0.044 | — | — | pending |
 | v3c_U_opsd_instrdialog_seed42 | — | 0.347 | — | — | 0.056 | — | — | pending |
