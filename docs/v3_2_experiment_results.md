@@ -1,6 +1,6 @@
 # v3.2 Final Controlled Experiments
 
-The registered matched controls contain 10 validated runs.
+The registered matched controls contain 11 validated runs.
 ## Results
 
 - [Per Seed Results](../results/v3_2/tables/per_seed_results.md)

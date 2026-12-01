@@ -268345,5 +268345,2856 @@
     "replacement_actual": 0,
     "budget_fraction": 0.19642857142857142,
     "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 0,
+    "candidate_task_ids": [],
+    "compatible_task_ids": [],
+    "candidate_cosines": [],
+    "ranked_task_ids": [],
+    "selected_cosines": [],
+    "distinct_tasks": 0,
+    "concentration": 0.0,
+    "cumulative_replay_by_task": {},
+    "related_sources": [],
+    "degraded_sources": [],
+    "selected_hashes": [],
+    "actual_replay": 0,
+    "presentations": 45,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.0,
+    "optimizer_steps": 23
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 1,
+    "candidate_task_ids": [
+      0
+    ],
+    "compatible_task_ids": [],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8219172398280726,
+        "raw_dot": 0.8237427622461269,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [],
+    "selected_cosines": [
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726,
+      0.8219172398280726
+    ],
+    "distinct_tasks": 1,
+    "concentration": 1.0,
+    "cumulative_replay_by_task": {
+      "0": 10
+    },
+    "related_sources": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "degraded_sources": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "selected_hashes": [
+      "5719ba7d0354ad7bf10afaafd736cd3be3fda67277716335cbaef7ca5b9395eb",
+      "82d908516c20c675207b2629154cb0c02d4f5d8acc131c4eaf14c4f0e08b5fef",
+      "57242f4fc3cd51cc3f63161d03101c1bdea5a270cdee0673b8cc8040d9d42c04",
+      "e7a5ac8c4af383d838f4ed6e2f9e3ff468a4365f118a8c0eaa8015763a359893",
+      "2622d8b7a0e4c0411e648cabc2edfa511010e3510853fba2be5b4408f7416351",
+      "e6c5cc0ba8e36badd89ccf3f01d32d4ea7168a0c68aa6c29dbad1ad2d9901576",
+      "5d21a1405a4dd6755cf109c3c5d2e0ee94d84102f8c9e93a72d680b037dca628",
+      "59fec50be780d2e2e1bc23e50b1958b4911dc9c37b94724a82ce4cc4fbc86d20",
+      "9928b2a11bb393b6030e454811a56d5335f3d40b32453db2efb455cae404bc1b",
+      "1a3578e60254c9cc0a0e7c4969e789a00f40f59e477a9c35211dddb37ac0cbbf"
+    ],
+    "actual_replay": 10,
+    "presentations": 55,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.18181818181818182,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 2,
+    "candidate_task_ids": [
+      0,
+      1
+    ],
+    "compatible_task_ids": [
+      1
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8161058750480629,
+        "raw_dot": 0.819088864734681,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8307410867240431,
+        "raw_dot": 0.8298631645260173,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      1
+    ],
+    "selected_cosines": [
+      0.8307410867240431,
+      0.8307410867240431,
+      0.8307410867240431,
+      0.8307410867240431,
+      0.8307410867240431,
+      0.8307410867240431,
+      0.8161058750480629,
+      0.8307410867240431,
+      0.8161058750480629,
+      0.8161058750480629,
+      0.8161058750480629
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.6363636363636364,
+    "cumulative_replay_by_task": {
+      "0": 14,
+      "1": 7
+    },
+    "related_sources": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "degraded_sources": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "selected_hashes": [
+      "9f33b3c69d17e67c3bda80a4b5e256b09ef03f6426e569baa5b2a1a367d6d507",
+      "b7bfcf310164c76ce81cfe0dd4c1c41f52e693742ad988ddc1332bb4d8f19df4",
+      "a9f2c1247a9e1e6c17d0293cfcb8cd922b32e35f3d8be534226db03f78d527e1",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "62aeb0ffda6076f94af4f1feb04716ee855de1064750356280cfa53923c96d8a",
+      "9f82965a140075b05b8719cfd01bdff35f9bb94f35bff7c9dca0937ca778a17a",
+      "2622d8b7a0e4c0411e648cabc2edfa511010e3510853fba2be5b4408f7416351",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "82d908516c20c675207b2629154cb0c02d4f5d8acc131c4eaf14c4f0e08b5fef",
+      "1a3578e60254c9cc0a0e7c4969e789a00f40f59e477a9c35211dddb37ac0cbbf",
+      "59fec50be780d2e2e1bc23e50b1958b4911dc9c37b94724a82ce4cc4fbc86d20"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 3,
+    "candidate_task_ids": [
+      0,
+      1,
+      2
+    ],
+    "compatible_task_ids": [
+      1,
+      2
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.83070119823992,
+        "raw_dot": 0.831621241760871,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8113482621935519,
+        "raw_dot": 0.8084335475625011,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8584911422754131,
+        "raw_dot": 0.8566310877067806,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      2,
+      1
+    ],
+    "selected_cosines": [
+      0.8584911422754131,
+      0.8584911422754131,
+      0.8584911422754131,
+      0.8584911422754131,
+      0.8584911422754131,
+      0.8584911422754131,
+      0.83070119823992,
+      0.8113482621935519,
+      0.83070119823992,
+      0.8113482621935519,
+      0.8113482621935519
+    ],
+    "distinct_tasks": 3,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 16,
+      "1": 10,
+      "2": 6
+    },
+    "related_sources": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "degraded_sources": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "selected_hashes": [
+      "f8fea6fa9d1f9e89ed429295c210eb2e0e5c4a44bea42af50b7ec4e19a56bbb0",
+      "0a4cafe80e960f7fa6ab8783900efa55431a7dd5951a02600613a1559e946657",
+      "1a0b1a3ccd18e581cfc2847eea2ebc5257d4874ccecba0af0aefce812626b88a",
+      "4aefe424f055de330d39fa149d7d720d744ba7e3edb1eee26d3015c2b8bd044b",
+      "8e420a4b3a61a4c1ab64acba3fc196690fb771e7cdef03a381a2b97b0f2778b7",
+      "5ac41971a76892ee2c87377d6d0f71eaa74c620c940e0115ab3a87d116fca1ec",
+      "5719ba7d0354ad7bf10afaafd736cd3be3fda67277716335cbaef7ca5b9395eb",
+      "a9f2c1247a9e1e6c17d0293cfcb8cd922b32e35f3d8be534226db03f78d527e1",
+      "1a3578e60254c9cc0a0e7c4969e789a00f40f59e477a9c35211dddb37ac0cbbf",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "64878dfeef2303e3b4558f5ab1f3952bf8b2ea006d205ccc0a26b924f437d503"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 4,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compatible_task_ids": [],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.7514533157498655,
+        "raw_dot": 0.754141225125295,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.7994464036493405,
+        "raw_dot": 0.7985393283340727,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.7481248354821805,
+        "raw_dot": 0.748345282092373,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.749410595774758,
+        "raw_dot": 0.7477286153827265,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [],
+    "selected_cosines": [
+      0.7514533157498655,
+      0.7994464036493405,
+      0.7481248354821805,
+      0.7481248354821805,
+      0.7514533157498655,
+      0.749410595774758,
+      0.7994464036493405,
+      0.7994464036493405,
+      0.7994464036493405,
+      0.7994464036493405,
+      0.7994464036493405
+    ],
+    "distinct_tasks": 4,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 18,
+      "1": 16,
+      "2": 8,
+      "3": 1
+    },
+    "related_sources": [
+      0,
+      1,
+      2,
+      2,
+      0,
+      3
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selected_hashes": [
+      "57242f4fc3cd51cc3f63161d03101c1bdea5a270cdee0673b8cc8040d9d42c04",
+      "62aeb0ffda6076f94af4f1feb04716ee855de1064750356280cfa53923c96d8a",
+      "6588e3d62cddbb1c2a6fcaf180bb0f6ed9a88231d5c0f9937c5636156e3e3412",
+      "f8fea6fa9d1f9e89ed429295c210eb2e0e5c4a44bea42af50b7ec4e19a56bbb0",
+      "1a3578e60254c9cc0a0e7c4969e789a00f40f59e477a9c35211dddb37ac0cbbf",
+      "6850872730b3827226847f68b6dd44d1d0604dcd4db0e3335bda5d0239badaa0",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "64878dfeef2303e3b4558f5ab1f3952bf8b2ea006d205ccc0a26b924f437d503",
+      "1c40ddfe1a4611d9e03e7897a594cc5850fbf0e9d9cb62ac7229455baa8ac82e",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 5,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "compatible_task_ids": [],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.818854787691933,
+        "raw_dot": 0.8198457339772176,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8506910358535468,
+        "raw_dot": 0.847721865120775,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8635114213777793,
+        "raw_dot": 0.8617288053125662,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8588359071427837,
+        "raw_dot": 0.8548874414588283,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7916148609873297,
+        "raw_dot": 0.7899191133417389,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [],
+    "selected_cosines": [
+      0.8588359071427837,
+      0.8506910358535468,
+      0.8635114213777793,
+      0.818854787691933,
+      0.8506910358535468,
+      0.8588359071427837,
+      0.8506910358535468,
+      0.8506910358535468,
+      0.8506910358535468,
+      0.8506910358535468,
+      0.8506910358535468
+    ],
+    "distinct_tasks": 4,
+    "concentration": 0.6363636363636364,
+    "cumulative_replay_by_task": {
+      "0": 19,
+      "1": 23,
+      "2": 9,
+      "3": 3
+    },
+    "related_sources": [
+      3,
+      1,
+      2,
+      0,
+      1,
+      3
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selected_hashes": [
+      "a86b0086a10058dfd7b39c33f2d1473ac8c470e67c6616b84e2241b94ee9c01d",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "4aefe424f055de330d39fa149d7d720d744ba7e3edb1eee26d3015c2b8bd044b",
+      "59fec50be780d2e2e1bc23e50b1958b4911dc9c37b94724a82ce4cc4fbc86d20",
+      "a9f2c1247a9e1e6c17d0293cfcb8cd922b32e35f3d8be534226db03f78d527e1",
+      "8d42868ebfe44e001f810ad654566bcc15823832d9f873d90045e2ad48f81e4e",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb",
+      "9f82965a140075b05b8719cfd01bdff35f9bb94f35bff7c9dca0937ca778a17a",
+      "62aeb0ffda6076f94af4f1feb04716ee855de1064750356280cfa53923c96d8a",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "b7bfcf310164c76ce81cfe0dd4c1c41f52e693742ad988ddc1332bb4d8f19df4"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 6,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "compatible_task_ids": [
+      4,
+      5
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.7615019591949924,
+        "raw_dot": 0.7630133898594522,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8090355230844881,
+        "raw_dot": 0.8068355124850655,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.7458103781442298,
+        "raw_dot": 0.7448465874823,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.7629693817780123,
+        "raw_dot": 0.7600492577848144,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.8016302311183479,
+        "raw_dot": 0.8005319255428276,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8003179683206648,
+        "raw_dot": 0.797336615907625,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      4,
+      5
+    ],
+    "selected_cosines": [
+      0.8016302311183479,
+      0.8016302311183479,
+      0.8016302311183479,
+      0.8016302311183479,
+      0.8016302311183479,
+      0.8016302311183479,
+      0.8090355230844881,
+      0.7615019591949924,
+      0.7458103781442298,
+      0.7629693817780123,
+      0.8003179683206648
+    ],
+    "distinct_tasks": 6,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 20,
+      "1": 24,
+      "2": 10,
+      "3": 4,
+      "4": 6,
+      "5": 1
+    },
+    "related_sources": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "degraded_sources": [
+      1,
+      0,
+      2,
+      3,
+      5
+    ],
+    "selected_hashes": [
+      "dfea0cdf6e3e2e5172a37b213b1074738046433d6e54a52b86d70f9d6da9e94e",
+      "9fe9a4fe7ad6bf97b31f786c47df98b59008c214476d04a454fe0f25dfb7fc14",
+      "8f6ae252c0ebdc09bc25a74ac1a803cf10c9c0354db0c3fdee822a823fa7baa9",
+      "5ac2a7550e8b1cb3ea2a41d36a93ded2d8a95a5279e6de3e319b5a28dc999e3a",
+      "db51687756befbd015f5548345f9f62e6d0fb5803e4c1bc26b8838e5adfff29b",
+      "301347091d6a623ec76ca66f62df8d3039a1c2116375a91ebb137c0be1aba57f",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "59fec50be780d2e2e1bc23e50b1958b4911dc9c37b94724a82ce4cc4fbc86d20",
+      "1a0b1a3ccd18e581cfc2847eea2ebc5257d4874ccecba0af0aefce812626b88a",
+      "c503cae0bcb1188adfa1cd07eb2bbbbd1f61430fb90d8da4263bd1270320fd9c",
+      "0ef6fe6e1408fe104bb8da047b1d5f441c8e7e67330417969deb29eb33fe182c"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 7,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "compatible_task_ids": [
+      1,
+      2,
+      3
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.7874405155301771,
+        "raw_dot": 0.7896053373672203,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8441657687151491,
+        "raw_dot": 0.8425124672753554,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8338605413306373,
+        "raw_dot": 0.8334182722501282,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.766164818950199,
+        "raw_dot": 0.7638147133499444,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7775824101610744,
+        "raw_dot": 0.777109435035527,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.801005844063839,
+        "raw_dot": 0.798630717398737,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7589899449517855,
+        "raw_dot": 0.7573248957337455,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      1,
+      2,
+      3
+    ],
+    "selected_cosines": [
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.8441657687151491,
+      0.7874405155301771
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.9090909090909091,
+    "cumulative_replay_by_task": {
+      "0": 21,
+      "1": 34,
+      "2": 10,
+      "3": 4,
+      "4": 6,
+      "5": 1
+    },
+    "related_sources": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "selected_hashes": [
+      "62aeb0ffda6076f94af4f1feb04716ee855de1064750356280cfa53923c96d8a",
+      "b7bfcf310164c76ce81cfe0dd4c1c41f52e693742ad988ddc1332bb4d8f19df4",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "9f33b3c69d17e67c3bda80a4b5e256b09ef03f6426e569baa5b2a1a367d6d507",
+      "64878dfeef2303e3b4558f5ab1f3952bf8b2ea006d205ccc0a26b924f437d503",
+      "a9f2c1247a9e1e6c17d0293cfcb8cd922b32e35f3d8be534226db03f78d527e1",
+      "1c40ddfe1a4611d9e03e7897a594cc5850fbf0e9d9cb62ac7229455baa8ac82e",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "9f82965a140075b05b8719cfd01bdff35f9bb94f35bff7c9dca0937ca778a17a",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb",
+      "2622d8b7a0e4c0411e648cabc2edfa511010e3510853fba2be5b4408f7416351"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 8,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "compatible_task_ids": [
+      0
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8372161458854372,
+        "raw_dot": 0.8390785791398798,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8856394281268399,
+        "raw_dot": 0.8834424461681465,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8807325105846222,
+        "raw_dot": 0.8798048311609818,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8314115150959293,
+        "raw_dot": 0.8284276185000863,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.8108449689316363,
+        "raw_dot": 0.8099277897808861,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8486226423726276,
+        "raw_dot": 0.8456636451091981,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.8049275838208108,
+        "raw_dot": 0.8027415481492426,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.8587784082610147,
+        "raw_dot": 0.8570994820134956,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      0
+    ],
+    "selected_cosines": [
+      0.8372161458854372,
+      0.8372161458854372,
+      0.8372161458854372,
+      0.8372161458854372,
+      0.8372161458854372,
+      0.8372161458854372,
+      0.8049275838208108,
+      0.8049275838208108,
+      0.8049275838208108,
+      0.8049275838208108,
+      0.8049275838208108
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 34,
+      "2": 10,
+      "3": 4,
+      "4": 6,
+      "5": 1,
+      "6": 5
+    },
+    "related_sources": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "degraded_sources": [
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "selected_hashes": [
+      "2622d8b7a0e4c0411e648cabc2edfa511010e3510853fba2be5b4408f7416351",
+      "9928b2a11bb393b6030e454811a56d5335f3d40b32453db2efb455cae404bc1b",
+      "82d908516c20c675207b2629154cb0c02d4f5d8acc131c4eaf14c4f0e08b5fef",
+      "59fec50be780d2e2e1bc23e50b1958b4911dc9c37b94724a82ce4cc4fbc86d20",
+      "5d21a1405a4dd6755cf109c3c5d2e0ee94d84102f8c9e93a72d680b037dca628",
+      "57242f4fc3cd51cc3f63161d03101c1bdea5a270cdee0673b8cc8040d9d42c04",
+      "43d1fc845244ecf7b9444023ba4dd2ee2c9b4dc6b00dbfe9c9d38385635e37b4",
+      "6bfab5bdc724b119ddad7b1e92db53513bc422f560431dca59a97f85453eb02b",
+      "670aaaa9fdc0be5dbd5ec5f192aed7614263daec15f9d927e2544e1a93b4f743",
+      "5892663469f38a3d83ff2db8c0e3509f9e0684a2b631f4491438fbd73d14acdf",
+      "5b1ade9967a4e4caf3fa733d192b5aeeb82be750c4d6ddeb2485ffc68ddad13c"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 9,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "compatible_task_ids": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.7931625039881885,
+        "raw_dot": 0.7953178156462855,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.7992923578550296,
+        "raw_dot": 0.7977016244836932,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8632175225646077,
+        "raw_dot": 0.8627323023796407,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8181850680869587,
+        "raw_dot": 0.8156495112338007,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.6790752561562159,
+        "raw_dot": 0.6786406613359759,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.746692462656517,
+        "raw_dot": 0.7444547581953884,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7016681587967116,
+        "raw_dot": 0.7001066410990688,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.8050133441201851,
+        "raw_dot": 0.8038345934016888,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.8464361146059224,
+        "raw_dot": 0.8447545077784753,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      3,
+      7,
+      1,
+      0
+    ],
+    "selected_cosines": [
+      0.8181850680869587,
+      0.8181850680869587,
+      0.8181850680869587,
+      0.8181850680869587,
+      0.8181850680869587,
+      0.8181850680869587,
+      0.7992923578550296,
+      0.7992923578550296,
+      0.7992923578550296,
+      0.7992923578550296,
+      0.7992923578550296
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 39,
+      "2": 10,
+      "3": 10,
+      "4": 6,
+      "5": 1,
+      "6": 5
+    },
+    "related_sources": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selected_hashes": [
+      "5bd012f44b1432dd4452a3f18999a31f80db0d2996c7b09da7b04b7092bb6d48",
+      "885bf4fc7df62700add4c3a46f78916b7bde01a48e4af358232a2f828e4d0a6f",
+      "46a1c6833019771491df3534b2bfdf229525faa31dd706a38e00ea2ad936491f",
+      "c503cae0bcb1188adfa1cd07eb2bbbbd1f61430fb90d8da4263bd1270320fd9c",
+      "2a425510a0588568f084c8765be906aeaa06f24664d120ec982e6ef4cd77039c",
+      "4b1f4d69d7fcc435e6eb01980e79541392e96217f333054496a087466ac1ca41",
+      "64878dfeef2303e3b4558f5ab1f3952bf8b2ea006d205ccc0a26b924f437d503",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "9f82965a140075b05b8719cfd01bdff35f9bb94f35bff7c9dca0937ca778a17a",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 10,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "compatible_task_ids": [
+      1,
+      2,
+      3,
+      7,
+      9
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8199817858951836,
+        "raw_dot": 0.821320559353353,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8935559226890627,
+        "raw_dot": 0.8908129182148059,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8169156690776511,
+        "raw_dot": 0.8155732832810827,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8039214342613633,
+        "raw_dot": 0.8005631428739193,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7856411238280763,
+        "raw_dot": 0.7842890147983326,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8434642684536495,
+        "raw_dot": 0.8400268828841035,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.8056593116156757,
+        "raw_dot": 0.8029967952612083,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.8392846918668778,
+        "raw_dot": 0.8371492019493871,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.8732848587587133,
+        "raw_dot": 0.8706071229176473,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.7746135094954738,
+        "raw_dot": 0.7726180494319124,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      1,
+      7,
+      2,
+      3,
+      9
+    ],
+    "selected_cosines": [
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.8935559226890627,
+      0.7856411238280763
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.9090909090909091,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 49,
+      "2": 10,
+      "3": 10,
+      "4": 7,
+      "5": 1,
+      "6": 5
+    },
+    "related_sources": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      4
+    ],
+    "selected_hashes": [
+      "9f33b3c69d17e67c3bda80a4b5e256b09ef03f6426e569baa5b2a1a367d6d507",
+      "1c40ddfe1a4611d9e03e7897a594cc5850fbf0e9d9cb62ac7229455baa8ac82e",
+      "a9f2c1247a9e1e6c17d0293cfcb8cd922b32e35f3d8be534226db03f78d527e1",
+      "64878dfeef2303e3b4558f5ab1f3952bf8b2ea006d205ccc0a26b924f437d503",
+      "62aeb0ffda6076f94af4f1feb04716ee855de1064750356280cfa53923c96d8a",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "07cf3b5922798246d0fcd9b36b223aee5467aa56d1e7013fb98a4ce40b61bc3e",
+      "9f82965a140075b05b8719cfd01bdff35f9bb94f35bff7c9dca0937ca778a17a",
+      "b7bfcf310164c76ce81cfe0dd4c1c41f52e693742ad988ddc1332bb4d8f19df4",
+      "8f6ae252c0ebdc09bc25a74ac1a803cf10c9c0354db0c3fdee822a823fa7baa9"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 11,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "compatible_task_ids": [
+      4,
+      6
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.7931235397119872,
+        "raw_dot": 0.7963343425963103,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8641022996311771,
+        "raw_dot": 0.8635272490193984,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.803791396393753,
+        "raw_dot": 0.8044058765124191,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.80577635027036,
+        "raw_dot": 0.8043454644649586,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.8240113755259973,
+        "raw_dot": 0.8245770592484121,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8335657144656389,
+        "raw_dot": 0.8321707671293552,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.9413135239112739,
+        "raw_dot": 0.9404653436230319,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.7922302989242035,
+        "raw_dot": 0.7921202770037326,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.8670465940239656,
+        "raw_dot": 0.8664726108545437,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.7510663197371097,
+        "raw_dot": 0.7509381819896532,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.8540495668710228,
+        "raw_dot": 0.8529801589302224,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      6,
+      4
+    ],
+    "selected_cosines": [
+      0.9413135239112739,
+      0.9413135239112739,
+      0.9413135239112739,
+      0.9413135239112739,
+      0.9413135239112739,
+      0.9413135239112739,
+      0.80577635027036,
+      0.80577635027036,
+      0.80577635027036,
+      0.80577635027036,
+      0.80577635027036
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 49,
+      "2": 10,
+      "3": 15,
+      "4": 7,
+      "5": 1,
+      "6": 11
+    },
+    "related_sources": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "degraded_sources": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected_hashes": [
+      "6bfab5bdc724b119ddad7b1e92db53513bc422f560431dca59a97f85453eb02b",
+      "9c4518d32cdc70676ea73529be6daa39eb7edbf975070564010587255b2404e9",
+      "497d2d713af23bb89772fe39ce2319fcce1692ea21efa48482d9d2f461eb1111",
+      "920d3bbce9b9c0488b98ec954be7bd629da44c5e61c7b5d8fd5bd713715aed35",
+      "670aaaa9fdc0be5dbd5ec5f192aed7614263daec15f9d927e2544e1a93b4f743",
+      "0d0123907250030e198d50c74c26baddea9ceea2f101a2eca8cdb411d58485f2",
+      "c503cae0bcb1188adfa1cd07eb2bbbbd1f61430fb90d8da4263bd1270320fd9c",
+      "2a425510a0588568f084c8765be906aeaa06f24664d120ec982e6ef4cd77039c",
+      "efe852f4887ca2cef006b2fe770e51ba83520c43ee30ce83f638291dd2c18894",
+      "5bd012f44b1432dd4452a3f18999a31f80db0d2996c7b09da7b04b7092bb6d48",
+      "46a1c6833019771491df3534b2bfdf229525faa31dd706a38e00ea2ad936491f"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 12,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "compatible_task_ids": [
+      1,
+      2,
+      3,
+      7,
+      9,
+      10
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8424214319696645,
+        "raw_dot": 0.8461715135908889,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8593881208464359,
+        "raw_dot": 0.8591611283368934,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8125670995752574,
+        "raw_dot": 0.8135148841363389,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8688256471436059,
+        "raw_dot": 0.867631120574174,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7627663782612121,
+        "raw_dot": 0.7635965725937695,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8431032853691224,
+        "raw_dot": 0.8420304207260187,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7971985985041139,
+        "raw_dot": 0.7968001597455157,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.7678291427194843,
+        "raw_dot": 0.7680308450263169,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.8820508059480804,
+        "raw_dot": 0.8818209079362305,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.7810848750596123,
+        "raw_dot": 0.7812652645228191,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.8766008271418544,
+        "raw_dot": 0.8758548041330414,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.8506108165175977,
+        "raw_dot": 0.8519365645682058,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      10,
+      3,
+      1,
+      2,
+      9,
+      7
+    ],
+    "selected_cosines": [
+      0.8766008271418544,
+      0.8766008271418544,
+      0.8766008271418544,
+      0.8766008271418544,
+      0.8766008271418544,
+      0.8766008271418544,
+      0.8593881208464359,
+      0.8593881208464359,
+      0.8593881208464359,
+      0.8593881208464359,
+      0.8593881208464359
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 54,
+      "2": 10,
+      "3": 15,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 6
+    },
+    "related_sources": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selected_hashes": [
+      "69a58c43c6df56f28fd80b6566f3dbbb88854e333fb65b3096220766a127dd1e",
+      "a8c39b1655a991e8f657acb1bdfdcedbe46228e3488b82ec0bb8bb01957abcd2",
+      "09a6276ba8a557f47af5c95dafb0ed3e25c90c8c9ee36fb918196380708f8e9d",
+      "b96395465a0f9618a64d67ff647c363141a735a9df29aaa46740f3f991f4ddac",
+      "97c09f6b07e2c2a2da38e6d98a43b283928926df0819093a27b7e78abff3a35e",
+      "dc900a70c38df6e549b237869a193762794161d0c82dab28c5a2343630248c29",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb",
+      "64878dfeef2303e3b4558f5ab1f3952bf8b2ea006d205ccc0a26b924f437d503",
+      "1c40ddfe1a4611d9e03e7897a594cc5850fbf0e9d9cb62ac7229455baa8ac82e",
+      "705bea45fc669ac91df1b5b8237b1015a3345b986ca601ea86b58c548da16a59",
+      "9f33b3c69d17e67c3bda80a4b5e256b09ef03f6426e569baa5b2a1a367d6d507"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 13,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "compatible_task_ids": [
+      1,
+      2,
+      3,
+      7,
+      9,
+      10,
+      12
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.800829080521251,
+        "raw_dot": 0.8016199577170653,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8124294790923213,
+        "raw_dot": 0.809413864644398,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8364935690286119,
+        "raw_dot": 0.8345811434788857,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8311316833110829,
+        "raw_dot": 0.8271266597841702,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.8347453226447472,
+        "raw_dot": 0.8327720013191993,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8647995959775495,
+        "raw_dot": 0.8607205472692385,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7746487247801551,
+        "raw_dot": 0.7715914180121217,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.7754480694249178,
+        "raw_dot": 0.7729768404176411,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.8361136519412454,
+        "raw_dot": 0.8330130354062248,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.7472049419167688,
+        "raw_dot": 0.7448000815224987,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.8398804018104475,
+        "raw_dot": 0.8362716611113683,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.8337965483543668,
+        "raw_dot": 0.832216156013601,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 12,
+        "cosine": 0.8311765909918392,
+        "raw_dot": 0.8299343519802278,
+        "embedding_l2": 1.0009799364400567,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      10,
+      2,
+      12,
+      3,
+      1,
+      7,
+      9
+    ],
+    "selected_cosines": [
+      0.8398804018104475,
+      0.8398804018104475,
+      0.8398804018104475,
+      0.8398804018104475,
+      0.8398804018104475,
+      0.8398804018104475,
+      0.8361136519412454,
+      0.8361136519412454,
+      0.8361136519412454,
+      0.8361136519412454,
+      0.8361136519412454
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 54,
+      "2": 10,
+      "3": 15,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 12,
+      "8": 5
+    },
+    "related_sources": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "degraded_sources": [
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "selected_hashes": [
+      "c931cb4daf238ebb6529eebb02d1504b71972423ec3a67fa377eb13b00a66690",
+      "22ffd331dc0e423c08eb4f4076ab87f1602cb74db54cb1fab372ecfcd594955b",
+      "242c7cebc5d5fa9f56ec220f902220648838612e64fb9e2870d86acd95bef8b0",
+      "a8c39b1655a991e8f657acb1bdfdcedbe46228e3488b82ec0bb8bb01957abcd2",
+      "97c09f6b07e2c2a2da38e6d98a43b283928926df0819093a27b7e78abff3a35e",
+      "09a6276ba8a557f47af5c95dafb0ed3e25c90c8c9ee36fb918196380708f8e9d",
+      "aa27648448c66f4cb275209cd45780be57ce201f957139bd82f8802b959fe087",
+      "d86707ea53644cb036f5a39dbbc5fc690b103c9805340b70b294ec4397fb5476",
+      "6f1aa26773dfcf31a47dafd162936adacee4808795ba3d7027f4991340d7569c",
+      "654aed8246aef979d25dc05fb9a05f043c12448d4daab4d39864bfa43d059a28",
+      "4e5721c84d75281c74fb52b4264f05f63314e8400389eb46beedc3a6a34bfcf4"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 14,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "compatible_task_ids": [
+      4,
+      6,
+      11
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.711485808462955,
+        "raw_dot": 0.712609498313725,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.7517372536246247,
+        "raw_dot": 0.7493896967287128,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.7020482860977139,
+        "raw_dot": 0.7008573367007287,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.6964187359405314,
+        "raw_dot": 0.6934726002962748,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7004525192430849,
+        "raw_dot": 0.699209791868725,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.7819852851079641,
+        "raw_dot": 0.7787569802310372,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7230699016847598,
+        "raw_dot": 0.7206419527405643,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.6784661229262375,
+        "raw_dot": 0.6767037906313504,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.676248642838214,
+        "raw_dot": 0.6741391799314442,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.6243860961271936,
+        "raw_dot": 0.6227444739804469,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.7180732590648434,
+        "raw_dot": 0.7154105916579283,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.7320089423156692,
+        "raw_dot": 0.731053423218782,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 12,
+        "cosine": 0.7039774309731065,
+        "raw_dot": 0.7033408673692065,
+        "embedding_l2": 1.0009799364400567,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 13,
+        "cosine": 0.7208112298454933,
+        "raw_dot": 0.7176758840056863,
+        "embedding_l2": 0.9975279311726425,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      11,
+      6,
+      4
+    ],
+    "selected_cosines": [
+      0.7320089423156692,
+      0.7320089423156692,
+      0.7320089423156692,
+      0.7320089423156692,
+      0.7320089423156692,
+      0.7320089423156692,
+      0.7517372536246247,
+      0.7517372536246247,
+      0.7517372536246247,
+      0.7517372536246247,
+      0.7517372536246247
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 59,
+      "2": 10,
+      "3": 15,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 12,
+      "8": 5,
+      "11": 6
+    },
+    "related_sources": [
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "degraded_sources": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selected_hashes": [
+      "437b0cbd3198ffd9c0faa830077910d372bf2e0f294f9ada4a2417e964d0d678",
+      "99bc24007fc08ff827001875e18d223bb81ed50003fcd006b7c322ec22dbbe94",
+      "a74ff4751a560497814431a794a262e50cf364a807f1e6250b500771a2dfb4e4",
+      "f72d076c835175aed56451ee9d13acb6f8389c1238264529572e205e254d2edb",
+      "ee355057d36df0fa7f1fd1bbc7be31af03325d0fed872bdc74e8fddbcd0b5e72",
+      "90b99370371cbf4bc085342685824e08fcefb5c4a4c7fa02c4cfc7e122204542",
+      "62aeb0ffda6076f94af4f1feb04716ee855de1064750356280cfa53923c96d8a",
+      "1c40ddfe1a4611d9e03e7897a594cc5850fbf0e9d9cb62ac7229455baa8ac82e",
+      "9f82965a140075b05b8719cfd01bdff35f9bb94f35bff7c9dca0937ca778a17a",
+      "b7bfcf310164c76ce81cfe0dd4c1c41f52e693742ad988ddc1332bb4d8f19df4",
+      "babcf5074f19eb20d4d4add0932132c6a6198991d1c20120932fe01f6a0568fb"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 15,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "compatible_task_ids": [
+      4,
+      6,
+      11,
+      14
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8075675331946826,
+        "raw_dot": 0.8107076712410617,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.790206030297724,
+        "raw_dot": 0.7895543878996705,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.7939758700060903,
+        "raw_dot": 0.794456296605631,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.8411991474012406,
+        "raw_dot": 0.8395716220717837,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7586357493684194,
+        "raw_dot": 0.7590356451490265,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.849398368459367,
+        "raw_dot": 0.8478418720312675,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7596902471218515,
+        "raw_dot": 0.7588848368070558,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.7376398300882347,
+        "raw_dot": 0.737419925093036,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.7966786440862687,
+        "raw_dot": 0.7960244447977942,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.7103109544108965,
+        "raw_dot": 0.7100766609917173,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.8230177700165665,
+        "raw_dot": 0.8218563045455483,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.8026011287327595,
+        "raw_dot": 0.8034013586763535,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 12,
+        "cosine": 0.8617996976247589,
+        "raw_dot": 0.8630054154469917,
+        "embedding_l2": 1.0009799364400567,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 13,
+        "cosine": 0.8629145976029455,
+        "raw_dot": 0.8611418422258339,
+        "embedding_l2": 0.9975279311726425,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 14,
+        "cosine": 0.7119173231172456,
+        "raw_dot": 0.7108747943855178,
+        "embedding_l2": 0.998117669471255,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      11,
+      6,
+      4,
+      14
+    ],
+    "selected_cosines": [
+      0.8026011287327595,
+      0.8026011287327595,
+      0.8026011287327595,
+      0.8026011287327595,
+      0.8026011287327595,
+      0.8026011287327595,
+      0.8411991474012406,
+      0.8411991474012406,
+      0.8411991474012406,
+      0.8411991474012406,
+      0.8411991474012406
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 59,
+      "2": 10,
+      "3": 20,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 12,
+      "8": 5,
+      "11": 12
+    },
+    "related_sources": [
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "degraded_sources": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected_hashes": [
+      "437b0cbd3198ffd9c0faa830077910d372bf2e0f294f9ada4a2417e964d0d678",
+      "3827a4053adca6e0a5892789f1fa961721e3d557c644457a7e6306c83580a3c0",
+      "c8e6d82e015fdca75f387aefebeade11ca8fc94ef7407bd5d81333e5c6f1d846",
+      "a7db048a1e130f9ff90de29b579218c66edc10dbaa394d45b5e87ee99e84d426",
+      "a74ff4751a560497814431a794a262e50cf364a807f1e6250b500771a2dfb4e4",
+      "f72d076c835175aed56451ee9d13acb6f8389c1238264529572e205e254d2edb",
+      "a86b0086a10058dfd7b39c33f2d1473ac8c470e67c6616b84e2241b94ee9c01d",
+      "efe852f4887ca2cef006b2fe770e51ba83520c43ee30ce83f638291dd2c18894",
+      "8d42868ebfe44e001f810ad654566bcc15823832d9f873d90045e2ad48f81e4e",
+      "46a1c6833019771491df3534b2bfdf229525faa31dd706a38e00ea2ad936491f",
+      "885bf4fc7df62700add4c3a46f78916b7bde01a48e4af358232a2f828e4d0a6f"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 16,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "compatible_task_ids": [
+      4,
+      6,
+      11,
+      14,
+      15
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.7632492894221622,
+        "raw_dot": 0.7660711481109956,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.8145987707084933,
+        "raw_dot": 0.813771972142149,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.7149368671246764,
+        "raw_dot": 0.7152332010282976,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.7334416917472872,
+        "raw_dot": 0.731883212922412,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7862499191572133,
+        "raw_dot": 0.78651452344684,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.7796739084671849,
+        "raw_dot": 0.7780969360919698,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.8081905805601536,
+        "raw_dot": 0.807179966230251,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.6933029875041082,
+        "raw_dot": 0.6929642758854015,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.7750069598525988,
+        "raw_dot": 0.774223050625551,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.6566572284683068,
+        "raw_dot": 0.6563155905665781,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.7848906695004169,
+        "raw_dot": 0.78363371129808,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.816627604838446,
+        "raw_dot": 0.8172861095754342,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 12,
+        "cosine": 0.792654190494776,
+        "raw_dot": 0.7936119691147638,
+        "embedding_l2": 1.0009799364400567,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 13,
+        "cosine": 0.7714971788441457,
+        "raw_dot": 0.7697655730989936,
+        "embedding_l2": 0.9975279311726425,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 14,
+        "cosine": 0.7774943726677435,
+        "raw_dot": 0.7762079291972555,
+        "embedding_l2": 0.998117669471255,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 15,
+        "cosine": 0.7381426153721822,
+        "raw_dot": 0.7386201765175429,
+        "embedding_l2": 1.0004187229123642,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      11,
+      6,
+      4,
+      14,
+      15
+    ],
+    "selected_cosines": [
+      0.816627604838446,
+      0.816627604838446,
+      0.816627604838446,
+      0.816627604838446,
+      0.816627604838446,
+      0.816627604838446,
+      0.7750069598525988,
+      0.7750069598525988,
+      0.7750069598525988,
+      0.7750069598525988,
+      0.7750069598525988
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 59,
+      "2": 10,
+      "3": 20,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 12,
+      "8": 10,
+      "11": 18
+    },
+    "related_sources": [
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "degraded_sources": [
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "selected_hashes": [
+      "3827a4053adca6e0a5892789f1fa961721e3d557c644457a7e6306c83580a3c0",
+      "ee355057d36df0fa7f1fd1bbc7be31af03325d0fed872bdc74e8fddbcd0b5e72",
+      "437b0cbd3198ffd9c0faa830077910d372bf2e0f294f9ada4a2417e964d0d678",
+      "c8e6d82e015fdca75f387aefebeade11ca8fc94ef7407bd5d81333e5c6f1d846",
+      "90b99370371cbf4bc085342685824e08fcefb5c4a4c7fa02c4cfc7e122204542",
+      "a74ff4751a560497814431a794a262e50cf364a807f1e6250b500771a2dfb4e4",
+      "d86707ea53644cb036f5a39dbbc5fc690b103c9805340b70b294ec4397fb5476",
+      "4e5721c84d75281c74fb52b4264f05f63314e8400389eb46beedc3a6a34bfcf4",
+      "2729fd9836900a9923b1603fb1880c8eefe3da1dc2376ca845d3e866ecaa4a6d",
+      "f355b79d6a0fe7d80e0a890e87720d956a86561cad05a20bac245897246005b3",
+      "1e057017213a07dd8d369c220dd95cca7084bc3df97645ec315bce050fab8d2a"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 17,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "compatible_task_ids": [
+      4,
+      6,
+      11,
+      14,
+      15,
+      16
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.774714368760401,
+        "raw_dot": 0.7794450863025304,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.7545437095948395,
+        "raw_dot": 0.7555872056336739,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.7588270525084131,
+        "raw_dot": 0.7609637934259581,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.7440748466631544,
+        "raw_dot": 0.7442760278344736,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.7208367255865178,
+        "raw_dot": 0.7228101675009384,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.7365229438604286,
+        "raw_dot": 0.7367975951010521,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7416754495837106,
+        "raw_dot": 0.7425260738775705,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.6982644441094834,
+        "raw_dot": 0.699598577530196,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.7737906735614728,
+        "raw_dot": 0.7748634940054444,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.736776245595259,
+        "raw_dot": 0.7381605342848161,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.7512028048833724,
+        "raw_dot": 0.7518000672948801,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.7461115217796892,
+        "raw_dot": 0.7485055466881931,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 12,
+        "cosine": 0.7750912213177464,
+        "raw_dot": 0.7778905262686209,
+        "embedding_l2": 1.0009799364400567,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 13,
+        "cosine": 0.7097965057002915,
+        "raw_dot": 0.7099033304019713,
+        "embedding_l2": 0.9975279311726425,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 14,
+        "cosine": 0.7024944183750531,
+        "raw_dot": 0.7030155211634792,
+        "embedding_l2": 0.998117669471255,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 15,
+        "cosine": 0.7207583135983828,
+        "raw_dot": 0.7229558280642436,
+        "embedding_l2": 1.0004187229123642,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 16,
+        "cosine": 0.821627553676355,
+        "raw_dot": 0.82397562285405,
+        "embedding_l2": 1.000228158349963,
+        "format_compatible": true
+      }
+    ],
+    "ranked_task_ids": [
+      16,
+      11,
+      6,
+      4,
+      15,
+      14
+    ],
+    "selected_cosines": [
+      0.821627553676355,
+      0.821627553676355,
+      0.821627553676355,
+      0.821627553676355,
+      0.821627553676355,
+      0.821627553676355,
+      0.7737906735614728,
+      0.7737906735614728,
+      0.7737906735614728,
+      0.7737906735614728,
+      0.7737906735614728
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 59,
+      "2": 10,
+      "3": 20,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 12,
+      "8": 15,
+      "11": 18,
+      "16": 6
+    },
+    "related_sources": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "degraded_sources": [
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "selected_hashes": [
+      "df144d479e517ea04b4e442d5af23520dc19cba3f7200d839f0c07e443083cda",
+      "464f83c70976f08602d4523518a72a7caa43e9739b2f31a619015adeae1bb5a2",
+      "f8034921acb6206318bca4ddd22c5bc8dc77ebbef22b8ab47b101dbad0ed3a30",
+      "9bca02fc8279c0d8d4b5b2cce8c63007822dff678e72e918101feec680ff13e4",
+      "66ed96adf70044e840e931de6a5d3757f079511325501b5e95c55b40044ba01a",
+      "9112b6491a7c1626325a3aae22f3ddb64956f407aace51d44acfb121d355d5e0",
+      "aa27648448c66f4cb275209cd45780be57ce201f957139bd82f8802b959fe087",
+      "4426f316687f279bb3342a27f13274e8537f0892c8483d11fe73b323d27009e6",
+      "d86707ea53644cb036f5a39dbbc5fc690b103c9805340b70b294ec4397fb5476",
+      "4e5721c84d75281c74fb52b4264f05f63314e8400389eb46beedc3a6a34bfcf4",
+      "6f1aa26773dfcf31a47dafd162936adacee4808795ba3d7027f4991340d7569c"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "method_id": "dual_replay_full_matched_current_ce_opsd",
+    "stream": "instrdialog",
+    "seed": 456,
+    "training_protocol_id": "v3c_matched_current",
+    "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c",
+    "stage": 18,
+    "candidate_task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "compatible_task_ids": [
+      1,
+      2,
+      3,
+      7,
+      9,
+      10,
+      12,
+      13
+    ],
+    "candidate_cosines": [
+      {
+        "segment_id": 0,
+        "cosine": 0.8016264683256097,
+        "raw_dot": 0.8041227860524032,
+        "embedding_l2": 1.0034682155176478,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 1,
+        "cosine": 0.831994940129593,
+        "raw_dot": 0.8306676269057789,
+        "embedding_l2": 0.9987571487695273,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 2,
+        "cosine": 0.8091166406164833,
+        "raw_dot": 0.8089817588590904,
+        "embedding_l2": 1.0001862887572504,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 3,
+        "cosine": 0.7596993142803615,
+        "raw_dot": 0.757644630551809,
+        "embedding_l2": 0.9976474939724268,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 4,
+        "cosine": 0.8070598807830907,
+        "raw_dot": 0.8068624681720848,
+        "embedding_l2": 1.0001083565992193,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 5,
+        "cosine": 0.8017091258687259,
+        "raw_dot": 0.7996227730286591,
+        "embedding_l2": 0.9977497500254197,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 6,
+        "cosine": 0.7699845623768006,
+        "raw_dot": 0.7685749591789772,
+        "embedding_l2": 0.9985217135676944,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 7,
+        "cosine": 0.9442096609299926,
+        "raw_dot": 0.9432000975763231,
+        "embedding_l2": 0.9992834573793118,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 8,
+        "cosine": 0.8698838724609033,
+        "raw_dot": 0.8684991474972037,
+        "embedding_l2": 0.9987606377276612,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 9,
+        "cosine": 0.7900780812469413,
+        "raw_dot": 0.789208270625295,
+        "embedding_l2": 0.9992517441290522,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 10,
+        "cosine": 0.8053987321463082,
+        "raw_dot": 0.8036417833070573,
+        "embedding_l2": 0.9981708153135751,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 11,
+        "cosine": 0.8053645459194658,
+        "raw_dot": 0.8055457135901634,
+        "embedding_l2": 1.0005780806564872,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 12,
+        "cosine": 0.7578414703516495,
+        "raw_dot": 0.7583163831493493,
+        "embedding_l2": 1.0009799364400567,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 13,
+        "cosine": 0.7740626988530642,
+        "raw_dot": 0.7718766514558411,
+        "embedding_l2": 0.9975279311726425,
+        "format_compatible": true
+      },
+      {
+        "segment_id": 14,
+        "cosine": 0.6527602047563515,
+        "raw_dot": 0.6513015522168644,
+        "embedding_l2": 0.998117669471255,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 15,
+        "cosine": 0.7208035574236703,
+        "raw_dot": 0.7208508779139606,
+        "embedding_l2": 1.0004187229123642,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 16,
+        "cosine": 0.7231978816881746,
+        "raw_dot": 0.7231075921158663,
+        "embedding_l2": 1.000228158349963,
+        "format_compatible": false
+      },
+      {
+        "segment_id": 17,
+        "cosine": 0.7140701765278811,
+        "raw_dot": 0.7156948398204577,
+        "embedding_l2": 1.0026290685272068,
+        "format_compatible": false
+      }
+    ],
+    "ranked_task_ids": [
+      7,
+      1,
+      2,
+      10,
+      9,
+      13,
+      3,
+      12
+    ],
+    "selected_cosines": [
+      0.9442096609299926,
+      0.9442096609299926,
+      0.9442096609299926,
+      0.9442096609299926,
+      0.9442096609299926,
+      0.9442096609299926,
+      0.7596993142803615,
+      0.7596993142803615,
+      0.7596993142803615,
+      0.7596993142803615,
+      0.7596993142803615
+    ],
+    "distinct_tasks": 2,
+    "concentration": 0.5454545454545454,
+    "cumulative_replay_by_task": {
+      "0": 27,
+      "1": 59,
+      "2": 10,
+      "3": 25,
+      "4": 7,
+      "5": 1,
+      "6": 11,
+      "10": 12,
+      "8": 15,
+      "11": 18,
+      "16": 6,
+      "7": 6
+    },
+    "related_sources": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "degraded_sources": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected_hashes": [
+      "31d9248dc6a8c0c1970c3e5d85a5a40cf13d1efc713647cebf2dfaf24cbf93b5",
+      "6c24220c042b0b3f0e9a2d980de2d4286f407e5a9fb50591abb7b1c03e6d5c4a",
+      "92f2767337fbbd55a8c3ae0ef229f0d7ae3af4d17d11a1606050c3437a3de149",
+      "6cb488026e9bfdef9e056d16a11966c0f482cb67c082879e990b544e68ca7722",
+      "d77e02e0b434038db61e6002ee86da283e2294897ea5e908dc76e9d15b7dcb9f",
+      "7ba562e14d34fb774880890670de6fa5f96a322d803a43630ec69d4cb3c56323",
+      "6850872730b3827226847f68b6dd44d1d0604dcd4db0e3335bda5d0239badaa0",
+      "8d42868ebfe44e001f810ad654566bcc15823832d9f873d90045e2ad48f81e4e",
+      "885bf4fc7df62700add4c3a46f78916b7bde01a48e4af358232a2f828e4d0a6f",
+      "a86b0086a10058dfd7b39c33f2d1473ac8c470e67c6616b84e2241b94ee9c01d",
+      "4b1f4d69d7fcc435e6eb01980e79541392e96217f333054496a087466ac1ca41"
+    ],
+    "actual_replay": 11,
+    "presentations": 56,
+    "replacement_fraction": 0.0,
+    "replacement_actual": 0,
+    "budget_fraction": 0.19642857142857142,
+    "optimizer_steps": 28
   }
 ]

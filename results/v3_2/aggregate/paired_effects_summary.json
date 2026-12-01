@@ -1286,7 +1286,7 @@
   {
     "contrast": "component_full_minus_related",
     "stream": "instrdialog",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
@@ -1500,7 +1500,7 @@
   {
     "contrast": "component_full_minus_degraded",
     "stream": "instrdialog",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
@@ -2356,7 +2356,7 @@
   {
     "contrast": "replacement25_minus_0",
     "stream": "instrdialog",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
@@ -2570,7 +2570,7 @@
   {
     "contrast": "replacement50_minus_0",
     "stream": "instrdialog",
-    "n": 0,
+    "n": 1,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
