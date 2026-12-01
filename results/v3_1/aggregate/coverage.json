@@ -1,11 +1,11 @@
 {
   "corrected": {
-    "complete": 29,
-    "missing": 7
+    "complete": 30,
+    "missing": 6
   },
   "corrected_provenance": {
-    "reference_commit_reproduction": 29,
-    "historical_display": 7
+    "reference_commit_reproduction": 30,
+    "historical_display": 6
   },
   "phase1": {
     "completed": 33,
