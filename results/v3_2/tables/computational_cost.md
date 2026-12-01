@@ -9,3 +9,4 @@
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed42 | 527 | 776.0211713463068 | 190.17802806943655 | 37155112960 |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed42 | 1059 | 1709.8956610374153 | 678.81769778952 | 46157869568 |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed2024 | 527 | 777.3324538450688 | 196.13901310041547 | 37136683008 |
+| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed2024 | 1059 | 1682.4777254257351 | 676.7129698209465 | 47213669376 |
