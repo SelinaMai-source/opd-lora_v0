@@ -470,7 +470,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         random.shuffle(mixed)
         return mixed
 
-    def _select_compat_uniform_related(self, n: int) -> tuple:
+    def _select_compat_uniform_related(self, n: int, *, rng=random) -> tuple:
         """Format-compatible uniform draw. Cosine is not consulted."""
         if n <= 0 or not self._memories:
             return [], 0
@@ -482,13 +482,13 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         fallback = 0
         if not pool:
             pool = [ex for mem in self._memories for ex in mem.examples]
-            picked = _sample_examples(pool, n)
+            picked = _sample_examples(pool, n, rng=rng)
             return picked, len(picked)
-        picked = _sample_examples(pool, n)
+        picked = _sample_examples(pool, n, rng=rng)
         if len(picked) < n:
             used = {id(ex) for ex in picked}
             rest = [ex for mem in self._memories for ex in mem.examples if id(ex) not in used]
-            extra = _sample_examples(rest, n - len(picked))
+            extra = _sample_examples(rest, n - len(picked), rng=rng)
             fallback = len(extra)
             picked.extend(extra)
         return picked, fallback

@@ -92,7 +92,10 @@ def numeric_run(path, stream, *, task_count=None):
                 "replacement_target", "replacement_actual", "replacement_fraction", "replay_repeated",
                 "replay_unique_shortage", "memory_plan_sha256", "current_plan_sha256", "current_permutation_sha256",
                 "memory_ids", "current_ids", "n_current", "n_unique", "fallback_count", "shortfall",
-                "replay_source_segment_ids", "replay_example_sha256",
+                "replay_source_segment_ids", "replay_example_sha256", "candidate_task_ids",
+                "compatible_task_ids", "ranked_segment_ids", "candidate_cosine_scores",
+                "related_source_segment_ids", "degraded_source_segment_ids", "replay_task_counts",
+                "distinct_replayed_tasks", "replay_top_task_share", "replay_insertion_positions",
             )},
             "inscl_seconds": sum(
                 v for k, v in train_payload.get("inscl_audit", {}).items() if k.endswith("_seconds")

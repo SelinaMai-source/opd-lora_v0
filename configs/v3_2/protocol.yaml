@@ -1,0 +1,13 @@
+version: v3.2
+reference_commit: 5d1fe026de52a5e05ada24cc148dbb6ee7434cc3
+main_seeds: [456, 789, 42]
+extension_seeds: [2024, 2025]
+holdout_seed: 456
+cohorts:
+  fixed56_compat_uniform:
+    experiment_count: 10
+    training_protocol_id: v31_fixed56
+  matched_current_controls:
+    experiment_count: 12
+    training_protocol_id: v3c_matched_current
+evaluation_protocol_id: citb_multiref_strict_greedy_adaptive64_v3c

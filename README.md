@@ -62,3 +62,10 @@ for environment setup, a single run or phase, resumption, result exports,
 and plotting. The [numeric results](results/v3_1/aggregate/coverage.json)
 report current coverage. Historical metric provenance is summarized
 [separately](results/history_backfill/summary.json).
+
+## v3.2 controlled comparisons
+
+The [experimental protocol](docs/v3_2_experiment_protocol.md) covers the
+Fixed56 compatibility-uniform comparison and the matched-current replay
+controls. See the [reproduction commands](docs/v3_2_reproduction_guide.md) and
+the [v3.2 result tables](results/v3_2/tables).

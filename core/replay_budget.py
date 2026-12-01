@@ -238,7 +238,7 @@ def allocate_v31(*, fit_count: int, history_count: int, policy: str, rho: float)
         desired = mixed_batch_n_replay(fit_count, 0.20)
         # Perturbation starts from the unmodified dual selector. At task two,
         # the original 6+5 split realizes 6+4, not 5+5.
-        replay = desired if policy == "perturb" else min(history_count, desired)
+        replay = desired if policy in {"perturb", "matched_random"} else min(history_count, desired)
         current = fit_count
     if policy in {"matched_current", "sdft"}:
         return current + replay, 0, 0, 0
@@ -246,7 +246,7 @@ def allocate_v31(*, fit_count: int, history_count: int, policy: str, rho: float)
         return current, replay, replay, 0
     if policy == "degraded_only":
         return current, replay, 0, replay
-    if policy in {"fixed_random", "inscl"}:
+    if policy in {"fixed_random", "matched_random", "inscl"}:
         return current, replay, 0, 0
     split = largest_remainder(replay, ("related", "degraded"))
     return current, replay, split["related"], split["degraded"]

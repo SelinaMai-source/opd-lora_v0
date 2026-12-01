@@ -508,6 +508,7 @@ def run_baseline(
         stream_segments = [stream.stream[target_segment_idx]]
         logger.log(f"Single-segment mode enabled: segment_index={target_segment_idx}")
     checkpoint = output_cfg.get("v31_checkpoint")
+    save_compressed_predictions = cfg.get("v31", {}).get("version") == "v3.2"
     diagonal: Dict[int, float] = {}
     if checkpoint:
         import torch
@@ -605,11 +606,17 @@ def run_baseline(
             lora_bank=lora_bank if baseline_name == "router_only" else None,
             segment_id=seg.segment_id,
             normalization_cfg=normalization_cfg,
-            save_debug_examples_dir=str(Path(run_paths.run_dir) / "eval_debug"),
+            save_debug_examples_dir=None if save_compressed_predictions else str(Path(run_paths.run_dir) / "eval_debug"),
+            return_eval_examples=save_compressed_predictions,
             historical_best_per_segment=historical_best_per_segment,
             historical_best_task_aware_per_segment=historical_best_task_aware_per_segment,
             debug_max_examples=debug_max_examples,
         )
+        if save_compressed_predictions:
+            from core.v32_artifacts import save_stage_predictions
+
+            examples = eval_metrics["extra"].pop("eval_examples")
+            eval_metrics["extra"]["task_counts"] = save_stage_predictions(run_paths.run_dir, seg.segment_id, examples)
         if checkpoint:
             from core.metrics_utils import _NLG_METRIC_LIBS
 

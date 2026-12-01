@@ -1,11 +1,12 @@
 """Follow-up replay controls with an isolated execution path for v3.1."""
 from __future__ import annotations
 
+from collections import Counter
 import hashlib
 import json
 import random
 
-from baselines.basic_baselines.ce_opsd_replay.method import CeOpsdReplayMethod
+from baselines.basic_baselines.ce_opsd_replay.method import CeOpsdReplayMethod, _format_compatible
 from core.replay_budget import allocate_v31, half_up
 from methods.pgdr import MONITOR_TRAIN_HOLDOUT
 
@@ -44,7 +45,7 @@ class V31Replay(CeOpsdReplayMethod):
             rho=self.protocol["target_rho"],
         )
         selector_rng = self.stage_rng(sid, "selector") if self.fixed else random
-        if self.policy == "fixed_random":
+        if self.policy in {"fixed_random", "matched_random"}:
             replay = selector_rng.sample(history, min(n_history, len(history)))
             picks = self._tag_picks(replay, "random")
             ranked, fallback = [], 0
@@ -53,14 +54,21 @@ class V31Replay(CeOpsdReplayMethod):
             picks = self._tag_picks(replay, "inscl")
             ranked, fallback = [], 0
         else:
-            related, fallback, ranked = self._select_true_prototype_related(n_related, rng=selector_rng)
+            if self.policy == "fixed_compat_uniform":
+                related, fallback = self._select_compat_uniform_related(n_related, rng=selector_rng)
+                ranked = []
+            elif self.policy in {"fixed_pgdr", "fixed_none", "matched_current", "related_only",
+                                    "degraded_only", "perturb", "sdft"}:
+                related, fallback, ranked = self._select_true_prototype_related(n_related, rng=selector_rng)
+            else:
+                raise ValueError(f"Unsupported replay policy: {self.policy}")
             degraded = self._select_degraded_excluding(n_degraded, {id(ex) for ex in related}, rng=selector_rng)
             picks = self._tag_picks(related, "related") + self._tag_picks(degraded, "degraded")
 
         distinct_picks = len(picks)
         if self.fixed and picks and len(picks) < n_history:
             picks += self.stage_rng(sid, "shortfall").choices(picks, k=n_history - len(picks))
-        expected_history = min(n_history, len(history)) if self.policy == "perturb" else n_history
+        expected_history = min(n_history, len(history)) if self.policy in {"perturb", "matched_random"} else n_history
         if len(picks) != expected_history:
             raise RuntimeError(f"Replay presentation mismatch at stage {sid}: {len(picks)} != {expected_history}")
 
@@ -108,12 +116,25 @@ class V31Replay(CeOpsdReplayMethod):
             replacement_fraction=replaced / len(picks) if picks else 0.0,
             presentations=n_current + len(picks),
         )
+        if self.protocol.get("version") == "v3.2":
+            related_ids = [p.source_segment_id for p in picks if p.pool == "related"]
+            histogram = Counter(p.source_segment_id for p in picks)
+            self._last_replay_log.update(
+                candidate_task_ids=[mem.segment_id for mem in self._memories],
+                compatible_task_ids=[mem.segment_id for mem in self._memories
+                                     if _format_compatible(self._current_memory, mem)],
+                related_source_segment_ids=related_ids,
+                degraded_source_segment_ids=[p.source_segment_id for p in picks if p.pool == "degraded"],
+                replay_example_sha256=[sample_id(p.example) for p in picks],
+                replay_task_counts=dict(histogram), distinct_replayed_tasks=len(histogram),
+                replay_top_task_share=max(histogram.values(), default=0) / max(1, len(picks)),
+            )
         if self.fixed:
             # Keep the relative order of current presentations fixed across selectors.
-            for index, pick in zip(
-                sorted(self.stage_rng(sid, "interleave").sample(range(n_current + n_history), n_history)),
-                picks,
-            ):
+            positions = sorted(self.stage_rng(sid, "interleave").sample(range(n_current + n_history), n_history))
+            if self.protocol.get("version") == "v3.2":
+                self._last_replay_log["replay_insertion_positions"] = positions
+            for index, pick in zip(positions, picks):
                 presentation.insert(index, pick.example)
         else:
             presentation += [p.example for p in picks]

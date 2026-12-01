@@ -1,0 +1,5 @@
+{
+  "v31_fixed56": "Fixed56 with the legacy 45-presentation startup and deterministic stage RNG",
+  "v3c_matched_current": "45 fit presentations plus the original realized history allowance",
+  "citb_multiref_strict_greedy_adaptive64_v3c": "Unchanged multireference greedy evaluation and ROUGE/BLEU fallback"
+}

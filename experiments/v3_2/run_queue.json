@@ -1,0 +1,31 @@
+{
+  "primary_order": [
+    "compat_uniform_rho20_fixed56_ce_opsd",
+    "dual_replay_full_matched_current_ce_opsd",
+    "random_matched_current_ce_opsd"
+  ],
+  "registered": [
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed456",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed789",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed789",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed42",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed42",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed2024",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed2024",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed2025",
+    "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed2025",
+    "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456",
+    "v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed456",
+    "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed789",
+    "v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed789",
+    "v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed42",
+    "v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed42",
+    "v32_random_matched_current_ce_opsd_instrdialog_seed456",
+    "v32_random_matched_current_ce_opsd_instrdialogpp_seed456",
+    "v32_random_matched_current_ce_opsd_instrdialog_seed789",
+    "v32_random_matched_current_ce_opsd_instrdialogpp_seed789",
+    "v32_random_matched_current_ce_opsd_instrdialog_seed42",
+    "v32_random_matched_current_ce_opsd_instrdialogpp_seed42"
+  ]
+}
