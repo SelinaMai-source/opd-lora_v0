@@ -33,5 +33,12 @@
     "training_seconds": 776.0211713463068,
     "evaluation_seconds": 190.17802806943655,
     "peak_gpu_bytes": 37155112960
+  },
+  {
+    "run_id": "v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed42",
+    "steps": 1059,
+    "training_seconds": 1709.8956610374153,
+    "evaluation_seconds": 678.81769778952,
+    "peak_gpu_bytes": 46157869568
   }
 ]
