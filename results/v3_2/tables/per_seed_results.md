@@ -15,8 +15,8 @@
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed456 | instrdialog | 456 | 0.279 | 0.295 | 0.172 | 0.156 | 0.387 | 0.384 | 0.444 | 0.382 | 0.000 | 0.000 | 0.295 | 0.294 | 0.405 | -0.133 | v3c_matched_current, validated |
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed456 | instrdialogpp | 456 | 0.392 | 0.400 | 0.124 | 0.119 | 0.511 | 0.503 | 0.561 | 0.504 | 0.000 | 0.000 | 0.400 | 0.403 | 0.453 | -0.062 | v3c_matched_current, validated |
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed789 | instrdialog | 789 | 0.411 | 0.416 | 0.039 | 0.044 | 0.523 | 0.516 | 0.529 | 0.519 | 0.000 | 0.000 | 0.416 | 0.433 | 0.384 | 0.028 | v3c_matched_current, validated |
-| v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed789 | instrdialogpp | 789 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v3c_matched_current, running |
-| v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed42 | instrdialog | 42 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v3c_matched_current, planned |
+| v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed789 | instrdialogpp | 789 | 0.411 | 0.416 | 0.100 | 0.097 | 0.540 | 0.532 | 0.583 | 0.525 | 0.100 | 0.200 | 0.416 | 0.419 | 0.434 | -0.024 | v3c_matched_current, validated |
+| v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed42 | instrdialog | 42 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v3c_matched_current, running |
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed42 | instrdialogpp | 42 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v3c_matched_current, planned |
 | v32_random_matched_current_ce_opsd_instrdialog_seed456 | instrdialog | 456 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v3c_matched_current, planned |
 | v32_random_matched_current_ce_opsd_instrdialogpp_seed456 | instrdialogpp | 456 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v3c_matched_current, planned |

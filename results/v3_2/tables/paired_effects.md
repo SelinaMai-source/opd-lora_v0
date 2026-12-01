@@ -15,9 +15,9 @@
 | fixed56_P_minus_U | instrdialogpp | 3 | 0.032 | 0.028 | complete |
 | fixed56_P_minus_U | instrdialogpp | 5 | 0.033 | 0.033 | complete |
 | component_full_minus_related | instrdialog | 2 | — | — | incomplete |
-| component_full_minus_related | instrdialogpp | 1 | — | — | incomplete |
+| component_full_minus_related | instrdialogpp | 2 | — | — | incomplete |
 | component_full_minus_degraded | instrdialog | 2 | — | — | incomplete |
-| component_full_minus_degraded | instrdialogpp | 1 | — | — | incomplete |
+| component_full_minus_degraded | instrdialogpp | 2 | — | — | incomplete |
 | component_full_minus_random | instrdialog | 0 | — | — | incomplete |
 | component_full_minus_random | instrdialogpp | 0 | — | — | incomplete |
 | component_related_minus_random | instrdialog | 0 | — | — | incomplete |
@@ -25,8 +25,8 @@
 | component_degraded_minus_random | instrdialog | 0 | — | — | incomplete |
 | component_degraded_minus_random | instrdialogpp | 0 | — | — | incomplete |
 | replacement25_minus_0 | instrdialog | 2 | — | — | incomplete |
-| replacement25_minus_0 | instrdialogpp | 1 | — | — | incomplete |
+| replacement25_minus_0 | instrdialogpp | 2 | — | — | incomplete |
 | replacement50_minus_0 | instrdialog | 2 | — | — | incomplete |
-| replacement50_minus_0 | instrdialogpp | 1 | — | — | incomplete |
+| replacement50_minus_0 | instrdialogpp | 2 | — | — | incomplete |
 | v3c_factorial_interaction | instrdialog | 3 | 0.068 | 0.041 | complete |
 | v3c_factorial_interaction | instrdialogpp | 3 | 0.037 | 0.030 | complete |
