@@ -1158,7 +1158,7 @@
     "contrast": "U_opsd_effect",
     "stream": "instrdialogpp",
     "expected_n": 3,
-    "n": 1,
+    "n": 2,
     "status": "incomplete",
     "seen_avg_score_mean": null,
     "seen_avg_score_sd": null,

@@ -594,6 +594,24 @@
     "peak_gpu_bytes": 46104610304
   },
   {
+    "run_id": "v3c_U_opsd_instrdialogpp_seed789",
+    "stream": "instrdialogpp",
+    "method_id": "v3c_U_opsd",
+    "training_seconds": 1710.9391962569207,
+    "batches": 1059,
+    "rollout_completion_tokens": null,
+    "opsd_effective_examples": null,
+    "opsd_skipped_long": 69,
+    "num_total_tokens": null,
+    "inscl_seconds": null,
+    "replacement_target": null,
+    "replacement_actual": null,
+    "n_replay_actual": 406,
+    "replay_repeated": null,
+    "evaluation_seconds": 680.007929706946,
+    "peak_gpu_bytes": 49519387136
+  },
+  {
     "run_id": "v31_no_replay_ce_instrdialog_seed456",
     "stream": "instrdialog",
     "method_id": "no_replay_ce",
