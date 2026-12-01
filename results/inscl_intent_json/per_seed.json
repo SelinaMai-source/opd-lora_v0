@@ -147,8 +147,22 @@
     "config": "configs/inscl_intent_json/inscl_intent_json_matched_memory_instrdialogpp_seed789.yaml",
     "config_sha256": "f2605c6813bc68bd0db7a47a3cdf37e89fb9db9e7976f12d8ea49c3dd1266d33",
     "source_run_id": "v31_inscl_reference_local_tags_matched_memory_instrdialogpp_seed789",
-    "training_status": "running",
-    "metrics_status": "missing"
+    "training_status": "completed",
+    "metrics_status": "complete",
+    "seen_avg_score": 0.39999999999999997,
+    "seen_avg_task_aware_score": 0.40263157894736845,
+    "forgetting": 0.11891891891891893,
+    "task_aware_forgetting": 0.11891891891891893,
+    "token_f1_mean": 0.5325548413371426,
+    "rouge_l_mean": 0.5238511056619326,
+    "bleu_mean": 0.5635624387270409,
+    "lcs_overlap_mean": 0.5205878631520446,
+    "current_score": 0.0,
+    "current_task_aware_score": 0.0,
+    "task_aware_score_mean": 0.4026315789473684,
+    "historical_accuracy": 0.4108108108108108,
+    "learning_accuracy": 0.4368421052631579,
+    "bwt": -0.03783783783783784
   },
   {
     "run_id": "inscl_intent_json_matched_memory_instrdialogpp_seed42",
@@ -166,7 +180,7 @@
     "config": "configs/inscl_intent_json/inscl_intent_json_matched_memory_instrdialogpp_seed42.yaml",
     "config_sha256": "b48fd481f6e1775cc2c4d74c8912ba90e5437247e8d0bc8f87609727597188aa",
     "source_run_id": "v31_inscl_reference_local_tags_matched_memory_instrdialogpp_seed42",
-    "training_status": "planned",
+    "training_status": "running",
     "metrics_status": "missing"
   }
 ]
