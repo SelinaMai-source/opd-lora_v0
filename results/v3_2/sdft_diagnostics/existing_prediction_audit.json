@@ -1,0 +1,86 @@
+[
+  {
+    "run_id": "v31_sdft_reference_ema_adapter_forward_kl_instrdialog_seed456",
+    "examples": 190,
+    "counts": {
+      "empty": 0,
+      "thinking_prefix": 190,
+      "strict_match": 0,
+      "possible_embedded_gold": 4,
+      "repetition": 0,
+      "at_or_near_cap": 190,
+      "prompt_exceeds_context": 0
+    },
+    "termination_tokens_available": false
+  },
+  {
+    "run_id": "v31_sdft_reference_ema_adapter_forward_kl_instrdialog_seed789",
+    "examples": 190,
+    "counts": {
+      "empty": 0,
+      "thinking_prefix": 190,
+      "strict_match": 0,
+      "possible_embedded_gold": 0,
+      "repetition": 0,
+      "at_or_near_cap": 190,
+      "prompt_exceeds_context": 0
+    },
+    "termination_tokens_available": false
+  },
+  {
+    "run_id": "v31_sdft_reference_ema_adapter_forward_kl_instrdialog_seed42",
+    "examples": 190,
+    "counts": {
+      "empty": 0,
+      "thinking_prefix": 190,
+      "strict_match": 0,
+      "possible_embedded_gold": 0,
+      "repetition": 0,
+      "at_or_near_cap": 190,
+      "prompt_exceeds_context": 0
+    },
+    "termination_tokens_available": false
+  },
+  {
+    "run_id": "v31_sdft_reference_ema_adapter_forward_kl_instrdialogpp_seed456",
+    "examples": 380,
+    "counts": {
+      "empty": 0,
+      "thinking_prefix": 2,
+      "strict_match": 0,
+      "possible_embedded_gold": 8,
+      "repetition": 2,
+      "at_or_near_cap": 380,
+      "prompt_exceeds_context": 8
+    },
+    "termination_tokens_available": false
+  },
+  {
+    "run_id": "v31_sdft_reference_ema_adapter_forward_kl_instrdialogpp_seed789",
+    "examples": 380,
+    "counts": {
+      "empty": 0,
+      "thinking_prefix": 287,
+      "strict_match": 0,
+      "possible_embedded_gold": 4,
+      "repetition": 1,
+      "at_or_near_cap": 380,
+      "prompt_exceeds_context": 8
+    },
+    "termination_tokens_available": false
+  },
+  {
+    "run_id": "v31_sdft_reference_ema_adapter_forward_kl_instrdialogpp_seed42",
+    "examples": 380,
+    "counts": {
+      "empty": 0,
+      "thinking_prefix": 1,
+      "strict_match": 0,
+      "possible_embedded_gold": 21,
+      "repetition": 6,
+      "at_or_near_cap": 380,
+      "prompt_exceeds_context": 8
+    },
+    "termination_tokens_available": false
+  }
+]

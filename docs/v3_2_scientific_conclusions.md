@@ -1,0 +1,9 @@
+# Scientific conclusions
+
+Each reported paired estimate uses a common training protocol, evaluation backend and seed cohort.
+- fixed56_P_minus_R on instrdialog (n=3): accuracy +0.0368, forgetting -0.0333, learning +0.0018, retention +0.0389, BWT +0.0370.
+- fixed56_P_minus_R on instrdialog (n=5): accuracy +0.0305, forgetting -0.0189, learning -0.0021, retention +0.0322, BWT +0.0344.
+- fixed56_P_minus_R on instrdialogpp (n=3): accuracy -0.0044, forgetting -0.0018, learning -0.0026, retention -0.0045, BWT -0.0018.
+- fixed56_P_minus_R on instrdialogpp (n=5): accuracy +0.0026, forgetting -0.0086, learning -0.0042, retention +0.0027, BWT +0.0070.
+- v3c_factorial_interaction on instrdialog (n=3): accuracy +0.0684, forgetting -0.0667, learning +0.0298, retention +0.0722, BWT +0.0407.
+- v3c_factorial_interaction on instrdialogpp (n=3): accuracy +0.0368, forgetting -0.0414, learning +0.0079, retention +0.0351, BWT +0.0297.

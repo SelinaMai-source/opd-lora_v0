@@ -1,0 +1,32 @@
+# Paired Effects
+
+| Contrast | Stream | n | Accuracy Δ | BWT Δ | Status |
+| --- | --- | --- | --- | --- | --- |
+| fixed56_P_minus_R | instrdialog | 3 | 0.037 | 0.037 | complete |
+| fixed56_P_minus_R | instrdialog | 5 | 0.031 | 0.034 | complete |
+| fixed56_P_minus_R | instrdialogpp | 3 | -0.004 | -0.002 | complete |
+| fixed56_P_minus_R | instrdialogpp | 5 | 0.003 | 0.007 | complete |
+| fixed56_U_minus_R | instrdialog | 0 | — | — | incomplete |
+| fixed56_U_minus_R | instrdialog | 0 | — | — | incomplete |
+| fixed56_U_minus_R | instrdialogpp | 0 | — | — | incomplete |
+| fixed56_U_minus_R | instrdialogpp | 0 | — | — | incomplete |
+| fixed56_P_minus_U | instrdialog | 0 | — | — | incomplete |
+| fixed56_P_minus_U | instrdialog | 0 | — | — | incomplete |
+| fixed56_P_minus_U | instrdialogpp | 0 | — | — | incomplete |
+| fixed56_P_minus_U | instrdialogpp | 0 | — | — | incomplete |
+| component_full_minus_related | instrdialog | 0 | — | — | incomplete |
+| component_full_minus_related | instrdialogpp | 0 | — | — | incomplete |
+| component_full_minus_degraded | instrdialog | 0 | — | — | incomplete |
+| component_full_minus_degraded | instrdialogpp | 0 | — | — | incomplete |
+| component_full_minus_random | instrdialog | 0 | — | — | incomplete |
+| component_full_minus_random | instrdialogpp | 0 | — | — | incomplete |
+| component_related_minus_random | instrdialog | 0 | — | — | incomplete |
+| component_related_minus_random | instrdialogpp | 0 | — | — | incomplete |
+| component_degraded_minus_random | instrdialog | 0 | — | — | incomplete |
+| component_degraded_minus_random | instrdialogpp | 0 | — | — | incomplete |
+| replacement25_minus_0 | instrdialog | 0 | — | — | incomplete |
+| replacement25_minus_0 | instrdialogpp | 0 | — | — | incomplete |
+| replacement50_minus_0 | instrdialog | 0 | — | — | incomplete |
+| replacement50_minus_0 | instrdialogpp | 0 | — | — | incomplete |
+| v3c_factorial_interaction | instrdialog | 3 | 0.068 | 0.041 | complete |
+| v3c_factorial_interaction | instrdialogpp | 3 | 0.037 | 0.030 | complete |

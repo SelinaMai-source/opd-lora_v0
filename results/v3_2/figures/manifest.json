@@ -1,0 +1,23 @@
+{
+  "figures": [
+    "fixed56_random_uniform_pgdr_3seed",
+    "fixed56_random_uniform_pgdr_5seed",
+    "dual_replay_component_ablation",
+    "replay_replacement_robustness",
+    "replay_rate_sensitivity",
+    "all_metrics_panel_1",
+    "all_metrics_panel_2",
+    "stability_plasticity_tradeoff",
+    "factorial_interaction",
+    "replay_task_coverage",
+    "replay_concentration",
+    "prototype_similarity_vs_retention",
+    "learning_and_retention_trajectories"
+  ],
+  "source": "scripts/plot_v32_results.py",
+  "numeric_sources": [
+    "aggregate/",
+    "tables/",
+    "runs/"
+  ]
+}
