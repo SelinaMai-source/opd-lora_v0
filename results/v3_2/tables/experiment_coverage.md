@@ -4,8 +4,8 @@
 | --- | --- | --- |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456 | v31_fixed56 | validated |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed456 | v31_fixed56 | validated |
-| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed789 | v31_fixed56 | running |
-| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed789 | v31_fixed56 | planned |
+| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed789 | v31_fixed56 | validated |
+| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed789 | v31_fixed56 | running |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed42 | v31_fixed56 | planned |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed42 | v31_fixed56 | planned |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed2024 | v31_fixed56 | planned |
