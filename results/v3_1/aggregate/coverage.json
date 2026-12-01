@@ -17,10 +17,10 @@
   "three_seed_complete": 40,
   "five_seed_complete": 4,
   "inscl_intent_json": {
-    "completed": 3,
+    "completed": 4,
     "failed": 0,
     "blocked": 0,
     "running": 1,
-    "planned": 2
+    "planned": 1
   }
 }
