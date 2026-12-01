@@ -114,8 +114,11 @@ def paired(rows):
                 for metric in METRICS:
                     scores = [r[metric] for r in chosen] if complete else []
                     better = [-v for v in scores] if "forgetting" in metric else scores
-                    summary.update({metric+"_mean":mean(scores) if scores else None,
-                                    metric+"_sd":stdev(scores) if scores else None,
+                    center, spread = (mean(scores), stdev(scores)) if scores else (None, None)
+                    half_width = {3:4.302653, 5:2.776445}[len(cohort)] * spread / len(cohort)**.5 if scores else None
+                    summary.update({metric+"_mean":center, metric+"_sd":spread,
+                                    metric+"_descriptive_t95_low":center-half_width if scores else None,
+                                    metric+"_descriptive_t95_high":center+half_width if scores else None,
                                     metric+"_wins":sum(v>1e-12 for v in better) if scores else None,
                                     metric+"_ties":sum(abs(v)<=1e-12 for v in better) if scores else None,
                                     metric+"_losses":sum(v< -1e-12 for v in better) if scores else None})

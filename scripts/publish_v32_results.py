@@ -86,7 +86,39 @@ def write_reports(root, destination, coverage, docs):
                "The saved text cannot certify EOS/EOT token histories. The benchmark objective rewards short "
                "answers, so the reasoning-heavy output is evidence of a generation-protocol mismatch.\n\n"
                + "\n".join(diagnostic_lines)+"\n")
-        (docs/"v3_2_sdft_audit.md").write_text(audit)
+        (docs/"v3_2_sdft_audit.md").write_text(audit.rstrip()+"\n")
+    previous = root.parent / "opd_v31" / "inscl_intent_json"
+    states = json_rows(previous / "status.json") or {}
+    complete = [record for record in states.values() if record["status"] == "completed"]
+    if complete:
+        from baselines.inscl.intent_tags import validate_intents
+        cache = previous / "caches/inscl"
+        tags = list(cache.glob("[0-9a-f]*.json"))
+        tags = [p for p in tags if not p.name.startswith("failure-")]
+        for p in tags:
+            validate_intents(p.read_text())
+        failures = len(list(cache.glob("failure-*.json")))
+        timing = []
+        for record in complete:
+            result = Path(record["result_dir"])
+            for p in result.glob("segment_*/train_metrics.json"):
+                audit = json_rows(p)
+                if audit.get("holdout_in_memory") or audit.get("holdout_in_train") or audit.get("eval_split_read_for_selection"):
+                    raise ValueError("Historical structured InsCL evidence violates data isolation")
+                timing.append(sum(v for k,v in audit.get("inscl_audit",{}).items() if k.endswith("_seconds")))
+        baseline = (
+            "# Structured-intent InsCL verification\n\n"
+            f"All {len(complete)} archived runs are complete. {len(tags)} stored tag arrays passed schema "
+            f"validation. The cache contains {failures} terminal JSON-tag failure records. The files "
+            "do not preserve every successful retry attempt, so the initial-generation acceptance "
+            "rate is unavailable.\n\n"
+            "The adaptation uses a local frozen Llama model, structured intent tags, cosine-ground-cost "
+            "transport and the original matched-memory quota. Stage audits keep monitor and official "
+            "evaluation examples out of replay selection and training. "
+            f"Recorded tagging and selection diagnostics sum to {sum(timing):.1f} seconds. "
+            "The original local-tag InsCL failures remain separate historical records.\n"
+        )
+        (docs/"v3_2_baseline_validation.md").write_text(baseline)
     pairs=json_rows(destination/"aggregate/paired_effects_summary.json")
     report=["# Scientific conclusions","",
             "Each reported paired estimate uses a common training protocol, evaluation backend and seed cohort."]

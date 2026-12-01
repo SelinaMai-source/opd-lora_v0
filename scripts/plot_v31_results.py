@@ -37,26 +37,41 @@ def save(fig, directory, name):
 
 
 def groups_plot(directory, name, methods, rows, metrics=CORE_METRICS):
-    data = {(row["stream"], row["method_id"]): row for row in rows if row["status"] == "complete"}
-    methods = [method for method in methods if any((stream, method) in data for stream in STREAMS)]
-    if not methods:
+    panels = {}
+    for row in rows:
+        if row["status"] != "complete" or row["method_id"] not in methods:
+            continue
+        scope = (row["training_protocol_id"], row.get("evaluation_protocol_id", ""), row["expected_n"])
+        members = panels.setdefault(scope, {})
+        identity = (row["stream"], row["method_id"])
+        if identity in members:
+            raise ValueError(f"Duplicate plotted cohort identity: {scope} {identity}")
+        members[identity] = row
+    if not panels:
         return None
-    fig, axes = plt.subplots(2, len(metrics), figsize=(2.9 * len(metrics), max(5, len(methods) * 0.65)), squeeze=False)
-    names = [METHOD_NAMES.get(method, method) for method in methods]
-    for i, stream in enumerate(STREAMS):
-        for j, key in enumerate(metrics):
-            ax = axes[i, j]
-            for pos, method in enumerate(methods):
-                row = data.get((stream, method))
-                if row:
-                    ax.errorbar(row[key + "_mean"], pos, xerr=row[key + "_sd"], fmt="o", capsize=3)
-            ax.set_title(NAMES[key] if i == 0 else "")
-            ax.set_yticks(range(len(methods)), names if j == 0 else [""] * len(methods), fontsize=7)
-            ax.set_ylim(len(methods) - 0.5, -0.5)
-            ax.grid(axis="x", alpha=0.25)
-            if j == 0:
-                ax.set_ylabel(STREAM_LABELS[i])
-    fig.suptitle("Three preregistered seeds, mean ± sample SD")
+    height = sum(max(5, len({m for _, m in data}) * .65) for data in panels.values())
+    fig, axes = plt.subplots(2 * len(panels), len(metrics), figsize=(2.9 * len(metrics), height), squeeze=False)
+    for panel_index, (scope, data) in enumerate(sorted(panels.items())):
+        cohort_methods = [m for m in methods if any((stream, m) in data for stream in STREAMS)]
+        names = [METHOD_NAMES.get(method, method) for method in cohort_methods]
+        for i, stream in enumerate(STREAMS):
+            for j, key in enumerate(metrics):
+                ax = axes[2 * panel_index + i, j]
+                for pos, method in enumerate(cohort_methods):
+                    row = data.get((stream, method))
+                    if row:
+                        ax.errorbar(row[key + "_mean"], pos, xerr=row[key + "_sd"], fmt="o", capsize=3)
+                ax.set_title(NAMES[key] if i == 0 else "")
+                ax.set_yticks(range(len(cohort_methods)), names if j == 0 else [""] * len(names), fontsize=7)
+                ax.set_ylim(len(names) - .5, -.5)
+                ax.grid(axis="x", alpha=.25)
+                if j == 0:
+                    label = STREAM_LABELS[i]
+                    if len(panels) > 1:
+                        label += f"\n{scope[0]}\n{scope[1]}, n={scope[2]}"
+                    ax.set_ylabel(label, fontsize=7)
+    seed_sizes = sorted({scope[2] for scope in panels})
+    fig.suptitle("Registered seed cohorts, mean ± sample SD (n=" + ", ".join(map(str, seed_sizes)) + ")")
     fig.tight_layout()
     return save(fig, directory, name)
 
@@ -156,7 +171,10 @@ def seed_sensitivity(directory, rows):
 
 
 def perturbation(directory, by_group, costs):
-    methods = ("v3c_P_opsd", "replay_perturbation_replace25_ce_opsd", "replay_perturbation_replace50_ce_opsd")
+    methods = ("dual_replay_full_matched_current_ce_opsd", "replay_perturbation_replace25_ce_opsd",
+               "replay_perturbation_replace50_ce_opsd")
+    by_group = {key: row for key, row in by_group.items()
+                if row["training_protocol_id"] == "v3c_matched_current"}
     if not any(by_group.get((stream, method), {}).get("status") == "complete" for stream in STREAMS for method in methods):
         return None
     fig, axes = plt.subplots(2, len(CORE_METRICS), figsize=(13, 5), squeeze=False)
@@ -190,7 +208,9 @@ def plot(root):
     rows = json.loads((agg / "mean_std_3seed.json").read_text())
     per_seed = json.loads((agg / "per_seed.json").read_text())
     costs = json.loads((agg / "costs.json").read_text())
-    by_group = {(r["stream"], r["method_id"]): r for r in rows}
+    by_group = {(r["stream"], r["method_id"]): r for r in rows
+                if r.get("evaluation_protocol_id") == "citb_multiref_strict_greedy_adaptive64_v3c"
+                and r["expected_n"] == 3}
     measured = [
         (record, root / "runs" / (record.get("actual_run_id") or record["run_id"]) / "numeric.json")
         for record in per_seed if record["metrics_status"] == "complete"
@@ -214,7 +234,8 @@ def plot(root):
         ], rows),
         groups_plot(directory, "all_metrics_first_panel", list(METHOD_NAMES), rows, METRICS[:7]),
         groups_plot(directory, "all_metrics_second_panel", list(METHOD_NAMES), rows, METRICS[7:]),
-        trajectories(directory, curves), rate_plot(directory, by_group),
+        trajectories(directory, curves), rate_plot(directory, {key: row for key, row in by_group.items()
+                              if row["training_protocol_id"] == "v31_fixed56"}),
         seed_sensitivity(directory, per_seed), perturbation(directory, by_group, costs),
     ]
     manifest = {
