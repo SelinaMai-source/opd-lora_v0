@@ -103,5 +103,12 @@
     "training_seconds": 758.0526306498796,
     "evaluation_seconds": 199.66559800319374,
     "peak_gpu_bytes": 37137813504
+  },
+  {
+    "run_id": "v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed42",
+    "steps": 1059,
+    "training_seconds": 1658.345291595906,
+    "evaluation_seconds": 664.364599891007,
+    "peak_gpu_bytes": 49158217728
   }
 ]
