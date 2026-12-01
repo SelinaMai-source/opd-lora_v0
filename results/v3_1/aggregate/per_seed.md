@@ -34,7 +34,7 @@
 | v3c_U_ce_instrdialog_seed42 | completed | complete | 0.389 | 0.405 | 0.072 | 0.056 | 0.507 | 0.500 | 0.512 | 0.500 | 0.000 | 0.000 | 0.405 | 0.411 | 0.368 | 0.022 |
 | v3c_U_opsd_instrdialog_seed789 | completed | complete | 0.379 | 0.395 | 0.078 | 0.067 | 0.492 | 0.487 | 0.505 | 0.491 | 0.000 | 0.000 | 0.395 | 0.400 | 0.379 | 0.000 |
 | v3c_U_opsd_instrdialog_seed42 | completed | complete | 0.405 | 0.416 | 0.044 | 0.039 | 0.520 | 0.513 | 0.522 | 0.512 | 0.000 | 0.000 | 0.416 | 0.428 | 0.395 | 0.011 |
-| v3c_U_ce_instrdialogpp_seed789 | reported_completed | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialogpp_seed789 | completed | complete | 0.458 | 0.463 | 0.054 | 0.051 | 0.576 | 0.568 | 0.600 | 0.566 | 0.000 | 0.000 | 0.463 | 0.470 | 0.434 | 0.024 |
 | v3c_U_ce_instrdialogpp_seed42 | reported_completed | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_U_opsd_instrdialogpp_seed789 | reported_completed | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | v3c_U_opsd_instrdialogpp_seed42 | reported_completed | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
