@@ -4634,7 +4634,7 @@
     "config_sha256": "72e59cb0929e9ec68b7c5ad654a1bdf3862051bc476d5954ad51bf4a5cfc6d64",
     "version": "v3.2",
     "paired_source_run_id": "v31_pgdr_rho20_fixed56_ce_opsd_instrdialog_seed456",
-    "training_status": "planned",
+    "training_status": "running",
     "metrics_status": "missing",
     "seen_avg_score": null,
     "seen_avg_task_aware_score": null,

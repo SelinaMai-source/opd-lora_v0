@@ -2,7 +2,7 @@
 
 | Experiment | Data | Seed | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT | Interpretation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456 | instrdialog | 456 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
+| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456 | instrdialog | 456 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, running |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed456 | instrdialogpp | 456 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed789 | instrdialog | 789 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed789 | instrdialogpp | 789 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
