@@ -16,3 +16,4 @@
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed456 | 1059 | 1636.556120539084 | 684.6291317604482 | 47966697984 |
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed789 | 527 | 761.0674198307097 | 201.80607779696584 | 37137977344 |
 | v32_dual_replay_full_matched_current_ce_opsd_instrdialogpp_seed789 | 1059 | 1680.5515951737761 | 677.0814890768379 | 48167268352 |
+| v32_dual_replay_full_matched_current_ce_opsd_instrdialog_seed42 | 527 | 758.0526306498796 | 199.66559800319374 | 37137813504 |
