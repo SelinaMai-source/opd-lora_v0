@@ -110,5 +110,12 @@
     "training_seconds": 1658.345291595906,
     "evaluation_seconds": 664.364599891007,
     "peak_gpu_bytes": 49158217728
+  },
+  {
+    "run_id": "v32_random_matched_current_ce_opsd_instrdialog_seed456",
+    "steps": 527,
+    "training_seconds": 790.7254773974419,
+    "evaluation_seconds": 208.33550162427127,
+    "peak_gpu_bytes": 37136683008
   }
 ]
