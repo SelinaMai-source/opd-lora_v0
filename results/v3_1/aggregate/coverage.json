@@ -1,11 +1,11 @@
 {
   "corrected": {
-    "complete": 32,
-    "missing": 4
+    "complete": 33,
+    "missing": 3
   },
   "corrected_provenance": {
-    "reference_commit_reproduction": 32,
-    "historical_display": 4
+    "reference_commit_reproduction": 33,
+    "historical_display": 3
   },
   "phase1": {
     "completed": 33,
@@ -14,7 +14,7 @@
   "phase2": {
     "completed": 62
   },
-  "three_seed_complete": 38,
+  "three_seed_complete": 39,
   "five_seed_complete": 4,
   "inscl_intent_json": {
     "completed": 0,
