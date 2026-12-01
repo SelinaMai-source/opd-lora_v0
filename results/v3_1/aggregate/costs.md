@@ -9,6 +9,7 @@
 | v3c_U_opsd_instrdialog_seed456 | 527 | 768.273 | 195.340 | 34.573 | — |
 | v3c_P_opsd_instrdialog_seed456 | 527 | 767.200 | 193.502 | 34.586 | — |
 | v3c_R_ce_instrdialogpp_seed456 | 1059 | 859.200 | 705.955 | 42.938 | — |
+| v3c_U_ce_instrdialogpp_seed456 | 1059 | 817.947 | 656.304 | 42.938 | — |
 | v3c_P_ce_instrdialogpp_seed456 | 1059 | 815.093 | 682.982 | 42.938 | — |
 | v3c_R_opsd_instrdialogpp_seed456 | 1059 | 1780.461 | 705.467 | 44.627 | — |
 | v3c_P_opsd_instrdialogpp_seed456 | 1059 | 1668.277 | 672.747 | 44.725 | — |
