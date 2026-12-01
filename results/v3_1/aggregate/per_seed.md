@@ -3,7 +3,7 @@
 | Run | Training | Metrics | Seen-Avg Acc | Seen-Avg Task-aware Acc | Forgetting | Task-aware Forgetting | Token F1 | ROUGE-L | BLEU | LCS Overlap | Current-Seg Acc | Current-Seg Task-aware Acc | Task-aware Score Mean | Historical Accuracy | Learning Accuracy | BWT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | v3c_R_ce_instrdialog_seed456 | completed | complete | 0.384 | 0.384 | 0.072 | 0.078 | 0.485 | 0.480 | 0.501 | 0.471 | 0.000 | 0.000 | 0.384 | 0.406 | 0.400 | -0.017 |
-| v3c_U_ce_instrdialog_seed456 | reported_completed | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| v3c_U_ce_instrdialog_seed456 | completed | complete | 0.437 | 0.442 | 0.017 | 0.017 | 0.535 | 0.531 | 0.540 | 0.527 | 0.000 | 0.000 | 0.442 | 0.461 | 0.400 | 0.039 |
 | v3c_P_ce_instrdialog_seed456 | completed | complete | 0.311 | 0.311 | 0.150 | 0.156 | 0.409 | 0.404 | 0.443 | 0.396 | 0.000 | 0.000 | 0.311 | 0.328 | 0.353 | -0.044 |
 | v3c_R_opsd_instrdialog_seed456 | completed | complete | 0.337 | 0.347 | 0.106 | 0.106 | 0.442 | 0.436 | 0.463 | 0.432 | 0.000 | 0.000 | 0.347 | 0.356 | 0.395 | -0.061 |
 | v3c_U_opsd_instrdialog_seed456 | reported_completed | missing | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

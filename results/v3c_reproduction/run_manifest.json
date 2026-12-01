@@ -170,15 +170,15 @@
   {
     "source_run_id": "v3c_U_ce_instrdialog_seed456",
     "reproduction_run_id": "v3c_repro_U_ce_instrdialog_seed456",
-    "actual_run_id": null,
-    "validation_status": "running",
-    "provenance_type": null
+    "actual_run_id": "v3c_repro_U_ce_instrdialog_seed456",
+    "validation_status": "complete",
+    "provenance_type": "reference_commit_reproduction"
   },
   {
     "source_run_id": "v3c_U_opsd_instrdialog_seed456",
     "reproduction_run_id": "v3c_repro_U_opsd_instrdialog_seed456",
     "actual_run_id": null,
-    "validation_status": "pending",
+    "validation_status": "running",
     "provenance_type": null
   },
   {

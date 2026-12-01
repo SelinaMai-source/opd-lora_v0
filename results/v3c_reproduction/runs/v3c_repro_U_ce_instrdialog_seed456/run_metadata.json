@@ -1,0 +1,328 @@
+{
+  "source_run_id": "v3c_U_ce_instrdialog_seed456",
+  "actual_run_id": "v3c_repro_U_ce_instrdialog_seed456",
+  "reference_commit": "9d94b1449ac386cdc178c7fbede260fe3833d3fe",
+  "actual_execution_commit": "e5b6139826f910d9d980d9f9489007bfcac963bb",
+  "original_source_commit": null,
+  "seed": 456,
+  "training_protocol_id": "v3c_reference_commit_reproduction",
+  "evaluation_protocol_id": "citb_multiref_strict_greedy_adaptive64_v3c_reference",
+  "reference_config_sha256": "f8a34ac8c3358dc3e510923b4193c0497e32f8a65cebbbb3f8eedf52ec34665d",
+  "dataset_sha256": "66d95a685fbea6f13fd12dbff980f9b393941ffaa77a4df96d2a9a817ee53136",
+  "model_and_tokenizer_files": {
+    "config.json": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+    "configuration.json": "a78221ae93dd8977b26fcd1d106fa5ad7e7f1fd3a7d93bfd9d6fba5ed00ec4d2",
+    "generation_config.json": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd",
+    "model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+    "model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+    "model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+    "model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+    "model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+    "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+  },
+  "instrumentation_sha256": "174a7ac212f0314d8a0712e9acfc37511b2a92fc857572a91380e92f0c5dabdf",
+  "resume_implementation_sha256": "953988fb5dba0e34d767eed43bcf9307fd971a487c0e00a91a606890ab1cde0c",
+  "checkpoint_retention": "Latest atomic adapter/optimizer/RNG resume state until completion; all stages keep losslessly compressed predictions and full precision metrics; the final adapter and checksums are retained after validation.",
+  "smoke": false,
+  "start_time": "2026-11-30T23:54:02.579297+00:00",
+  "effective_config_sha256": "24a797b06d0b569489219d6b03c43ab2ed74c471a14155c860d4430ae5228674",
+  "resumed_checkpoint": false,
+  "status": "complete",
+  "end_time": "2026-12-01T00:02:13.040325+00:00",
+  "exit_code": 0,
+  "final_resume_checkpoint_sha256": "82d684cca7815d172d885e8fa30339a823c11cab0c5a7607ae2cabd1ac4b0d8a",
+  "command": "python scripts/v3c_repro_instrument.py ${FROZEN_WORKTREE} --config ${EFFECTIVE_CONFIG}",
+  "environment": {
+    "python": "3.10.20",
+    "packages": {
+      "torch": "2.8.0",
+      "transformers": "4.48.3",
+      "peft": "0.20.0",
+      "numpy": "2.2.6",
+      "PyYAML": "6.0.3",
+      "accelerate": "1.14.0",
+      "safetensors": "0.8.0",
+      "huggingface_hub": "0.36.2",
+      "tokenizers": "0.21.4",
+      "tqdm": "4.70.0"
+    },
+    "torch_build": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "metric_libraries": {
+      "rouge_score": false,
+      "sacrebleu": false
+    },
+    "original_metric_libraries": null
+  },
+  "splits": [
+    {
+      "stage": 0,
+      "task": "task1590_diplomacy_text_generation",
+      "fit_sha256": "a4a3fa146da9819130695face750daac7fe416fde13ae76a8046514724638058",
+      "monitor_sha256": "603e93e0463242c965ced9f351f112404467871f427a43aa549998e50d6dedad",
+      "evaluation_sha256": "52098e6ba2a5b9d00aa9b2301cf8d7cc7a4ffdcddaeb1070d92a9f4268b62e4f",
+      "monitor_indices": [
+        5,
+        7,
+        17,
+        40,
+        45
+      ]
+    },
+    {
+      "stage": 1,
+      "task": "task1713_convai3_sentence_generation",
+      "fit_sha256": "903883272f56f43bce468700f05414b5c8852ed10efdd86683466d27f350de9e",
+      "monitor_sha256": "506c295ded034683aff4292e47384a21430e16e9265a36a082cba3cdf1a9a8c1",
+      "evaluation_sha256": "68fcab98c25518525aa0c65a4307889cb5f25d75a89ffc8b1efa24fe6c9fc1a6",
+      "monitor_indices": [
+        9,
+        13,
+        16,
+        22,
+        45
+      ]
+    },
+    {
+      "stage": 2,
+      "task": "task565_circa_answer_generation",
+      "fit_sha256": "2494e1f6a7ed706168ed6b4b23fd4d26f138a13ace1e7bfe1acd66b087dd6bd8",
+      "monitor_sha256": "a2b23b269cd19fa62fe5a462bbf8ee28474f86ea112aaace22cd904292656746",
+      "evaluation_sha256": "fe0e5d4e820d88430db0fbf0daec4b5085fd35f672dbc6e40dd91b17a9fe8774",
+      "monitor_indices": [
+        3,
+        16,
+        26,
+        46,
+        49
+      ]
+    },
+    {
+      "stage": 3,
+      "task": "task1730_personachat_choose_next",
+      "fit_sha256": "bc3da84fb7a2eb2a2019d25e8d47262b513d6165ce66c044608b256662cd2aa3",
+      "monitor_sha256": "52714b706a7b1fc5ef068c640dc4bbd41bec0a416709ee74adb559a21371ccdc",
+      "evaluation_sha256": "448415ef39c983583147f8dec6ae80f3994339bd7f58eb2c75d6723813d93367",
+      "monitor_indices": [
+        4,
+        6,
+        11,
+        18,
+        34
+      ]
+    },
+    {
+      "stage": 4,
+      "task": "task573_air_dialogue_classification",
+      "fit_sha256": "b3743bb6e2094d53230c5274f048baae122f8927da61c5e180ac2b80e35478f1",
+      "monitor_sha256": "836d4e948cdf63dd11666fad5a3dd5a3cef6e08ab0b022117605a7f605449e45",
+      "evaluation_sha256": "20b8536988e31fb0fc0483b8d967de71523afed281b9a83337816b15028b9f64",
+      "monitor_indices": [
+        6,
+        29,
+        39,
+        40,
+        42
+      ]
+    },
+    {
+      "stage": 5,
+      "task": "task294_storycommonsense_motiv_text_generation",
+      "fit_sha256": "2477deeebfe942f9c6b577212b4d833789e0d52fbda99c38bf31a8cd897e68e9",
+      "monitor_sha256": "55e69d80a3ce700219c38be1110515f807c63a516ea870c219a99df9051f0b64",
+      "evaluation_sha256": "d70f1fe189309e0e1dd331ba09b717c75972adbebffbeb4089e2b1bb84a102b8",
+      "monitor_indices": [
+        8,
+        13,
+        17,
+        28,
+        31
+      ]
+    },
+    {
+      "stage": 6,
+      "task": "task1500_dstc3_classification",
+      "fit_sha256": "b7dd7bb5375c27ae9d2571d4a50523d952c9dc2c0e7a98005941711ccd7dea68",
+      "monitor_sha256": "7f950788b6b21acc9460affeaffaafbf850e457528893001210310772120cd3e",
+      "evaluation_sha256": "0383d6918cff6745aaf4972f13c1dc1799b99a35d17722e3d6c82edc1b4105cc",
+      "monitor_indices": [
+        13,
+        14,
+        22,
+        25,
+        37
+      ]
+    },
+    {
+      "stage": 7,
+      "task": "task1603_smcalflow_sentence_generation",
+      "fit_sha256": "5c1ee9df48d96b43710ca269ce3907a55b031b6cffd0138b5e39ae0496e9377c",
+      "monitor_sha256": "22909a327474b4daa2669f15231d229d856c7a188d2fd1a7eec7ba29f0c03412",
+      "evaluation_sha256": "ddf92ec06de4ab8f2f063198dc727364f5f8f104434c175dba211a9017191319",
+      "monitor_indices": [
+        10,
+        15,
+        19,
+        24,
+        42
+      ]
+    },
+    {
+      "stage": 8,
+      "task": "task576_curiosity_dialogs_answer_generation",
+      "fit_sha256": "c0e498a0844f370c0eadfbb82f0d1cffe83cf2853fe6fea67ae08fb284c7f6b4",
+      "monitor_sha256": "e5d758a4cef08583c06674d1a40ef1a8c884ef826e45662fddff6ba7283a975d",
+      "evaluation_sha256": "669068c0ca47d12a92f8b97d693829cc3f0f843d432b76719bccb58ddc7b7d9a",
+      "monitor_indices": [
+        4,
+        30,
+        35,
+        43,
+        47
+      ]
+    },
+    {
+      "stage": 9,
+      "task": "task639_multi_woz_user_utterance_generation",
+      "fit_sha256": "fed40d58dfab027b1209a59a67ed89423b6850db712d523fbcc947d3838973db",
+      "monitor_sha256": "982a43cea0472e042ed58125dbb85f4fd4c4d6920242d648a3e51efbeb564240",
+      "evaluation_sha256": "b102825e35322bb52f93e166e8f6f6e3af53357e443416f1b3004e0f757b315d",
+      "monitor_indices": [
+        0,
+        16,
+        22,
+        38,
+        48
+      ]
+    },
+    {
+      "stage": 10,
+      "task": "task1714_convai3_sentence_generation",
+      "fit_sha256": "2e5f0aac96e00c8fc3b5f19b89c5d1b1ca9f2a8e915b7c5cfa6f0a3d3b69dd09",
+      "monitor_sha256": "36e0043fb95b1a8679e5e95deec97a7db02d62e79b74ee2830cb9d48bd5ca0bd",
+      "evaluation_sha256": "48c0012048059fc2eda263dbfb119832580a94f1eb655b942d8995abbd812c8b",
+      "monitor_indices": [
+        1,
+        4,
+        22,
+        24,
+        43
+      ]
+    },
+    {
+      "stage": 11,
+      "task": "task1501_dstc3_answer_generation",
+      "fit_sha256": "b1ce8ac707fad57dc0798268cd71f25d265748c858cf1969aea4ad8a32100f95",
+      "monitor_sha256": "1899492db5782938b268d948aa7261d811ac94518f79709548a51332b0a7fb8a",
+      "evaluation_sha256": "39049ffe3a1fd99483b596eaa917484918267980f926e913b0ee2485bd35f972",
+      "monitor_indices": [
+        1,
+        3,
+        8,
+        26,
+        39
+      ]
+    },
+    {
+      "stage": 12,
+      "task": "task1729_personachat_generate_next",
+      "fit_sha256": "6d41cc87eea7a85a8bd33c8474e52e32f80220c559bf39893c3b4836ddf4b348",
+      "monitor_sha256": "25c96d962505a83703f0adc9d2d94a0f4c0343456d44d06caaf8ee4cede2a009",
+      "evaluation_sha256": "2663dd6990163b07277345aecca97629cf916e5f8cf3fa364b16e5a7e72e18e4",
+      "monitor_indices": [
+        2,
+        24,
+        27,
+        32,
+        40
+      ]
+    },
+    {
+      "stage": 13,
+      "task": "task574_air_dialogue_sentence_generation",
+      "fit_sha256": "0fa3a3e153f67d4d1aab0829946aabc496ff1b5b44b0cae0b5d380e875e0de4e",
+      "monitor_sha256": "974a1b4b408ecebe6dbcb87e3144e5535f99e4719807d9ba076346e3f1bb088d",
+      "evaluation_sha256": "cd9ae28dc4b3b485e53e67ce7f4880f856d74175a6819d7e9e1211f1f642b591",
+      "monitor_indices": [
+        3,
+        10,
+        22,
+        44,
+        48
+      ]
+    },
+    {
+      "stage": 14,
+      "task": "task848_pubmedqa_classification",
+      "fit_sha256": "3686912f976cf804e712c36256520ff1ef4931ec959657c8ee6dc4698628b1fc",
+      "monitor_sha256": "616fbd9ebc8e30355990ba1edec7fe0356469c269f19765edbdd7950adeac9ab",
+      "evaluation_sha256": "ff57e4a593d7ba05d011ce1890cb09b243a8a0ec4bcb409f338cad70166d8dfe",
+      "monitor_indices": [
+        5,
+        25,
+        30,
+        34,
+        39
+      ]
+    },
+    {
+      "stage": 15,
+      "task": "task611_mutual_multi_turn_dialogue",
+      "fit_sha256": "d4a1f428e883c1e0d417c2b0fbba6ace1390ecad0ce0a23cf2a61092b5c174c2",
+      "monitor_sha256": "1a9dc1cf9471136cff7d58bcde25991ee69f72a53b0cf37e3b7e3868b0dd5732",
+      "evaluation_sha256": "f1bd6bbcf7b057641ef60c7f6ab4a7ce4571dd5571e478476de78ca11e40e405",
+      "monitor_indices": [
+        6,
+        9,
+        12,
+        22,
+        42
+      ]
+    },
+    {
+      "stage": 16,
+      "task": "task766_craigslist_bargains_classification",
+      "fit_sha256": "1c2a78686c0999b98cd743bc2861327f62f5fd6d16d8b3e6f96a5af250191132",
+      "monitor_sha256": "abf57d7a27193e4ef0d71aab9a9e44b37b225238ce5b13ef2cd749639a47a694",
+      "evaluation_sha256": "d812cfde54054e7e5bf61b4b37f7bade3f59e30ef5e38912f9d28fd606b86b95",
+      "monitor_indices": [
+        1,
+        2,
+        19,
+        32,
+        41
+      ]
+    },
+    {
+      "stage": 17,
+      "task": "task1384_deal_or_no_dialog_classification",
+      "fit_sha256": "618df30e3583e15e456947a9dbdb8d1fa3fe484dadf8a6ae6e79763637ab4ef2",
+      "monitor_sha256": "e70fd374580573cc11b610bce62dd15986040be09c57bde3dba69be252657ee1",
+      "evaluation_sha256": "bce2101953bbae42095210e0452028f1020466cda8847334bf0433fbc042ef77",
+      "monitor_indices": [
+        15,
+        19,
+        20,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": 18,
+      "task": "task1600_smcalflow_sentence_generation",
+      "fit_sha256": "57cc7b2edb2f2feadc9e1d092ffb37eb07b2549b8394c2407f72d4c0ca4a046b",
+      "monitor_sha256": "7b17418735c65856006e6fb9b628b65b37da114fab1ccf41d551eff12cbd0bad",
+      "evaluation_sha256": "898793d2cc717b05a787dc22dc02fe126cfcb3ae8b61d6c8e7164ce75dbd01cf",
+      "monitor_indices": [
+        9,
+        13,
+        23,
+        36,
+        49
+      ]
+    }
+  ]
+}

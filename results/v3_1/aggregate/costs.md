@@ -3,6 +3,7 @@
 | Run | Optimizer steps | Train seconds | Eval seconds | Peak GPU GiB | InsCL preprocessing seconds |
 | --- | --- | --- | --- | --- | --- |
 | v3c_R_ce_instrdialog_seed456 | 527 | 304.939 | 209.600 | 25.456 | — |
+| v3c_U_ce_instrdialog_seed456 | 527 | 283.995 | 195.039 | 25.456 | — |
 | v3c_P_ce_instrdialog_seed456 | 527 | 307.851 | 215.355 | 25.456 | — |
 | v3c_R_opsd_instrdialog_seed456 | 527 | 780.601 | 206.494 | 34.586 | — |
 | v3c_P_opsd_instrdialog_seed456 | 527 | 767.200 | 193.502 | 34.586 | — |
