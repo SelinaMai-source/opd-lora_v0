@@ -33,6 +33,7 @@ batches,evaluation_seconds,inscl_seconds,method_id,n_replay_actual,num_total_tok
 1059,683.1391595173627,,v3c_U_ce,406,,,0,46104610304,,,,,v3c_U_ce_instrdialogpp_seed789,instrdialogpp,826.6673537604511
 1059,690.6724836826324,,v3c_U_ce,406,,,0,46104610304,,,,,v3c_U_ce_instrdialogpp_seed42,instrdialogpp,848.8629670105875
 1059,680.007929706946,,v3c_U_opsd,406,,,69,49519387136,,,,,v3c_U_opsd_instrdialogpp_seed789,instrdialogpp,1710.9391962569207
+1059,689.9093515761197,,v3c_U_opsd,406,,,68,47918299136,,,,,v3c_U_opsd_instrdialogpp_seed42,instrdialogpp,1691.9532748032361
 527,194.3721941448748,,no_replay_ce,0,10226,0,0,27337657856,0,0,0,0,v31_no_replay_ce_instrdialog_seed456,instrdialog,281.740850629285
 527,199.53867844119668,,no_replay_ce,0,10263,0,0,27337657856,0,0,0,0,v31_no_replay_ce_instrdialog_seed789,instrdialog,276.14291479066014
 527,187.4264431335032,,no_replay_ce,0,10400,0,0,27337657856,0,0,0,0,v31_no_replay_ce_instrdialog_seed42,instrdialog,267.4682117663324

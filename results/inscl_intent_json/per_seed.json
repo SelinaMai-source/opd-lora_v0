@@ -15,7 +15,7 @@
     "config": "configs/inscl_intent_json/inscl_intent_json_matched_memory_instrdialog_seed456.yaml",
     "config_sha256": "fb39c0681ad4f877a9b02c602836855adae3f26b9b7d6034cd817e6c04d868bd",
     "source_run_id": "v31_inscl_reference_local_tags_matched_memory_instrdialog_seed456",
-    "training_status": "planned",
+    "training_status": "running",
     "metrics_status": "missing"
   },
   {

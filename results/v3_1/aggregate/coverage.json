@@ -1,11 +1,11 @@
 {
   "corrected": {
-    "complete": 34,
-    "missing": 2
+    "complete": 35,
+    "missing": 1
   },
   "corrected_provenance": {
-    "reference_commit_reproduction": 34,
-    "historical_display": 2
+    "reference_commit_reproduction": 35,
+    "historical_display": 1
   },
   "phase1": {
     "completed": 33,
@@ -14,13 +14,13 @@
   "phase2": {
     "completed": 62
   },
-  "three_seed_complete": 39,
+  "three_seed_complete": 40,
   "five_seed_complete": 4,
   "inscl_intent_json": {
     "completed": 0,
     "failed": 0,
     "blocked": 0,
-    "running": 0,
-    "planned": 6
+    "running": 1,
+    "planned": 5
   }
 }
