@@ -5,8 +5,8 @@
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456 | instrdialog | 456 | 0.374 | 0.379 | 0.078 | 0.078 | 0.470 | 0.463 | 0.494 | 0.457 | 0.000 | 0.000 | 0.379 | 0.394 | 0.421 | -0.050 | v31_fixed56, validated |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed456 | instrdialogpp | 456 | 0.353 | 0.353 | 0.154 | 0.170 | 0.477 | 0.472 | 0.547 | 0.469 | 0.000 | 0.000 | 0.353 | 0.362 | 0.418 | -0.068 | v31_fixed56, validated |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed789 | instrdialog | 789 | 0.411 | 0.426 | 0.033 | 0.033 | 0.523 | 0.518 | 0.523 | 0.508 | 0.000 | 0.000 | 0.426 | 0.433 | 0.379 | 0.033 | v31_fixed56, validated |
-| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed789 | instrdialogpp | 789 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, running |
-| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed42 | instrdialog | 42 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
+| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed789 | instrdialogpp | 789 | 0.416 | 0.429 | 0.095 | 0.084 | 0.537 | 0.530 | 0.582 | 0.529 | 0.100 | 0.100 | 0.429 | 0.424 | 0.434 | -0.019 | v31_fixed56, validated |
+| v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed42 | instrdialog | 42 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, running |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed42 | instrdialogpp | 42 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed2024 | instrdialog | 2024 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
 | v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialogpp_seed2024 | instrdialogpp | 2024 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | v31_fixed56, planned |
