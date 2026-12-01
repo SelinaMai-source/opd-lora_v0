@@ -156,9 +156,9 @@
   {
     "source_run_id": "v3c_P_opsd_instrdialogpp_seed789",
     "reproduction_run_id": "v3c_repro_P_opsd_instrdialogpp_seed789",
-    "actual_run_id": null,
-    "validation_status": "failed",
-    "provenance_type": null
+    "actual_run_id": "v3c_repro_P_opsd_instrdialogpp_seed789",
+    "validation_status": "complete",
+    "provenance_type": "reference_commit_reproduction"
   },
   {
     "source_run_id": "v3c_P_opsd_instrdialogpp_seed42",

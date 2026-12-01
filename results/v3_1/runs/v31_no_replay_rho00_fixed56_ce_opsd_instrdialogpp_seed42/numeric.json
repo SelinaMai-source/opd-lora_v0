@@ -2595,6 +2595,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 45,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -2709,6 +2710,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -2834,6 +2836,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -2959,6 +2962,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3084,6 +3088,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3209,6 +3214,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3334,6 +3340,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3459,6 +3466,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3584,6 +3592,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3709,6 +3718,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3834,6 +3844,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -3959,6 +3970,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4084,6 +4096,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4209,6 +4222,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4334,6 +4348,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4459,6 +4474,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4584,6 +4600,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4709,6 +4726,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4834,6 +4852,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -4959,6 +4978,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5084,6 +5104,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5209,6 +5230,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5334,6 +5356,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5459,6 +5482,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5584,6 +5608,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5709,6 +5734,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5834,6 +5860,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -5959,6 +5986,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6084,6 +6112,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6209,6 +6238,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6334,6 +6364,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6459,6 +6490,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6584,6 +6616,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6709,6 +6742,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6834,6 +6868,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -6959,6 +6994,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -7084,6 +7120,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
@@ -7209,6 +7246,7 @@
           "decoupled_weight_decay": true
         }
       ],
+      "saved_tensor_device": null,
       "presentations": 56,
       "n_replay_actual": 0,
       "n_replay_target": 0,
