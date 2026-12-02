@@ -18,11 +18,11 @@
 | component_full_minus_related | instrdialogpp | 3 | 0.004 | -0.014 | complete |
 | component_full_minus_degraded | instrdialog | 3 | -0.005 | -0.017 | complete |
 | component_full_minus_degraded | instrdialogpp | 3 | -0.005 | -0.011 | complete |
-| component_full_minus_random | instrdialog | 2 | — | — | incomplete |
+| component_full_minus_random | instrdialog | 3 | 0.011 | -0.004 | complete |
 | component_full_minus_random | instrdialogpp | 2 | — | — | incomplete |
-| component_related_minus_random | instrdialog | 2 | — | — | incomplete |
+| component_related_minus_random | instrdialog | 3 | 0.002 | -0.009 | complete |
 | component_related_minus_random | instrdialogpp | 2 | — | — | incomplete |
-| component_degraded_minus_random | instrdialog | 2 | — | — | incomplete |
+| component_degraded_minus_random | instrdialog | 3 | 0.016 | 0.013 | complete |
 | component_degraded_minus_random | instrdialogpp | 2 | — | — | incomplete |
 | replacement25_minus_0 | instrdialog | 3 | 0.012 | 0.019 | complete |
 | replacement25_minus_0 | instrdialogpp | 3 | 0.021 | 0.014 | complete |
