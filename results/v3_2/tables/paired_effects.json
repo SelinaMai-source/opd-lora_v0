@@ -1821,7 +1821,7 @@
   {
     "contrast": "component_full_minus_random",
     "stream": "instrdialogpp",
-    "n": 1,
+    "n": 2,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
@@ -2035,7 +2035,7 @@
   {
     "contrast": "component_related_minus_random",
     "stream": "instrdialogpp",
-    "n": 1,
+    "n": 2,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
@@ -2249,7 +2249,7 @@
   {
     "contrast": "component_degraded_minus_random",
     "stream": "instrdialogpp",
-    "n": 1,
+    "n": 2,
     "expected_n": 3,
     "status": "incomplete",
     "training_protocol_id": "v3c_matched_current",
