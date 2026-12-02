@@ -68,4 +68,6 @@ report current coverage. Historical metric provenance is summarized
 The [experimental protocol](docs/v3_2_experiment_protocol.md) covers the
 Fixed56 compatibility-uniform comparison and the matched-current replay
 controls. See the [reproduction commands](docs/v3_2_reproduction_guide.md) and
-the [v3.2 result tables](results/v3_2/tables).
+the [v3.2 result tables](results/v3_2/tables). The
+[experimental manuscript update](results/v3_2/paper) includes the report PDF,
+replacement LaTeX sections, source ZIP, and compilation log.

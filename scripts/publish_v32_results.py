@@ -151,7 +151,7 @@ def publish(root, previous):
             coverage=export_results(root,previous,output)
             plot(output)
             write_reports(root,output,coverage,checkout/"docs")
-            compile_paper(output,root/"paper_exports")
+            compile_paper(output, root / "paper_exports", public=output / "paper")
             git(checkout,"add","--",str(TARGET),"docs")
             if not git(checkout,"diff","--cached","--name-only"):
                 return remote,coverage

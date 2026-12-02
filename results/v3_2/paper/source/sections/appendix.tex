@@ -1,0 +1,125 @@
+\section{Baseline protocols and complete metrics}
+\label{sec:followup-appendix}
+
+The six structured-intent InsCL runs use the frozen local Llama tagger,
+JSON-constrained decoding, cosine-ground-cost transport and a matched memory
+quota. The legacy tagging attempts remain separate reference records.
+SDFT uses a demonstration-conditioned forward KL objective with a 0.99
+EMA of the student LoRA weights. The full scoring and time records for each
+protocol accompany the public result tables.
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.22\linewidth}lcrrrrr@{}}
+\caption{Fixed56 three-seed results. Means and sample standard deviations.}\\
+\toprule
+Method & Stream & $n$ & Acc & TA Acc & F & TA F & Token F1 \\
+\midrule
+\endfirsthead
+\toprule
+Method & Stream & $n$ & Acc & TA Acc & F & TA F & Token F1 \\
+\midrule
+\endhead
+Compat\_Uniform 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.393$\\$\pm0.018$} & \shortstack[r]{$0.402$\\$\pm0.024$} & \shortstack[r]{$0.050$\\$\pm0.024$} & \shortstack[r]{$0.048$\\$\pm0.026$} & \shortstack[r]{$0.492$\\$\pm0.027$} \\
+Compat\_Uniform 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.395$\\$\pm0.036$} & \shortstack[r]{$0.400$\\$\pm0.041$} & \shortstack[r]{$0.114$\\$\pm0.035$} & \shortstack[r]{$0.115$\\$\pm0.048$} & \shortstack[r]{$0.519$\\$\pm0.037$} \\
+Pgdr 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.372$\\$\pm0.067$} & \shortstack[r]{$0.377$\\$\pm0.058$} & \shortstack[r]{$0.078$\\$\pm0.069$} & \shortstack[r]{$0.074$\\$\pm0.063$} & \shortstack[r]{$0.478$\\$\pm0.066$} \\
+Pgdr 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.426$\\$\pm0.011$} & \shortstack[r]{$0.426$\\$\pm0.011$} & \shortstack[r]{$0.084$\\$\pm0.008$} & \shortstack[r]{$0.087$\\$\pm0.009$} & \shortstack[r]{$0.545$\\$\pm0.006$} \\
+Random 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.335$\\$\pm0.027$} & \shortstack[r]{$0.346$\\$\pm0.021$} & \shortstack[r]{$0.111$\\$\pm0.017$} & \shortstack[r]{$0.106$\\$\pm0.010$} & \shortstack[r]{$0.450$\\$\pm0.039$} \\
+Random 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.431$\\$\pm0.011$} & \shortstack[r]{$0.434$\\$\pm0.009$} & \shortstack[r]{$0.086$\\$\pm0.010$} & \shortstack[r]{$0.085$\\$\pm0.009$} & \shortstack[r]{$0.551$\\$\pm0.006$} \\
+\bottomrule
+\end{longtable}
+\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.22\linewidth}lcrrrrr@{}}
+\caption{Fixed56 three-seed results. Means and sample standard deviations.}\\
+\toprule
+Method & Stream & $n$ & ROUGE-L & BLEU & LCS & Current Acc & Current TA \\
+\midrule
+\endfirsthead
+\toprule
+Method & Stream & $n$ & ROUGE-L & BLEU & LCS & Current Acc & Current TA \\
+\midrule
+\endhead
+Compat\_Uniform 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.487$\\$\pm0.028$} & \shortstack[r]{$0.509$\\$\pm0.015$} & \shortstack[r]{$0.482$\\$\pm0.026$} & \shortstack[r]{$0.000$\\$\pm0.000$} & \shortstack[r]{$0.000$\\$\pm0.000$} \\
+Compat\_Uniform 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.513$\\$\pm0.036$} & \shortstack[r]{$0.569$\\$\pm0.019$} & \shortstack[r]{$0.510$\\$\pm0.036$} & \shortstack[r]{$0.033$\\$\pm0.058$} & \shortstack[r]{$0.033$\\$\pm0.058$} \\
+Pgdr 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.473$\\$\pm0.067$} & \shortstack[r]{$0.496$\\$\pm0.044$} & \shortstack[r]{$0.468$\\$\pm0.062$} & \shortstack[r]{$0.000$\\$\pm0.000$} & \shortstack[r]{$0.000$\\$\pm0.000$} \\
+Pgdr 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.538$\\$\pm0.005$} & \shortstack[r]{$0.585$\\$\pm0.002$} & \shortstack[r]{$0.531$\\$\pm0.005$} & \shortstack[r]{$0.000$\\$\pm0.000$} & \shortstack[r]{$0.000$\\$\pm0.000$} \\
+Random 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.445$\\$\pm0.038$} & \shortstack[r]{$0.474$\\$\pm0.029$} & \shortstack[r]{$0.443$\\$\pm0.037$} & \shortstack[r]{$0.000$\\$\pm0.000$} & \shortstack[r]{$0.000$\\$\pm0.000$} \\
+Random 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.542$\\$\pm0.006$} & \shortstack[r]{$0.584$\\$\pm0.011$} & \shortstack[r]{$0.541$\\$\pm0.007$} & \shortstack[r]{$0.000$\\$\pm0.000$} & \shortstack[r]{$0.000$\\$\pm0.000$} \\
+\bottomrule
+\end{longtable}
+\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.22\linewidth}lcrrrr@{}}
+\caption{Fixed56 three-seed results. Means and sample standard deviations.}\\
+\toprule
+Method & Stream & $n$ & TA Mean & HistAcc & LearnAcc & BWT \\
+\midrule
+\endfirsthead
+\toprule
+Method & Stream & $n$ & TA Mean & HistAcc & LearnAcc & BWT \\
+\midrule
+\endhead
+Compat\_Uniform 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.402$\\$\pm0.024$} & \shortstack[r]{$0.415$\\$\pm0.020$} & \shortstack[r]{$0.388$\\$\pm0.030$} & \shortstack[r]{$0.006$\\$\pm0.048$} \\
+Compat\_Uniform 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.400$\\$\pm0.041$} & \shortstack[r]{$0.405$\\$\pm0.037$} & \shortstack[r]{$0.431$\\$\pm0.011$} & \shortstack[r]{$-0.037$\\$\pm0.027$} \\
+Pgdr 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.377$\\$\pm0.058$} & \shortstack[r]{$0.393$\\$\pm0.070$} & \shortstack[r]{$0.384$\\$\pm0.014$} & \shortstack[r]{$-0.013$\\$\pm0.071$} \\
+Pgdr 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.426$\\$\pm0.011$} & \shortstack[r]{$0.438$\\$\pm0.012$} & \shortstack[r]{$0.435$\\$\pm0.018$} & \shortstack[r]{$-0.009$\\$\pm0.007$} \\
+Random 20\% & InstrDialog & 3/3 & \shortstack[r]{$0.346$\\$\pm0.021$} & \shortstack[r]{$0.354$\\$\pm0.029$} & \shortstack[r]{$0.382$\\$\pm0.018$} & \shortstack[r]{$-0.050$\\$\pm0.019$} \\
+Random 20\% & InstrDialog++ & 3/3 & \shortstack[r]{$0.434$\\$\pm0.009$} & \shortstack[r]{$0.442$\\$\pm0.011$} & \shortstack[r]{$0.438$\\$\pm0.008$} & \shortstack[r]{$-0.007$\\$\pm0.016$} \\
+\bottomrule
+\end{longtable}
+\endgroup
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/fixed56_random_uniform_pgdr_3seed.pdf}
+\caption{Fixed56 random uniform pgdr 3seed.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/fixed56_random_uniform_pgdr_5seed.pdf}
+\caption{Fixed56 random uniform pgdr 5seed.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/dual_replay_component_ablation.pdf}
+\caption{Dual replay component ablation.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/replay_replacement_robustness.pdf}
+\caption{Replay replacement robustness.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/replay_rate_sensitivity.pdf}
+\caption{Replay rate sensitivity.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/all_metrics_panel_1.pdf}
+\caption{All metrics panel 1.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/all_metrics_panel_2.pdf}
+\caption{All metrics panel 2.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/stability_plasticity_tradeoff.pdf}
+\caption{Stability plasticity tradeoff.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/prototype_paired_seed_effects.pdf}
+\caption{Prototype paired seed effects.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/factorial_interaction.pdf}
+\caption{Factorial interaction.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/replay_task_coverage.pdf}
+\caption{Replay task coverage.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/replay_concentration.pdf}
+\caption{Replay concentration.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/prototype_similarity_vs_retention.pdf}
+\caption{Prototype similarity vs retention.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sections/figures/learning_and_retention_trajectories.pdf}
+\caption{Learning and retention trajectories.}
+\end{figure}

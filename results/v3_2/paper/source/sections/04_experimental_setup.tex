@@ -1,0 +1,42 @@
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+\paragraph{Streams and learner.}
+We use the InstrDialog and InstrDialog++ task orders, with 19 and 38 stages, respectively, drawn from the CITB instruction-tuning benchmark. Each stage exposes 50 source training examples, of which 45 enter the fit pool and five form a training-only monitor set. The split seed is 456 for every training seed. Each official evaluation stage contains ten examples. We retain the provided multireference responses. The learner uses a frozen Llama-3.1-8B-Instruct backbone in bfloat16 and one evolving LoRA adapter on the query and value projections ($r=16$, $\alpha=32$, dropout $0.05$, bias disabled). We train one pass over each declared stage presentation pool, with mini-batches of two and a constant learning rate of $2\times10^{-4}$. The optimizer is AdamW with the implementation's defaults ($\beta=(0.9,0.999)$, $\epsilon=10^{-8}$, weight decay $0.01$). We record the effective parameter groups and the number of successful updates, and use a maximum encoded sequence length of 2048.
+
+\paragraph{Distillation and memory.}
+The PGDR--OPSD objective uses $\lambda=0.2$ and Jensen--Shannon weighting $\beta=0.5$. The teacher is the frozen backbone with its LoRA update disabled. The student samples one answer per eligible example with temperature and top-$p$ both set to one and a maximum of 64 completion tokens. Teacher reference selection maximizes Token F1 against the completion, breaking ties with ROUGE-L. Cross-entropy uses one sampled training reference. Examples with a cross-entropy encoding of at least 1024 tokens retain cross-entropy supervision and skip distillation. Each observed task contributes at most ten fit examples to memory, separately from the five monitor examples. Only historical fit memory is eligible for replay. The degradation score used for selection is available after the previous stage. The official evaluation does not influence training, replay, checkpoints, or stopping.
+
+\paragraph{Comparison protocols.}
+The corrected v3c protocol keeps the 45 current fit presentations and targets 11 historical presentations when lawful memory permits. The matched no-replay control fills the corresponding allowance with additional current fit presentations. Related-only and Degraded-only allocate the whole historical allowance to their named selector, with lawful refill. The dual selector gives its odd slot to Related. The perturbation controls replace 25\% or 50\% of selected examples with other stored and correctly labeled history. The fixed56 protocol uses 45 current examples at the first stage and 56 presentations per stage thereafter. Random and PGDR share seed-specific initialization, current ordering and memory construction. The target ratios $0$, $0.10$, $0.20$, and $0.40$ give $0$, $6$, $11$, and $22$ history presentations. When distinct lawful memory is insufficient, selected historical examples can repeat. The zero ratio is shared. Main studies use seeds 456, 789 and 42. The separate paired default-ratio sensitivity analysis also includes 2024 and 2025 for both selectors.
+
+\paragraph{Frozen v3c reproduction.}
+The reference panel executes the original v3c source at commit \texttt{9d94b14} with its original per-run YAML. The instrumentation records stage-level scores, private predictions, and resumable LoRA state. Reproduced trajectories carry separate identities and use the scorer backend recorded at execution. The original and reproduced records do not increase the registered number of seeds.
+
+\paragraph{Reference adaptations.}
+SDFT-LoRA uses a demonstration-conditioned forward KL objective, with a teacher updated after each optimizer step using a 0.99 EMA of the student LoRA parameters. It shares the current-presentation schedule with the no-replay control. InsCL uses local frozen-backbone tagging and instruction embeddings, cosine-ground-cost optimal transport, and instruction tag information for historical selection. Its memory cap and total replay quota match the related historical comparators. Section~\ref{sec:followup-appendix} details the adaptation choices.
+
+\paragraph{Evaluation.}
+We use the existing strict normalization, task-aware scoring, multireference behavior, and greedy decoding. The requested cap is 64 new tokens. The evaluator uses 8, 16 or 64 according to the evaluated task's reference format and typical length. Let $A_{t,i}$ be strict accuracy on task $i$ after training task $t$, for $1\leq i\leq t\leq M$. Seen-average accuracy is $M^{-1}\sum_i A_{M,i}$. Forgetting averages $\max(0,\max_{i\leq t<M} A_{t,i}-A_{M,i})$ over historical tasks. Historical Accuracy averages $A_{M,i}$ over $i<M$. Learning Accuracy averages $A_{i,i}$ over all tasks. Backward transfer averages $A_{M,i}-A_{i,i}$ over $i<M$ \cite{lopezpaz2017gem}. Historical Accuracy and backward transfer are undefined on a one-task stream. We compute scores per seed and report mean and sample standard deviation only for complete preregistered seed sets.
+
+
+\paragraph{v3.2 matched controls.}
+At the Fixed56 20\% budget, Random (R), compatibility-filtered uniform (U),
+and prototype-ranked PGDR (P) all use CE+OPSD, start with 45 fit presentations,
+and then use 45 fit and 11 replay presentations per stage. U keeps PGDR's
+Degraded selection, compatibility filter and refill rules, and samples the
+Related slot uniformly among compatible tasks. The three-seed panel uses
+456, 789 and 42. The five-seed panel adds 2024 and 2025.
+The matched-current component and replacement studies use the three-seed
+panel and share a separate, unperturbed matched-current full-method control.
+The frozen v3c factorial study uses its reference scorer and training identity.
+Per-run accounting sums optimizer updates, training time and evaluation time
+over stages and records the maximum stage peak GPU allocation.
+
+\paragraph{Additional metrics.}
+The task-aware seen-average accuracy and forgetting use the task-aware matrix
+in place of the strict accuracy matrix. Token F1, ROUGE-L, BLEU, LCS overlap
+and task-aware score mean summarize the final seen-stage response metrics.
+Current accuracy and current task-aware accuracy are the last task's strict
+and task-aware accuracy at the final stage. The accompanying full-precision
+tables retain all 14 metrics for each complete run.
