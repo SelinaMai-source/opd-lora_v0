@@ -1135,7 +1135,7 @@ class HFCausalLMBackbone(BaseBackbone):
         top_p: float = 1.0,
     ) -> List[List[int]]:
         """
-        On-policy sampling for OPSD: one sampled continuation per prompt (do_sample=True).
+        On-policy sampling for OPSD: one continuation per prompt, greedy at temperature zero.
 
         Returns continuation token ids per sample, sliced by the padded prompt width (same
         convention as `generate`/`generate_with_ids`) and trimmed: everything up to and
@@ -1161,7 +1161,9 @@ class HFCausalLMBackbone(BaseBackbone):
         prompt_width = int(inputs["input_ids"].shape[1])
 
         gen_cfg = self._make_generation_config(
-            max_new, num_beams=1, do_sample=True, temperature=temperature, top_p=top_p
+            max_new, num_beams=1, do_sample=temperature > 0,
+            temperature=temperature if temperature > 0 else None,
+            top_p=top_p if temperature > 0 else None,
         )
 
         with torch.no_grad():

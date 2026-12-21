@@ -16,6 +16,7 @@ import torch
 from core.data import Segment
 
 from baselines.citb.common import (
+    assign_grads,
     batch_pairs,
     flatten_grads,
     iter_trainable_lora_params,
@@ -43,6 +44,7 @@ class SABERMethod:
         self.proj_thresh = float(block.get("proj_thresh", 0.1))
         self.backward_lr = float(block.get("backward_lr", 1e-3))
         self.refine_steps = int(block.get("refine_steps", 8))
+        self.v4 = cfg.get("v31", {}).get("version") == "v4"
         self._rng = random.Random(cfg_seed(cfg))
         self._seg_to_adapter: Dict[int, str] = {}
         self._mean_grads: Dict[str, torch.Tensor] = {}
@@ -92,13 +94,26 @@ class SABERMethod:
             rng=self._rng,
             shuffle=True,
         )
+        if self.v4:
+            self._capture_batches = self._capture_examples = 0
+            self._refine_updates = self._refine_examples = 0
         g_mean = self._capture_mean_grad(model, lora, pairs, targets, batch_size)
         if g_mean is not None:
             self._mean_grads[name] = g_mean
-        self._basis[name] = self._svd_basis(lora, name)
+        if not self.v4:
+            self._basis[name] = self._svd_basis(lora, name)
         n_ref = self._backward_refine(model, lora, name, pairs, targets, batch_size)
         metrics["active_adapter"] = name
         metrics["saber_refined"] = n_ref
+        if self.v4:
+            metrics.update(
+                saber_oracle=True, saber_basis="full_gradient_svd",
+                saber_basis_rank=self._basis[name].shape[1],
+                saber_capture_batches=self._capture_batches,
+                saber_capture_examples=self._capture_examples,
+                saber_refine_updates=self._refine_updates,
+                saber_refine_examples=self._refine_examples,
+            )
         metrics["num_adapters"] = len(self._seg_to_adapter)
         return metrics
 
@@ -111,13 +126,22 @@ class SABERMethod:
         batch_size: int,
     ) -> Optional[torch.Tensor]:
         acc = None
+        gradients = []
         n = 0
         model._last_lr = 0.0
         for b_pairs, b_targets in batch_pairs(pairs, targets, batch_size):
             zero_lora_grad(lora)
             loss, _ = model.compute_supervised_loss(b_pairs, b_targets)
             loss.backward()
-            g = flatten_grads(iter_trainable_lora_params(lora)).detach().float().cpu()
+            if self.v4:
+                name = lora.get_active_adapter_name()
+                params = self._adapter_params(lora, name)
+                g = flatten_grads(params).detach().float().cpu()
+                gradients.append(g)
+                self._capture_batches += 1
+                self._capture_examples += len(b_pairs)
+            else:
+                g = flatten_grads(iter_trainable_lora_params(lora)).detach().float().cpu()
             acc = g if acc is None else acc + g
             n += 1
             zero_lora_grad(lora)
@@ -125,11 +149,31 @@ class SABERMethod:
                 break
         if acc is None or n <= 0:
             return None
+        if self.v4:
+            self._basis[name] = self._gradient_basis(gradients)
         v = acc / n
         nrm = float(v.norm().item())
         if nrm > 0:
             v = v / nrm
         return v
+
+    @staticmethod
+    def _adapter_params(lora, adapter_name):
+        # Keep the exact same coordinate order at capture and refinement.
+        params = sorted(lora_named_params(lora, adapter_name), key=lambda item: item[0])
+        if not params or any(not p.requires_grad for _, p in params):
+            raise RuntimeError(f"SABER expected trainable adapter {adapter_name}")
+        return params
+
+    @staticmethod
+    def _gradient_basis(gradients):
+        """Left singular vectors of [g1,...,gn] in full adapter coordinates."""
+        matrix = torch.stack(gradients, dim=1)
+        u, values, _ = torch.linalg.svd(matrix, full_matrices=False)
+        # Do not protect arbitrary null-space vectors for dependent gradients.
+        tol = values[0] * torch.finfo(values.dtype).eps * len(gradients)
+        rank = int((values > tol).sum())
+        return u[:, :rank].clone(memory_format=torch.contiguous_format)
 
     def _svd_basis(self, lora: Any, adapter_name: str, rank: int = 8) -> torch.Tensor:
         vecs = []
@@ -159,6 +203,8 @@ class SABERMethod:
         for name, g_old in self._mean_grads.items():
             if name == current:
                 continue
+            if self.v4 and g_cur.shape != g_old.shape:
+                raise RuntimeError("SABER adapters have incompatible gradient dimensions")
             n = min(g_cur.numel(), g_old.numel())
             if n <= 0:
                 continue
@@ -188,6 +234,8 @@ class SABERMethod:
                 lora.unfreeze_adapter(old)
             lora.set_active_adapter(old)
             basis = self._basis.get(old)
+            if self.v4:
+                basis = self._basis[old].to(model.device)
             for step in range(max(1, self.refine_steps)):
                 i0 = self._rng.randrange(len(pairs))
                 i1 = min(len(pairs), i0 + max(1, batch_size))
@@ -195,6 +243,9 @@ class SABERMethod:
                 loss, _ = model.compute_supervised_loss(pairs[i0:i1], targets[i0:i1])
                 loss.backward()
                 self._project_off_basis(lora, old, basis)
+                if self.v4:
+                    self._refine_updates += 1
+                    self._refine_examples += i1 - i0
                 with torch.no_grad():
                     for _, p in lora_named_params(lora, old):
                         if p.grad is None:
@@ -210,6 +261,14 @@ class SABERMethod:
         return n_ok
 
     def _project_off_basis(self, lora: Any, adapter_name: str, basis: Optional[torch.Tensor]) -> None:
+        if self.v4:
+            params = self._adapter_params(lora, adapter_name)
+            flat = flatten_grads(params)
+            if basis is None or basis.ndim != 2 or basis.shape[0] != flat.numel():
+                raise RuntimeError("SABER basis must span the full parameter coordinate space")
+            q = basis.to(flat)
+            assign_grads(params, flat - q @ (q.T @ flat))
+            return
         if basis is None or basis.numel() <= 1:
             return
         params = [(n, p) for n, p in lora_named_params(lora, adapter_name) if p.grad is not None]

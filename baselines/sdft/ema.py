@@ -70,6 +70,11 @@ class SDFTEMAMethod(V31Replay):
                         f"{task}\n\nThis is an example for a response to the question:\n{gold}\n\n"
                         "Now answer with a response of your own, including the thinking process."
                     )
+                    if self.protocol.get("version") == "v4":
+                        teacher_text = (
+                            f"{task}\n\nExample response:\n{gold}\n\n"
+                            "Provide only the answer in the demonstrated format."
+                        )
                     teacher_prompt = tok.apply_chat_template(
                         [{"role": "user", "content": teacher_text}], tokenize=False, add_generation_prompt=True,
                     )

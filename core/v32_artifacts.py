@@ -6,15 +6,17 @@ import json
 import os
 
 
-def save_stage_predictions(run_dir, stage, examples):
+def save_stage_predictions(run_dir, stage, examples, *, expected_counts=None):
     totals = defaultdict(lambda: {"n": 0, "strict_correct": 0, "task_aware_correct": 0})
     for example in examples:
         row = totals[example["source_segment_id"]]
         row["n"] += 1
         row["strict_correct"] += bool(example["strict_match"])
         row["task_aware_correct"] += bool(example["task_aware_match"])
-    if sorted(totals) != list(range(stage + 1)) or any(row["n"] != 10 for row in totals.values()):
-        raise ValueError("v3.2 evaluation predictions do not cover all ten examples per seen task")
+    if expected_counts is None:
+        expected_counts = {sid: 10 for sid in range(stage + 1)}
+    if {k: v["n"] for k, v in totals.items()} != expected_counts:
+        raise ValueError("Unexpected evaluation prediction coverage")
     directory = Path(run_dir) / "eval_debug"
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"eval_segment_{stage:03d}.json.gz"

@@ -48,3 +48,22 @@ def ce_plus_opsd(ce_loss: Any, opsd_loss: Any, lambda_opsd: float) -> Any:
     if float(lambda_opsd) <= 0.0 or opsd_loss is None:
         return ce_loss
     return ce_loss + float(lambda_opsd) * opsd_loss
+
+
+def apply_example_gates(rows, gates=None):
+    """Mask before scoring, equivalent to sum(g_i * L_i) / sum(g_i).
+
+    The existing OPSD step averages only active examples. An empty selection
+    leaves a CE-only minibatch without executing the extra forwards.
+    """
+    if gates is None:
+        return rows
+    if len(rows) != len(gates) or any(g not in (0, 1) for g in gates):
+        raise ValueError("Expected one binary OPSD gate per example")
+    return [row for row, keep in zip(rows, gates) if keep]
+
+
+def rollout_gate(pred: str, gold: str, f1: float, max_length_ratio: float = 4.0) -> bool:
+    """Reject empty, non-overlapping or disproportionately long/short rollouts."""
+    n, m = len(pred.split()), len(gold.split())
+    return f1 > 0 and min(n, m) > 0 and max(n, m) <= max_length_ratio * min(n, m)

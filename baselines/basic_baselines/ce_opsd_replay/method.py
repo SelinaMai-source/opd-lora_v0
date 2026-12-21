@@ -84,6 +84,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
     """
 
     name = "ce_opsd_replay"
+    _unified_strategies = _UNIFIED_STRATEGIES
 
     def __init__(self, cfg: Dict[str, Any]):
         super().__init__(cfg)
@@ -92,12 +93,12 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         self.replay_ratio = float(replay_cfg.get("replay_ratio", 0.2))
         self.buffer_k = int(replay_cfg.get("buffer_k", replay_cfg.get("k", 10)))
         self.strategy = str(replay_cfg.get("strategy", "proto")).strip().lower()
-        if self.strategy not in (_LEGACY_STRATEGIES | _UNIFIED_STRATEGIES):
+        if self.strategy not in (_LEGACY_STRATEGIES | self._unified_strategies):
             raise ValueError(
                 "replay.strategy must be uniform|proto|random|compat_uniform|true_prototype, "
                 f"got: {self.strategy}"
             )
-        if self.strategy in _UNIFIED_STRATEGIES:
+        if self.strategy in self._unified_strategies:
             self.budget_policy = str(replay_cfg.get("budget_policy", "unified")).strip().lower()
             self.ratio_definition = str(replay_cfg.get("ratio_definition", "mixed_batch")).strip().lower()
         else:
@@ -108,7 +109,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
             self.target_fraction = float(replay_cfg.get("target_fraction"))
         else:
             self.target_fraction = float(self.replay_ratio)
-        if self.strategy in _UNIFIED_STRATEGIES:
+        if self.strategy in self._unified_strategies:
             if self.budget_policy != "unified":
                 raise ValueError(
                     f"random|compat_uniform|true_prototype require budget_policy=unified, got: {self.budget_policy}"
@@ -345,7 +346,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
     def _mix_current_and_replay(self, segment: Segment, current: Optional[List[Example]] = None) -> List[Example]:
         current = list(segment.train if current is None else current)
         picks: List[ReplayPick] = []
-        if self.strategy in _UNIFIED_STRATEGIES:
+        if self.strategy in self._unified_strategies:
             if not self._memories:
                 self._last_replay_log = self._empty_replay_log(segment, n_current=len(current))
                 return current
@@ -699,7 +700,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
             "allocator_n_related": int(allocator_related),
             "allocator_n_degraded": int(allocator_degraded),
             "budget_policy": self.budget_policy,
-            "ratio_definition": self.ratio_definition if self.strategy in _UNIFIED_STRATEGIES else self.ratio_definition,
+            "ratio_definition": self.ratio_definition,
             "selector": selector,
             "selector_note": note,
             "selector_l2_renormalizes": bool(self.strategy == "true_prototype"),
@@ -905,7 +906,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
             gold_lens.append(fmt["mean_gold_len"])
         task_score_type = _majority(score_types) if score_types else "strict_em"
         mean_gold_len = sum(gold_lens) / max(1, len(gold_lens))
-        embedding = _frozen_instruction_embed(model, lora, instruction)
+        embedding = self._instruction_embedding(model, lora, instruction)
         examples = _pick_diverse_k(pool, self.buffer_k, rng=rng)
         return SegmentMemory(
             segment_id=int(segment.segment_id),
@@ -915,6 +916,9 @@ class CeOpsdReplayMethod(CeOpsdMethod):
             embedding=embedding,
             examples=examples,
         )
+
+    def _instruction_embedding(self, model: Any, lora: Any, instruction: str) -> List[float]:
+        return _frozen_instruction_embed(model, lora, instruction)
 
     def _memory_of(self, ex: Example) -> Optional[SegmentMemory]:
         for mem in self._memories:

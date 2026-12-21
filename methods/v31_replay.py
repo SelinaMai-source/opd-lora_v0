@@ -45,25 +45,9 @@ class V31Replay(CeOpsdReplayMethod):
             rho=self.protocol["target_rho"],
         )
         selector_rng = self.stage_rng(sid, "selector") if self.fixed else random
-        if self.policy in {"fixed_random", "matched_random"}:
-            replay = selector_rng.sample(history, min(n_history, len(history)))
-            picks = self._tag_picks(replay, "random")
-            ranked, fallback = [], 0
-        elif self.policy == "inscl":
-            replay = self.select_inscl(segment, n_history)
-            picks = self._tag_picks(replay, "inscl")
-            ranked, fallback = [], 0
-        else:
-            if self.policy == "fixed_compat_uniform":
-                related, fallback = self._select_compat_uniform_related(n_related, rng=selector_rng)
-                ranked = []
-            elif self.policy in {"fixed_pgdr", "fixed_none", "matched_current", "related_only",
-                                    "degraded_only", "perturb", "sdft"}:
-                related, fallback, ranked = self._select_true_prototype_related(n_related, rng=selector_rng)
-            else:
-                raise ValueError(f"Unsupported replay policy: {self.policy}")
-            degraded = self._select_degraded_excluding(n_degraded, {id(ex) for ex in related}, rng=selector_rng)
-            picks = self._tag_picks(related, "related") + self._tag_picks(degraded, "degraded")
+        picks, ranked, fallback = self._select_replay(
+            segment, history, n_history, n_related, n_degraded, selector_rng,
+        )
 
         distinct_picks = len(picks)
         if self.fixed and picks and len(picks) < n_history:
@@ -116,7 +100,7 @@ class V31Replay(CeOpsdReplayMethod):
             replacement_fraction=replaced / len(picks) if picks else 0.0,
             presentations=n_current + len(picks),
         )
-        if self.protocol.get("version") == "v3.2":
+        if self.protocol.get("version") in {"v3.2", "v4"}:
             related_ids = [p.source_segment_id for p in picks if p.pool == "related"]
             histogram = Counter(p.source_segment_id for p in picks)
             self._last_replay_log.update(
@@ -132,12 +116,37 @@ class V31Replay(CeOpsdReplayMethod):
         if self.fixed:
             # Keep the relative order of current presentations fixed across selectors.
             positions = sorted(self.stage_rng(sid, "interleave").sample(range(n_current + n_history), n_history))
-            if self.protocol.get("version") == "v3.2":
+            if self.protocol.get("version") in {"v3.2", "v4"}:
                 self._last_replay_log["replay_insertion_positions"] = positions
-            for index, pick in zip(positions, picks):
-                presentation.insert(index, pick.example)
+            self._insert_replay(presentation, positions, picks)
         else:
             presentation += [p.example for p in picks]
             if history:
                 random.shuffle(presentation)
         return presentation
+
+    def _insert_replay(self, presentation, positions, picks):
+        for index, pick in zip(positions, picks):
+            presentation.insert(index, pick.example)
+
+    def _select_replay(self, segment, history, n_history, n_related, n_degraded, selector_rng):
+        if self.policy in {"fixed_random", "matched_random"}:
+            replay = selector_rng.sample(history, min(n_history, len(history)))
+            picks = self._tag_picks(replay, "random")
+            ranked, fallback = [], 0
+        elif self.policy == "inscl":
+            replay = self.select_inscl(segment, n_history)
+            picks = self._tag_picks(replay, "inscl")
+            ranked, fallback = [], 0
+        else:
+            if self.policy == "fixed_compat_uniform":
+                related, fallback = self._select_compat_uniform_related(n_related, rng=selector_rng)
+                ranked = []
+            elif self.policy in {"fixed_pgdr", "fixed_none", "matched_current", "related_only",
+                                    "degraded_only", "perturb", "sdft"}:
+                related, fallback, ranked = self._select_true_prototype_related(n_related, rng=selector_rng)
+            else:
+                raise ValueError(f"Unsupported replay policy: {self.policy}")
+            degraded = self._select_degraded_excluding(n_degraded, {id(ex) for ex in related}, rng=selector_rng)
+            picks = self._tag_picks(related, "related") + self._tag_picks(degraded, "degraded")
+        return picks, ranked, fallback

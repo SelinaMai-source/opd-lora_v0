@@ -27,8 +27,9 @@ from methods.pgdr import (
     split_train_holdout,
 )
 
-ROOT = Path("/root/research-repos/opd-lora_v3")
-SOURCE_EVAL = Path("/root/autodl-tmp/rp_lora_v0/core/evaluate.py")
+ROOT = Path(__file__).resolve().parents[1]
+# Frozen core/evaluate.py from the public v3 commit efbe78e.
+SOURCE_EVAL_SHA256 = "56428289ce8f2332d3149c98017d2ee273b0f2d739169ce6397331edd05271ac"
 
 FEISHU_KEYS = (
     "seen_avg_score",
@@ -327,7 +328,7 @@ class OpsdTests(unittest.TestCase):
 
 class MetricFormulaTests(unittest.TestCase):
     def test_evaluate_file_matches_source_tree(self) -> None:
-        src = hashlib.sha256(SOURCE_EVAL.read_bytes()).hexdigest()
+        src = SOURCE_EVAL_SHA256
         dst = hashlib.sha256((ROOT / "core" / "evaluate.py").read_bytes()).hexdigest()
         self.assertEqual(src, dst)
 

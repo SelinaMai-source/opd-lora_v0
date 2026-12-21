@@ -508,13 +508,28 @@ def run_baseline(
         stream_segments = [stream.stream[target_segment_idx]]
         logger.log(f"Single-segment mode enabled: segment_index={target_segment_idx}")
     checkpoint = output_cfg.get("v31_checkpoint")
-    save_compressed_predictions = cfg.get("v31", {}).get("version") == "v3.2"
+    v4 = cfg.get("v31", {}).get("version") == "v4"
+    save_compressed_predictions = v4 or cfg.get("v31", {}).get("version") == "v3.2"
+    evaluator, eval_kwargs = evaluate_stream, {}
+    if v4:
+        from core.v4_evaluate import evaluate_stream as evaluator
+        from core.v4_protocol import targets, summarize
+
+        eval_kwargs["eval_batch_size"] = int(eval_cfg["eval_batch_size"])
+        if any(len(s.train) != 50 or not 10 <= len(s.eval) <= eval_cfg["examples_per_task"] for s in stream_segments):
+            raise ValueError("Unexpected v4 train or held-out evaluation count")
+        # External adaptations can own dynamic adapters, hooks and projections.
+        # Restart these runs from scratch if interrupted instead of restoring partial state.
+        if cfg["v31"].get("external"):
+            checkpoint = None
+            if hasattr(method, "prepare_adapters"):
+                method.prepare_adapters(lora)
     diagonal: Dict[int, float] = {}
     if checkpoint:
         import torch
         from core.v31_state import resume_stage, save_stage
 
-        if any(len(seg.train) != 50 or len(seg.eval) != 10 for seg in stream_segments):
+        if not v4 and any(len(seg.train) != 50 or len(seg.eval) != 10 for seg in stream_segments):
             raise ValueError("v3.1 requires 50 source-fit and 10 evaluation examples per task")
         if hasattr(method, "prepare_adapters"):
             method.prepare_adapters(lora)
@@ -528,8 +543,10 @@ def run_baseline(
             diagonal.update((row["segment_id"], row["eval.current_score"]) for row in rows)
     for seg in stream_segments[len(seen_segments):]:
         train_started = time.monotonic()
-        if checkpoint:
-            torch.cuda.reset_peak_memory_stats()
+        if checkpoint or v4:
+            import torch
+            if torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats()
         logger.log(f"=== Segment {seg.segment_id}: {seg.segment_name} ===")
 
         if baseline_name == "bank_no_router" and drift is not None and drift_anchor_set is None:
@@ -575,7 +592,7 @@ def run_baseline(
                 segment=seg, model=backbone, lora=lora, lr=lr, epochs=epochs, batch_size=batch_size
             )
 
-        if checkpoint:
+        if checkpoint or v4:
             train_metrics["training_seconds"] = time.monotonic() - train_started
             train_metrics["optimizer"] = [
                 {k: v for k, v in group.items() if k != "params"}
@@ -598,9 +615,10 @@ def run_baseline(
         seen_segments.append(seg)
         active_adapter_before_eval = lora.get_active_adapter_name()
         evaluation_started = time.monotonic()
-        eval_metrics = evaluate_stream(
+        evaluated = targets(seen_segments, len(stream_segments)) if v4 else seen_segments
+        eval_metrics = evaluator(
             model=backbone,
-            segments_seen=seen_segments,
+            segments_seen=evaluated,
             max_new_tokens=eval_max_new_tokens,
             router=router if baseline_name == "router_only" else None,
             lora_bank=lora_bank if baseline_name == "router_only" else None,
@@ -611,23 +629,30 @@ def run_baseline(
             historical_best_per_segment=historical_best_per_segment,
             historical_best_task_aware_per_segment=historical_best_task_aware_per_segment,
             debug_max_examples=debug_max_examples,
+            **eval_kwargs,
         )
         if save_compressed_predictions:
             from core.v32_artifacts import save_stage_predictions
 
             examples = eval_metrics["extra"].pop("eval_examples")
-            eval_metrics["extra"]["task_counts"] = save_stage_predictions(run_paths.run_dir, seg.segment_id, examples)
-        if checkpoint:
+            counts = {s.segment_id: len(s.eval) for s in evaluated} if v4 else None
+            eval_metrics["extra"]["task_counts"] = save_stage_predictions(
+                run_paths.run_dir, seg.segment_id, examples, expected_counts=counts
+            )
+        if checkpoint or v4:
             from core.metrics_utils import _NLG_METRIC_LIBS
 
             diagonal[seg.segment_id] = eval_metrics["current_score"]
             scores = {r["segment_id"]: r["accuracy"] for r in eval_metrics["extra"]["per_segment_accuracy"]}
-            eval_metrics.update(continual_metrics(scores, diagonal, list(diagonal)))
+            if v4:
+                summarize(eval_metrics, diagonal, final=len(seen_segments) == len(stream_segments))
+            else:
+                eval_metrics.update(continual_metrics(scores, diagonal, list(diagonal)))
             eval_metrics["task_aware_score_mean"] = eval_metrics["extra"]["task_aware_score_mean"]
             eval_metrics["extra"]["metric_libraries"] = dict(_NLG_METRIC_LIBS)
             eval_metrics["extra"]["requested_max_new_tokens"] = eval_max_new_tokens
             eval_metrics["evaluation_seconds"] = time.monotonic() - evaluation_started
-            eval_metrics["peak_gpu_bytes"] = torch.cuda.max_memory_allocated()
+            eval_metrics["peak_gpu_bytes"] = torch.cuda.max_memory_allocated() if torch.cuda.is_available() else 0
         last_eval_metrics = eval_metrics
         if hasattr(method, "on_eval_end"):
             method.on_eval_end(eval_metrics)
@@ -694,7 +719,7 @@ def run_baseline(
             "segment_name": seg.segment_name,
             **_flatten_metrics("train", train_metrics),
             **_flatten_metrics("eval", eval_metrics),
-            **_routing_row_metrics(eval_metrics),
+            **({} if v4 else _routing_row_metrics(eval_metrics)),
             **{f"hook.{k}": v for k, v in (hook_info or {}).items()},
             "active_adapter": lora.get_active_adapter_name(),
         }
@@ -1085,6 +1110,14 @@ def run_ours(
 
 
 def _build_baseline_method(baseline_name: str, cfg: Dict[str, Any]) -> Any:
+    if cfg.get("v31", {}).get("version") == "v4":
+        if cfg["v31"].get("external"):
+            from baselines.v4_external import build_external
+
+            return build_external(cfg)
+        from methods.v4_replay import V4Replay
+
+        return V4Replay(cfg)
     if baseline_name == "sequential_lora":
         from baselines.basic_baselines.sequential_lora.method import SequentialLoRAMethod
 

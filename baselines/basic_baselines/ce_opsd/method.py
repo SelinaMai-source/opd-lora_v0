@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import random
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -9,7 +10,7 @@ from baselines.basic_baselines.opsd.method import (
     pad_right_labels,
     run_opsd_step,
 )
-from methods.opsd import ce_plus_opsd
+from methods.opsd import apply_example_gates, ce_plus_opsd, rollout_gate
 from core.data import Example, Segment
 from core.formatting import format_for_infer
 from core.metrics_utils import rouge_l_fscore, token_f1
@@ -50,6 +51,18 @@ class CeOpsdMethod:
             raise ValueError(
                 f"opsd.student_tokens must be 'on_policy' or 'gold', got: {self.student_tokens}"
             )
+
+        self.gate_scope = opsd_cfg.get("gate_scope", "all")
+        self.max_length_ratio = float(opsd_cfg.get("max_length_ratio", 4.0))
+        self._opsd_eligible: Optional[List[bool]] = None
+        if self.gate_scope not in {"all", "compat_replay", "current_compat_replay"}:
+            raise ValueError("Unknown opsd.gate_scope")
+        if self.gate_scope != "all" and self.student_tokens != "on_policy":
+            raise ValueError("Gated OPSD requires on-policy rollouts")
+        if self.rollout_temperature < 0 or not math.isfinite(self.rollout_temperature):
+            raise ValueError("Expected finite non-negative opsd.rollout_temperature")
+        if not math.isfinite(self.max_length_ratio) or self.max_length_ratio < 1:
+            raise ValueError("Expected opsd.max_length_ratio >= 1")
 
     def on_segment_start(self, *, segment: Segment, model: Any, lora: Any) -> Dict[str, Any]:
         if "default" in lora.list_adapters():
@@ -98,14 +111,21 @@ class CeOpsdMethod:
         rollout_token_total = 0
         rollout_count = 0
         skipped_long = 0
+        skipped_scope = skipped_quality = 0
+        sampled_count = sampled_tokens = 0
+        eligibility = self._opsd_eligible
+        if self.gate_scope != "all" and eligibility is None:
+            raise ValueError("Missing per-presentation OPSD eligibility mask")
+        if eligibility is not None and len(eligibility) != len(train_examples):
+            raise ValueError("Stale OPSD eligibility mask")
 
         batch_idx = 0
         supervised_examples = 0
         supervised_tokens = 0
         for _ in range(max(1, epochs)):
-            for batch in _batch_examples(train_examples, batch_size):
+            for j, batch in enumerate(_batch_examples(train_examples, batch_size)):
                 ce_rows: List[Dict[str, Any]] = []
-                for ex in batch:
+                for i, ex in enumerate(batch, start=j * max(1, int(batch_size))):
                     golds = _example_golds(ex)
                     ce_gold = random.choice(golds)
                     enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, ce_gold, max_len)
@@ -121,6 +141,7 @@ class CeOpsdMethod:
                             "ce_gold": ce_gold,
                             "enc": enc,
                             "long": len(enc.full_ids) >= _LONG_SEQ_SKIP_OPSD,
+                            "opsd_eligible": eligibility is None or eligibility[i],
                         }
                     )
                 if not ce_rows:
@@ -129,6 +150,10 @@ class CeOpsdMethod:
                 apply_opsd = float(self.lambda_opsd) > 0.0
                 opsd_rows = [row for row in ce_rows if not row["long"]] if apply_opsd else []
                 skipped_long += (len(ce_rows) - len(opsd_rows)) if apply_opsd else 0
+                if eligibility is not None:
+                    in_scope = apply_example_gates(opsd_rows, [r["opsd_eligible"] for r in opsd_rows])
+                    skipped_scope += len(opsd_rows) - len(in_scope)
+                    opsd_rows = in_scope
                 if apply_opsd and any(row["long"] for row in ce_rows):
                     torch.cuda.empty_cache()
 
@@ -152,9 +177,23 @@ class CeOpsdMethod:
                             temperature=self.rollout_temperature,
                             top_p=self.rollout_top_p,
                         )
+                        if len(rollouts) != len(opsd_rows):
+                            raise ValueError("Expected one rollout per eligible presentation")
+                        sampled_count += len(rollouts)
+                        sampled_tokens += sum(map(len, rollouts))
+                        gates = []
                         for row, ro in zip(opsd_rows, rollouts):
                             pred = tokenizer.decode(ro, skip_special_tokens=True) if ro else ""
-                            row["teacher_gold"] = _pick_nearest_gold(pred, row["golds"])
+                            if self.gate_scope == "all":
+                                row["teacher_gold"] = _pick_nearest_gold(pred, row["golds"])
+                            else:
+                                gold, f1 = _nearest_gold_with_f1(pred, row["golds"])
+                                row["teacher_gold"] = gold
+                                gates.append(rollout_gate(pred, gold, f1, self.max_length_ratio))
+                        if gates:
+                            skipped_quality += len(gates) - sum(gates)
+                            opsd_rows = apply_example_gates(opsd_rows, gates)
+                            rollouts = apply_example_gates(rollouts, gates)
 
                 if hasattr(model, "model") and hasattr(model.model, "train"):
                     model.model.train()
@@ -233,6 +272,9 @@ class CeOpsdMethod:
                 del extra_loss
 
                 step_stats = lora.step_adapter()
+                if self.cfg.get("v31", {}).get("policy") == "forever":
+                    # FOREVER calibrates replay on optimizer updates, not loss/gradients.
+                    metrics["last_step_delta_l2"] = float(step_stats["lora_param_delta_l2"])
 
                 ce_vals.append(ce_item)
                 opsd_vals.append(opsd_val)
@@ -264,6 +306,14 @@ class CeOpsdMethod:
                 skipped_unsupervised=len(train_examples) * max(1, epochs) - supervised_examples,
                 rollout_completion_tokens=rollout_token_total, opsd_effective_examples=rollout_count,
             )
+        if eligibility is not None:
+            metrics.update(
+                gate_scope=self.gate_scope, opsd_applied=rollout_count > 0,
+                opsd_skipped_scope=skipped_scope, opsd_skipped_quality=skipped_quality,
+                rollout_sampled_examples=sampled_count, rollout_completion_tokens=sampled_tokens,
+                opsd_effective_tokens=rollout_token_total,
+                rollout_mean_tokens=sampled_tokens / max(1, sampled_count),
+            )
         return metrics
 
 
@@ -284,8 +334,14 @@ def _pick_nearest_gold(pred: str, golds: Sequence[str]) -> str:
     """Highest Token F1 vs rollout; ROUGE-L breaks ties; first gold wins remaining ties."""
     if len(golds) == 1:
         return golds[0]
+    return _nearest_gold_with_f1(pred, golds)[0]
+
+
+def _nearest_gold_with_f1(pred: str, golds: Sequence[str]) -> tuple[str, float]:
     best_gold = golds[0]
     best_f1 = token_f1(pred, golds[0])
+    if len(golds) == 1:
+        return best_gold, best_f1
     best_rouge = rouge_l_fscore(pred, golds[0])
     for gold in golds[1:]:
         f1 = token_f1(pred, gold)
@@ -298,7 +354,7 @@ def _pick_nearest_gold(pred: str, golds: Sequence[str]) -> str:
             if rouge > best_rouge:
                 best_gold = gold
                 best_rouge = rouge
-    return best_gold
+    return best_gold, best_f1
 
 
 def _encode_supervised(model: Any, tokenizer: Any, ins: str, inp: str, target: str, max_len: int):

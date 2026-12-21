@@ -68,6 +68,9 @@ def expected_tasks(stream):
 
 
 def validate_result(entry, attempt):
+    if entry.get("version") == "v4":
+        from scripts.run_v4 import validate_v4
+        return validate_v4(entry, attempt)
     run = attempt / "runs" / entry["run_id"]
     metrics = json.loads((run / "final_metrics.json").read_text())["final"]
     for key in ("historical_accuracy", "learning_accuracy", "bwt"):
@@ -152,18 +155,24 @@ def execute(root, data_root, model_root, args):
                 atomic_json(statuses_path, statuses)
         if status["status"] == "completed" or status["status"] in {"failed", "blocked", "running"} and not args.resume:
             continue
+        if entry.get("version") == "v4":
+            from scripts.run_v4 import wait_for_device
+            wait_for_device(root)
         config_file = ROOT / entry["config"]
         if sha256(config_file) != entry["config_sha256"]:
             raise RuntimeError(f"Registered configuration changed: {config_file}")
         cfg = yaml.safe_load(config_file.read_text())
         dataset = data_root / entry["stream"] / cfg["paths"]["processed_stream_file"]
         data_id = sha256(dataset)
+        if entry.get("version") == "v4" and (entry["data_sha256"] != data_id or
+                entry["model_sha256"] != model_id or entry["git_sha"] != sha):
+            raise RuntimeError("v4 input or code differs from registration")
         checkpoint = root / "checkpoints" / f"{run_id}.pt"
         if checkpoint.is_file() and not status["attempts"]:
             raise RuntimeError(f"Checkpoint has no recorded execution provenance: {checkpoint}")
         exec_sha = status["attempts"][-1]["git_sha"] if checkpoint.is_file() else sha
         checkout = revision_checkout(root, exec_sha)
-        gradient_checkpointing = bool(
+        gradient_checkpointing = bool(cfg["v31"].get("gradient_checkpointing") or
             status["attempts"] and (
                 status["attempts"][-1].get("oom") or status["attempts"][-1].get("gradient_checkpointing")
             )
@@ -184,7 +193,10 @@ def execute(root, data_root, model_root, args):
             env = os.environ.copy()
             env.update(PYTHONHASHSEED=str(entry["seed"]), PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1")
             env["PYTHONPATH"] = str(checkout)
-            if cfg["v31"]["policy"] == "inscl":
+            if entry.get("version") == "v4":
+                if cfg["v31"]["policy"] in {"inscl", "sers"}:
+                    env["PYTHONPATH"] += os.pathsep + os.environ["OPD_INSCL_DEPS"]
+            elif cfg["v31"]["policy"] == "inscl":
                 env["PYTHONPATH"] += os.pathsep + str(root / "caches/inscl_deps")
                 if cfg["v31"].get("tagging_protocol"):
                     env["PYTHONPATH"] += os.pathsep + str(root / "caches/inscl_json_deps")
@@ -229,6 +241,9 @@ def execute(root, data_root, model_root, args):
                 status.pop("reason", None)
             atomic_json(statuses_path, statuses)
             print(f"{now()} {run_id}: {status['status']}", flush=True)
+            if entry.get("version") == "v4" and status["status"] == "completed":
+                from scripts.run_v4 import export_summary
+                export_summary(root, manifest, statuses)
             if not record.get("oom") or gradient_checkpointing or STOP_AFTER_RUN:
                 break
             gradient_checkpointing = True

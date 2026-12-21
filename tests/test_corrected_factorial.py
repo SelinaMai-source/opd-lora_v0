@@ -52,8 +52,12 @@ class CorrectedFactorialTests(unittest.TestCase):
         self.assertNotIn("/root/", text)
         with MANIFEST.open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
-        v3c = [row for row in rows if row["run_id"].startswith("v3c_")]
+        v3c = [row for row in rows if row["experiment_version"] == "v3c"]
         self.assertEqual(len(v3c), 36)
+        repro = [row for row in rows if row["experiment_version"] == "v3c_reproduction"]
+        self.assertEqual({r["run_id"].replace("v3c_repro_", "v3c_") for r in repro},
+                         {r["run_id"] for r in v3c})
+        self.assertEqual(len(repro), 36)
         for row in rows:
             for key in ("config_path", "checkpoint_path", "metrics_path", "prediction_path"):
                 value = row[key]

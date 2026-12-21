@@ -1,4 +1,10 @@
-# opd-lora v3
+# opd-lora v4
+
+[SDDR、门控 OPSD 及统一实验协议](docs/v4.md) · [任务注册与汇总](scripts/run_v4.py) · [扩展 CITB 评测集](scripts/prepare_v4_citb.py)
+
+v4 使用独立的训练与评测清单。下方保留 v3 的复现实验说明。历史分数与 v4 的扩展评测分数不能直接比较。
+
+## opd-lora v3
 
 修正回放配额和真正余弦检索之后的研究代码。v3c 的 36 个 run 已经有 `final_metrics.json`。R、U、P 是同一条 mixed-batch ρ=0.20 上的三种选择器。它们和旧的 9 对 8（`uniform` / `proto`，含 `v3h_*`）以及 Protocol A 不能放进同一张均值表。
 
