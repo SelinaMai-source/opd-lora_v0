@@ -59,10 +59,13 @@ def exercise(root, name):
     cfg["output"]["v31_checkpoint"] = str(root/(name+".pt"))
     path = root / (name+".yaml")
     path.write_text(yaml.safe_dump(cfg))
+    def answer(self, prompts, *args, **kwargs):
+        assert self.tokenizer.truncation_side == "left"
+        return ["yes"] * len(prompts)
+
     with ExitStack() as stack:
         stack.enter_context(patch.object(sys, "argv", ["train", "--config", str(path)]))
-        stack.enter_context(patch.object(HFCausalLMBackbone, "generate",
-                                         lambda self, prompts, *a, **kw: ["yes"]*len(prompts)))
+        stack.enter_context(patch.object(HFCausalLMBackbone, "generate", answer))
         stack.enter_context(patch.object(HFCausalLMBackbone, "sample_rollouts",
                                          lambda self, prompts, *a, **kw: [[4, 2] for _ in prompts]))
         if name == "inscl":

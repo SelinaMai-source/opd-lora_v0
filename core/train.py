@@ -137,6 +137,9 @@ def main() -> None:
         debug_loading = str(cfg.get("debug", {}).get("model_loading", "dummy")) if isinstance(cfg.get("debug", {}), dict) else "dummy"
         print("Calling build_backbone...", file=sys.stderr)
         backbone = build_backbone(cfg.get("model", {}), mode=mode, seed=seed, debug_loading=debug_loading)
+        if cfg.get("v31", {}).get("version") == "v4":
+            # Preserve the assistant boundary in long CITB prompts, as for supervised labels.
+            backbone.tokenizer.truncation_side = "left"
         print("Calling build_lora_wrapper...", file=sys.stderr)
         lora = build_lora_wrapper(backbone, cfg.get("lora", {}))
         if cfg.get("v31", {}).get("gradient_checkpointing"):
