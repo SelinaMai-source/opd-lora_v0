@@ -27,7 +27,8 @@ class SDFTEMAMethod(V31Replay):
             if hasattr(module, "lora_A") and TEACHER in module.lora_A:
                 module._cdma_adapter_aliases = {TEACHER: STUDENT}
         self.ema_shadow = {name: value.detach().float().cpu().clone() for name, value in student.items()}
-        lora._optimizer = torch.optim.AdamW(list(student.values()), lr=1e-4)
+        initial_lr = float(self.cfg["train"]["lr"]) if self.protocol.get("version") == "v4" else 1e-4
+        lora._optimizer = torch.optim.AdamW(list(student.values()), lr=initial_lr)
         assert all(not param.requires_grad for param in teacher.values())
 
     @staticmethod
@@ -121,6 +122,7 @@ class SDFTEMAMethod(V31Replay):
             "batches": steps, "train.loss": loss_total / max(1, steps),
             "num_total_tokens": tokens, "rollout_completion_tokens": tokens,
             "distilled_examples": examples, "empty_rollouts": skipped,
+            "lr": float(lora._optimizer.param_groups[0]["lr"]),
             "truncated_examples": truncated, "ema_decay": 0.99,
             "num_loss_tokens_to_skip": 0, "teacher_source": "ema_adapter",
         }

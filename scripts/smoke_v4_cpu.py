@@ -50,13 +50,15 @@ def fixture(root):
 
 
 def exercise(root, name):
-    cfg = config(name, "instrdialog", 456, "toy.json")
+    diagnostics = name.startswith("diag_")
+    name = name.removeprefix("diag_")
+    cfg = config(name, "instrdialog", 456, "toy.json", group="diagnostics" if diagnostics else None)
     cfg["paths"].update(processed_stream_dir=str(root), results_dir=str(root))
     cfg["model"].update(device="cpu", hf_model_name_or_path=str(root/"tiny"),
                         torch_dtype="float32", gen_max_new_tokens=2, max_seq_len=128)
     cfg["opsd"]["rollout_max_new_tokens"] = 2
     cfg["v31"].update(execution_identity="smoke", model_identity="smoke")
-    cfg["output"]["v31_checkpoint"] = str(root/(name+".pt"))
+    cfg["output"]["v31_checkpoint"] = str(root/(cfg["output"]["run_name"]+".pt"))
     path = root / (name+".yaml")
     path.write_text(yaml.safe_dump(cfg))
     def answer(self, prompts, *args, **kwargs):
@@ -81,6 +83,12 @@ def exercise(root, name):
     export_summary(root, [entry], statuses)
     row = json.loads((root / "summary.json").read_text())["measurements"][name+"/instrdialog"]["456"]
     assert row["batches"] == 51
+    if diagnostics:
+        report = json.loads((root / "summary.json").read_text())["mechanisms"]
+        evidence = report[name + "/instrdialog/456"]
+        assert evidence["cosine"]["n"] > 0
+        assert sum(evidence[label]["effective"] for label in
+                   ("current", "compatible_replay", "incompatible_replay")) == row["opsd_effective_examples"]
     if name in ("sddr_replay", "sddr_current_replay", "sddr_ce"):
         assert row["opsd_effective_examples"] == {
             "sddr_replay": 11, "sddr_current_replay": 101, "sddr_ce": 0,

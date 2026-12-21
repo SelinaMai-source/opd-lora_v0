@@ -29,7 +29,7 @@ class V31Replay(CeOpsdReplayMethod):
         return random.Random(identity_hash(key))
 
     def _build_memory(self, segment, model, lora, source_examples=None):
-        rng = self.stage_rng(segment.segment_id, "memory") if self.fixed else random
+        rng = self.stage_rng(segment.sampling_id, "memory") if self.fixed else random
         return super()._build_memory(segment, model, lora, source_examples, rng=rng)
 
     def _mix_current_and_replay(self, segment, current=None):
@@ -73,7 +73,7 @@ class V31Replay(CeOpsdReplayMethod):
 
         order = list(current)
         if self.fixed or n_current > len(current):
-            self.stage_rng(sid, "current").shuffle(order)
+            self.stage_rng(segment.sampling_id, "current").shuffle(order)
         presentation = [order[index % len(order)] for index in range(n_current)]
         self._n_replay_used = len(picks)
         self._n_related_used = self._n_neighbor_used = sum(p.pool == "related" for p in picks)

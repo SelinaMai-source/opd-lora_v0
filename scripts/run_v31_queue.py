@@ -38,9 +38,10 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def file_manifest(root):
+def file_manifest(root, *, include_merges=False):
     return {str(path.relative_to(root)): sha256(path) for path in sorted(root.iterdir())
-            if path.is_file() and path.suffix in {".json", ".safetensors", ".model"}}
+            if path.is_file() and (path.suffix in {".json", ".safetensors", ".model"}
+                                   or (include_merges and path.name == "merges.txt"))}
 
 
 def revision_checkout(root, sha):
@@ -113,9 +114,13 @@ def run():
         execute(root, data_root, model_root, args)
 
 
-def execute(root, data_root, model_root, args):
+def execute(root, data_root, model_root, args, *, before_run=None):
     sha = git_head(ROOT)
     manifest = json.loads(args.manifest.read_text())
+    if any(e.get("version") == "v4" for e in manifest):
+        if before_run is None or args.stage not in ("1", "2") or any(
+                str(e["stage"]) != args.stage for e in manifest):
+            raise RuntimeError("v4 requires a single reviewed stage via scripts.run_v4")
     statuses_path = root / "status.json"
     statuses = json.loads(statuses_path.read_text()) if statuses_path.is_file() else {}
     known = {entry["run_id"] for entry in manifest}
@@ -124,7 +129,7 @@ def execute(root, data_root, model_root, args):
     for entry in manifest:
         statuses.setdefault(entry["run_id"], {"status": "planned", "stage": entry["stage"], "attempts": []})
     atomic_json(statuses_path, statuses)
-    model_files = file_manifest(model_root)
+    model_files = file_manifest(model_root, include_merges=any(e.get('backbone') == 'qwen' for e in manifest))
     model_id = hashlib.sha256(json.dumps(model_files, sort_keys=True).encode()).hexdigest()
     if not model_files or not any(name.endswith(".safetensors") for name in model_files):
         raise ValueError("The registered run requires the local unquantized safetensors model")
@@ -156,6 +161,7 @@ def execute(root, data_root, model_root, args):
         if status["status"] == "completed" or status["status"] in {"failed", "blocked", "running"} and not args.resume:
             continue
         if entry.get("version") == "v4":
+            before_run(entry, manifest, statuses)
             from scripts.run_v4 import wait_for_device
             wait_for_device(root)
         config_file = ROOT / entry["config"]

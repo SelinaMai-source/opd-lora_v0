@@ -63,7 +63,12 @@ def apply_example_gates(rows, gates=None):
     return [row for row, keep in zip(rows, gates) if keep]
 
 
-def rollout_gate(pred: str, gold: str, f1: float, max_length_ratio: float = 4.0) -> bool:
-    """Reject empty, non-overlapping or disproportionately long/short rollouts."""
+def rollout_gate(pred: str, gold: str, f1: float, max_length_ratio: float = 4.0, *,
+                 require_positive_f1: bool = True, short_answer_max_words: int = 0) -> bool:
+    """Separate overlap and length checks. The default reproduces the strict gate."""
     n, m = len(pred.split()), len(gold.split())
-    return f1 > 0 and min(n, m) > 0 and max(n, m) <= max_length_ratio * min(n, m)
+    if not n or not m or (require_positive_f1 and not f1 > 0):
+        return False
+    if m <= 2 and short_answer_max_words > 0:
+        return n <= short_answer_max_words
+    return max(n, m) <= max_length_ratio * min(n, m)

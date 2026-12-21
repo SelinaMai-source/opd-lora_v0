@@ -951,6 +951,11 @@ class HFCausalLMBackbone(BaseBackbone):
 
         pad_id = int(self.tokenizer.pad_token_id) if self.tokenizer.pad_token_id is not None else None
         eos_id = int(self.tokenizer.eos_token_id) if self.tokenizer.eos_token_id is not None else None
+        # Qwen2 Instruct can terminate on the assistant boundary or on end-of-text.
+        if getattr(getattr(self.model, "config", None), "model_type", None) == "qwen2":
+            stop = getattr(getattr(self.model, "generation_config", None), "eos_token_id", None)
+            if isinstance(stop, (list, tuple)) and stop:
+                eos_id = list(dict.fromkeys(int(i) for i in stop))
         nb = int(num_beams) if num_beams is not None else int(self.cfg.gen_num_beams)
         ds = bool(self.cfg.gen_do_sample) if do_sample is None else bool(do_sample)
         temp = 1.0 if temperature is None else float(temperature)
@@ -1170,7 +1175,12 @@ class HFCausalLMBackbone(BaseBackbone):
             outputs = self.model.generate(**inputs, generation_config=gen_cfg)
 
         pad_id = int(self.tokenizer.pad_token_id) if self.tokenizer.pad_token_id is not None else -1
-        eos_id = int(self.tokenizer.eos_token_id) if self.tokenizer.eos_token_id is not None else pad_id
+        stop = gen_cfg.eos_token_id
+        if isinstance(stop, (list, tuple)):
+            stop_ids = set(stop)
+        else:
+            eos = self.tokenizer.eos_token_id
+            stop_ids = {pad_id if eos is None else int(eos)}
 
         results: List[List[int]] = []
         for i in range(outputs.shape[0]):
@@ -1179,7 +1189,7 @@ class HFCausalLMBackbone(BaseBackbone):
             for tid in continuation:
                 tid = int(tid)
                 trimmed.append(tid)
-                if tid == eos_id:
+                if tid in stop_ids:
                     break
             else:
                 # No EOS generated (hit max_new_tokens): drop trailing pads if any.
@@ -1319,4 +1329,3 @@ def build_hf_backbone(model_cfg: Dict[str, Any], *, seed: int) -> BaseBackbone:
         debug_alignment_dump_dir=str(model_cfg.get("debug_alignment_dump_dir", "")),
     )
     return HFCausalLMBackbone(cfg, seed=seed)
-

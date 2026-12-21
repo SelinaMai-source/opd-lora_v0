@@ -112,6 +112,7 @@ def run_opsd_step(
     do_step: bool = True,
     teacher_prototypes: Optional[List[Optional[Sequence[Mapping[str, Any]]]]] = None,
     teacher_prompts: Optional[List[str]] = None,
+    diagnostics: bool = False,
 ) -> Dict[str, Any]:
     """
     One OPSD optimizer step (rollout + dual forward + divergence + backward + step).
@@ -173,9 +174,18 @@ def run_opsd_step(
     teacher_prompt_lens: List[int] = []
     rollout_token_total = 0
     rollout_count = 0
-    for sp, tp, ro in zip(student_prompts, teacher_prompts, rollouts):
+    if diagnostics:
+        from methods.v4_diagnostics import mean_entropy
+
+        if do_step or divergence != "jsd":
+            raise ValueError("Diagnostic rows require deferred JSD backward")
+        rollout_indices = []
+        diagnostic_rows = []
+    for index, (sp, tp, ro) in enumerate(zip(student_prompts, teacher_prompts, rollouts)):
         if not ro:
             continue
+        if diagnostics:
+            rollout_indices.append(index)
         s_prompt = tokenizer(sp, add_special_tokens=False)["input_ids"]
         t_prompt = tokenizer(tp, add_special_tokens=False)["input_ids"]
         budget = max(1, max_len - len(ro))
@@ -213,6 +223,9 @@ def run_opsd_step(
         per_example_losses.append(
             token_divergence(t_span.float(), s_span.float(), kind=divergence, beta=beta)
         )
+        if diagnostics:
+            diagnostic_rows.append((rollout_indices[i], r_len, float(per_example_losses[-1].detach()),
+                                    mean_entropy(t_span), mean_entropy(s_span)))
     loss = torch.stack(per_example_losses).mean()
     if bool(torch.isnan(loss).item()) or bool(torch.isinf(loss).item()):
         raise RuntimeError(f"OPSD loss is NaN/Inf: {float(loss.item())}")
@@ -222,6 +235,7 @@ def run_opsd_step(
             "skipped": False,
             "loss": float(loss.detach().item()),
             "loss_tensor": loss,
+            **({"diagnostic_rows": diagnostic_rows} if diagnostics else {}),
             "rollout_token_total": int(rollout_token_total),
             "rollout_count": int(rollout_count),
         }

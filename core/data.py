@@ -31,6 +31,12 @@ class Segment:
     segment_name: str
     train: List[Example]
     eval: List[Example]
+    original_segment_id: Optional[int] = None
+
+    @property
+    def sampling_id(self) -> int:
+        """Fixed identity for a task's split and within-task sampling under v4 shuffling."""
+        return self.segment_id if self.original_segment_id is None else self.original_segment_id
 
 
 @dataclass
@@ -194,6 +200,7 @@ def _parse_stream_json(path: str) -> ContinualStream:
                 segment_name=str(seg["segment_name"]),
                 train=train,
                 eval=ev,
+                original_segment_id=int(seg["original_segment_id"]) if "original_segment_id" in seg else None,
             )
         )
 
@@ -233,6 +240,7 @@ def apply_segment_order(stream: ContinualStream, order: Sequence[int]) -> Contin
                 segment_name=seg.segment_name,
                 train=list(seg.train),
                 eval=list(seg.eval),
+                original_segment_id=seg.original_segment_id,
             )
         )
     return ContinualStream(
@@ -320,7 +328,8 @@ def truncate_stream(
         if max_eval_examples_per_segment is not None and max_eval_examples_per_segment > 0:
             ev = ev[: max_eval_examples_per_segment]
         new_segments.append(
-            Segment(segment_id=seg.segment_id, segment_name=seg.segment_name, train=tr, eval=ev)
+            Segment(segment_id=seg.segment_id, segment_name=seg.segment_name, train=tr, eval=ev,
+                    original_segment_id=seg.original_segment_id)
         )
 
     return ContinualStream(benchmark=stream.benchmark, version=stream.version, stream=new_segments)

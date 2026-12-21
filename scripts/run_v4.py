@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import fcntl
-import hashlib
 import json
 import math
 import os
@@ -16,10 +15,12 @@ import time
 
 import yaml
 from scripts import run_v31_queue as engine
+from scripts.v4_plan import (SEEDS, STREAMS, GROUPS, ORDER_SEED, GATE_PROFILES, model_files,
+                             planned_runs, stage2_plan, combined_report)
+from scripts.v4_review import (SCOPES, digest, write_review, approve, pilot_review,
+                               enforce_pilot, gate_counts, mechanisms)
 
 ROOT = Path(__file__).resolve().parents[1]
-SEEDS = (456, 789, 42)
-STREAMS = ("instrdialog", "instrdialogpp")
 TEMPLATE = ROOT / "configs/v3_2/fixed56_compat_uniform/v32_compat_uniform_rho20_fixed56_ce_opsd_instrdialog_seed456.yaml"
 # Group 5 is split up front. Never select a different winning scope per stream.
 PHASE0 = {
@@ -49,16 +50,24 @@ def options(name):
     return (name, .2 if name in {"opsd", "pgdr_opsd"} else 0., "all", 1.)
 
 
-def config(name, stream, seed, filename):
+def config(name, stream, seed, filename, *, profile="strict", group=None):
     cfg = yaml.safe_load(TEMPLATE.read_text())
     policy, weight, scope, temp = options(name)
     rid = f"v4_{name}_{stream}_seed{seed}"
     external = name not in PHASE0 and name not in {"r_opsd", "u_opsd"}
     cfg.update(seed=seed, experiment_name=name, baseline_name=name if external else "ce_opsd_replay")
     cfg["model"]["device"] = "cuda"
+    if group == "qwen":
+        cfg["model"].update(backbone_name="qwen2.5-7b-instruct", hf_model_name_or_path="${OPD_QWEN_ROOT}",
+                            completion_only_response_template="<|im_start|>assistant\n")
+    if group:
+        rid = f"v4_{group}_{name}_{stream}_seed{seed}"
     cfg["paths"].update(processed_stream_file=filename, processed_stream_dir="${OPD_DATA_ROOT}/"+stream)
     cfg["output"].update(run_name=rid, save_final_adapter=False)
     cfg["opsd"].update(gate_scope=scope, rollout_temperature=temp, max_length_ratio=4.)
+    overlap, short = GATE_PROFILES[profile] if name in SCOPES else GATE_PROFILES["strict"]
+    cfg["opsd"].update(require_positive_f1=overlap, short_answer_max_words=short,
+                       log_diagnostics=group == "diagnostics")
     cfg["ce_opsd"]["lambda_opsd"] = weight
     cfg["train"]["weight_decay"] = .01  # AdamW default actually used by LoRAWrapper
     cfg["replay"].update(strategy={"fixed_random":"random", "fixed_compat_uniform":"compat_uniform",
@@ -75,20 +84,40 @@ def config(name, stream, seed, filename):
                       experiment_group="phase0" if name in PHASE0 else "baselines",
                       training_protocol_id="v4_fixed56_45_start",
                       evaluation_protocol_id="v4_citb_heldout_cap50_diagonal_final")
+    cfg["v31"].update(backbone="qwen" if group == "qwen" else "llama",
+                      order_seed=ORDER_SEED if group == "shuffled" else None,
+                      gate_profile=profile, diagnostics=group == "diagnostics")
+    if group:
+        cfg["v31"].update(stage=2, experiment_group=group)
     if name == "inscl":
         cfg["v31"]["tagging_protocol"] = "inscl_intent_json_v1"
     return cfg
 
 
-def register(root, data, model):
+def first_stage():
+    return [dict(method_id=name, stream=stream, seed=seed)
+            for names in (SCOPES, tuple(n for n in PHASE0 if n not in SCOPES))
+            for seed in SEEDS for name in names for stream in STREAMS]
+
+
+def freeze(path, payload):
+    if path.exists():
+        if json.loads(path.read_text()) != payload:
+            raise RuntimeError(f"Registration differs at {path}. Use a separate run root.")
+    else:
+        engine.atomic_json(path, payload)
+
+
+def register(root, data, model, *, profile="strict", group=None, winner=None):
     directory = root / "registered"
     directory.mkdir(parents=True, exist_ok=True)
     revision = engine.git_head(ROOT)
-    model_hashes = engine.file_manifest(model)
-    ref = ROOT / "results/v3c_reproduction/runs/v3c_repro_R_ce_instrdialog_seed42/run_metadata.json"
-    if model_hashes != json.loads(ref.read_text())["model_and_tokenizer_files"]:
-        raise ValueError("Model files differ from v3")
-    model_id = hashlib.sha256(json.dumps(model_hashes, sort_keys=True).encode()).hexdigest()
+    backbone = "qwen" if group == "qwen" else "llama"
+    model_hashes = model_files(backbone)
+    if engine.file_manifest(model, include_merges=backbone == "qwen") != model_hashes:
+        raise ValueError(f"{backbone} files differ from the locked model")
+    if group and winner not in SCOPES:
+        raise ValueError("Stage 2 needs a reviewed scope")
     datasets = json.loads((data / "manifest.json").read_text())["streams"]
     for stream in STREAMS:
         spec = datasets[stream]
@@ -97,26 +126,24 @@ def register(root, data, model):
         if len(spec["tasks"]) != engine.expected_tasks(stream):
             raise ValueError("Wrong task count")
     entries = []
-    for names in (tuple(PHASE0)[:2], tuple(PHASE0)[2:], ADAPTATIONS + CONTROLS):
-        for seed in SEEDS:
-            for name in names:
-                for stream in STREAMS:
-                    spec = datasets[stream]
-                    cfg = config(name, stream, seed, Path(spec["path"]).name)
-                    proto = cfg["v31"]
-                    path = directory / (proto["run_id"] + ".yaml")
-                    raw = yaml.safe_dump(cfg, sort_keys=False)
-                    if path.exists() and path.read_text() != raw:
-                        raise RuntimeError("Cannot overwrite a different registered configuration")
-                    path.write_text(raw)
-                    entries.append(dict(**proto, config=str(path), config_sha256=engine.sha256(path),
-                                        data_sha256=spec["sha256"], model_sha256=model_id, git_sha=revision,
-                                        counts=[r["eval_count"] for r in spec["tasks"]]))
+    for row in (planned_runs(group, winner) if group else first_stage()):
+        spec = datasets[row["stream"]]
+        cfg = config(row["method_id"], row["stream"], row["seed"], Path(spec["path"]).name,
+                     profile=profile, group=group)
+        proto = cfg["v31"]
+        path = directory / (proto["run_id"] + ".yaml")
+        raw = yaml.safe_dump(cfg, sort_keys=False)
+        if path.exists() and path.read_text() != raw:
+            raise RuntimeError("Cannot overwrite a different registered configuration")
+        if not path.exists():
+            path.write_text(raw)
+        entries.append(dict(**proto, config=str(path), config_sha256=engine.sha256(path),
+                            data_sha256=spec["sha256"], model_sha256=digest(model_hashes), git_sha=revision,
+                            counts=[r["eval_count"] for r in spec["tasks"]]))
     path = root / "manifest.json"
-    if path.exists() and json.loads(path.read_text()) != entries:
-        if (root / "status.json").exists():
-            raise RuntimeError("Isolate prior attempts from a different registration")
-    engine.atomic_json(path, entries)
+    freeze(path, entries)
+    if not group:
+        freeze(root / "stage2_plan.json", stage2_plan(entries))
     return path
 
 
@@ -125,7 +152,8 @@ def wait_for_device(root):
         gpu = ["nvidia-smi", "--id=0", "--format=csv,noheader,nounits"]
         free = int(subprocess.check_output(gpu + ["--query-gpu=memory.free"], text=True).strip())
         busy = subprocess.check_output(gpu + ["--query-compute-apps=pid"], text=True).strip()
-        if not busy and free >= 22528 and not (root / "PAUSE").exists():
+        parent = Path(os.environ.get("OPD_RUN_ROOT", root))
+        if not busy and free >= 22528 and not any((p / "PAUSE").exists() for p in (root, parent)):
             if shutil.disk_usage(root).free < 5 * (1024**3):
                 raise RuntimeError("Insufficient disk headroom for another run")
             return
@@ -161,6 +189,8 @@ def validate_v4(entry, attempt):
                 raise ValueError(f"Invalid scope gate at {sid}")
             if train["opsd_effective_examples"] > train["rollout_sampled_examples"]:
                 raise ValueError(f"Invalid rollout gate at {sid}")
+        if entry.get("diagnostics"):
+            mechanisms([train])
         last = sid == len(entry["counts"])-1
         expected = dict(enumerate(entry["counts"])) if last else {sid: count}
         actual = {int(k): v["n"] for k,v in values["extra"]["task_counts"].items()}
@@ -189,7 +219,9 @@ def compare(results):
 
 
 def export_summary(root, manifest, statuses):
-    rows, accuracy = {}, {}
+    rows, accuracy, gates, diagnostics = {}, {}, {}, {}
+    seeds = list(dict.fromkeys(e["seed"] for e in manifest))
+    phase1 = all(e["stage"] == 1 for e in manifest)
     for entry in manifest:
         status = statuses[entry["run_id"]]
         if status["status"] != "completed":
@@ -200,7 +232,12 @@ def export_summary(root, manifest, statuses):
         values = {k: final["eval."+k] for k in FIELDS}
         accuracy[method,stream,seed] = values["seen_avg_score"]
         evidence = [json.loads(p.read_text()) for p in folder.glob("segment_*/eval_metrics.json")]
-        training = [json.loads(p.read_text()) for p in folder.glob("segment_*/train_metrics.json")]
+        training = [json.loads(p.read_text()) for p in sorted(folder.glob("segment_*/train_metrics.json"))]
+        key = f"{method}/{stream}/{seed}"
+        if method in SCOPES:
+            gates[key] = gate_counts(training)
+        if entry.get("diagnostics"):
+            diagnostics[key] = mechanisms(training)
         values["total_training_seconds"] = sum(r["training_seconds"] for r in training)
         values["total_eval_seconds"] = sum(r["evaluation_seconds"] for r in evidence)
         values["max_eval_seconds"] = max(r["evaluation_seconds"] for r in evidence)
@@ -212,40 +249,109 @@ def export_summary(root, manifest, statuses):
         rows.setdefault(method+"/"+stream, {})[str(seed)] = values
     means = {}
     for label, runs in rows.items():
-        if len(runs) == len(SEEDS):
+        if set(runs) == set(map(str, seeds)):
             means[label] = {field: dict(mean=stats.mean(r[field] for r in runs.values()),
-                                        sd=stats.stdev(r[field] for r in runs.values()))
-                            for field in next(iter(runs.values()))}
-    engine.atomic_json(root / "summary.json", dict(seeds=SEEDS, measurements=rows, complete=means,
-                                                   supplementary=SUPPLEMENTARY, comparisons=compare(accuracy)))
+                                        sd=stats.stdev(r[field] for r in runs.values()) if len(seeds) > 1 else None)
+                            for field in sorted(set.intersection(*(set(r) for r in runs.values())))}
+    summary = dict(seeds=seeds, measurements=rows, complete=means, gates=gates,
+                   completed=sum(len(r) for r in rows.values()), mechanisms=diagnostics,
+                   registration=digest(manifest), comparisons=compare(accuracy) if phase1 else {})
+    engine.atomic_json(root / "summary.json", summary)
+    if phase1 and len(manifest) == 36:
+        pilot_review(root, manifest, statuses)
+        write_review(root, summary)
+    return summary
+
+
+def run_group(root, data, model, args, group=None):
+    for child in ("runs", "checkpoints", "logs", "caches"):
+        (root / child).mkdir(parents=True, exist_ok=True)
+    args.manifest = register(root, data, model, profile=args.gate_profile, group=group, winner=args.winner)
+    entries = json.loads(args.manifest.read_text())
+    print(f"Registered {len(entries)} runs at {args.manifest}", flush=True)
+    if args.register_only:
+        return
+
+    def guard(entry, manifest, statuses):
+        if not group and entry not in manifest[:2]:
+            enforce_pilot(root, manifest, statuses, args.accept_pilot)
+
+    engine.execute(root, data, model, args, before_run=guard)
+    statuses = json.loads((root / "status.json").read_text())
+    result = export_summary(root, entries, statuses)
+    if any(statuses[e["run_id"]]["status"] != "completed" for e in entries
+           if not args.run_id or args.run_id == e["run_id"]):
+        raise RuntimeError(f"Unfinished runs. See {root / 'status.json'}")
+    return result
+
+
+def reviewed_stage(root, data, model, args):
+    """Recompute the report from validated evidence before accepting a human decision."""
+    first = register(root, data, model, profile=args.gate_profile)
+    entries = json.loads(first.read_text())
+    statuses = json.loads((root / "status.json").read_text())
+    for e in entries:
+        state = statuses[e["run_id"]]
+        if state["status"] != "completed":
+            raise ValueError("Stage 1 incomplete")
+        run = validate_v4(e, Path(state["attempts"][-1]["attempt_dir"]))
+        if str(run) != state["result_dir"]:
+            raise ValueError("Result directory mismatch")
+    summary = export_summary(root, entries, statuses)
+    approve(summary, args.winner, args.approve_summary)
+    dest = root / "stage2"
+    dest.mkdir(exist_ok=True)
+    freeze(dest / "decision.json", dict(winner=args.winner, summary_digest=digest(summary),
+                                        plan=digest(stage2_plan(entries))))
+    for group in GROUPS:
+        if engine.STOP_AFTER_RUN:
+            break
+        group_model, group_data = model, data
+        if group == "qwen":
+            group_model = Path(os.environ.get("OPD_QWEN_ROOT", model.parent / "Qwen2.5-7B-Instruct"))
+        if group == "shuffled":
+            from scripts.v4_order import prepare_order
+            group_data = root / "shuffled_data"
+            prepare_order(data, group_data, ORDER_SEED)
+        run_group(dest / group, group_data, group_model, args, group)
+        if not args.register_only:
+            combined_report(root, summary, args.winner)
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--register-only", action="store_true")
+    parser.add_argument("--stage", choices=("1","2"), default="1")
+    parser.add_argument("--gate-profile", choices=tuple(GATE_PROFILES), default="strict")
+    parser.add_argument("--run-id", help="Replay one registered Stage 1 run")
+    parser.add_argument("--accept-pilot", help="Explicitly acknowledge a reviewed low-survival pilot digest")
+    parser.add_argument("--winner", choices=SCOPES)
+    parser.add_argument("--approve-summary", help="Human-reviewed digest from stage1_review.json")
+    args = parser.parse_args(argv)
+    if args.stage == "2":
+        if not args.winner or not args.approve_summary or args.run_id or args.accept_pilot:
+            parser.error("Stage 2 needs --winner and --approve-summary after the complete screen")
+    elif args.winner or args.approve_summary:
+        parser.error("Stage 1 cannot approve Stage 2")
+    args.resume = True
+    return args
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--register-only", action="store_true")
-    parser.add_argument("--stage", choices=("1","2","all"), default="all")
-    parser.add_argument("--run-id")
-    args = parser.parse_args()
+    args = parse_args()
     root, data, model = (Path(os.environ[k]).resolve() for k in ("OPD_RUN_ROOT","OPD_DATA_ROOT","OPD_MODEL_ROOT"))
-    for child in ("runs","checkpoints","logs","caches"):
-        (root / child).mkdir(parents=True, exist_ok=True)
+    root.mkdir(parents=True, exist_ok=True)
     with (root/"queue.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if engine.git_dirty(ROOT):
             raise RuntimeError("Uncommitted code changes")
-        args.manifest = register(root, data, model)
-        args.resume = True
-        entries = json.loads(args.manifest.read_text())
-        print(f"Registered {len(entries)} runs at {args.manifest}", flush=True)
-        if args.register_only:
-            return
         signal.signal(signal.SIGUSR1, engine.request_stop)
-        engine.execute(root, data, model, args)
-        statuses = json.loads((root / "status.json").read_text())
-        export_summary(root, entries, statuses)
-        if any(r["status"] != "completed" for key, r in statuses.items()
-               if (not args.run_id or args.run_id == key) and args.stage in ("all", str(r["stage"]))):
-            raise SystemExit("Not all requested runs completed. See status.json.")
+        if args.stage == "1":
+            run_group(root, data, model, args)
+            if not args.register_only:
+                print("Stage 1 stopped for manual review. Inspect stage1_review.json and summary.json.")
+        else:
+            reviewed_stage(root, data, model, args)
 
 
 if __name__ == "__main__":

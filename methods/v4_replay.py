@@ -64,7 +64,10 @@ class V4Replay(V31Replay):
         return []
 
     def _build_memory(self, segment, model, lora, source_examples=None):
-        if self.strategy != "sddr":
+        # Use a common, train-only source label for the three mechanism probes.
+        # Random replay still draws uniformly and distils without a scope gate.
+        probe = self.strategy == "random" and self.cfg.get("opsd", {}).get("log_diagnostics")
+        if self.strategy != "sddr" and not probe:
             return super()._build_memory(segment, model, lora, source_examples)
         if not source_examples:
             raise ValueError("SDDR requires non-empty fit examples")
@@ -79,7 +82,7 @@ class V4Replay(V31Replay):
             segment_id=segment.segment_id, instruction=source_examples[0].instruction,
             task_score_type=shape, mean_gold_len=sum(lengths) / len(lengths), embedding=[],
             examples=_pick_diverse_k(source_examples, self.buffer_k,
-                                     rng=self.stage_rng(segment.segment_id, "memory")),
+                                     rng=self.stage_rng(segment.sampling_id, "memory")),
         )
 
     def _memory_of(self, ex):

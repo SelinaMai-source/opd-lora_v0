@@ -198,7 +198,7 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         if self.monitor == MONITOR_TRAIN_HOLDOUT:
             fit, hold, hold_idx = split_train_holdout(
                 segment.train,
-                segment_id=int(segment.segment_id),
+                segment_id=segment.sampling_id,
                 seed=int(self.holdout_seed),
                 holdout_n=int(self.holdout_n),
             )
@@ -208,6 +208,8 @@ class CeOpsdReplayMethod(CeOpsdMethod):
             self._current_memory = self._build_memory(segment, model, lora, source_examples=fit)
             mixed = self._mix_current_and_replay(segment, current=fit)
             self._last_audit = self._holdout_audit(segment, fit, hold, hold_idx, mixed)
+            if segment.original_segment_id is not None:
+                self._last_audit["original_segment_id"] = segment.original_segment_id
             return mixed
         self._current_fit = list(segment.train)
         self._current_holdout = []

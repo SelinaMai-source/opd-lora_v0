@@ -54,6 +54,15 @@ class CeOpsdMethod:
 
         self.gate_scope = opsd_cfg.get("gate_scope", "all")
         self.max_length_ratio = float(opsd_cfg.get("max_length_ratio", 4.0))
+        self.log_diagnostics = opsd_cfg.get("log_diagnostics", False)
+        if not isinstance(self.log_diagnostics, bool):
+            raise ValueError("Expected boolean opsd.log_diagnostics")
+        self.require_positive_f1 = opsd_cfg.get("require_positive_f1", True)
+        self.short_answer_max_words = opsd_cfg.get("short_answer_max_words", 0)
+        if not isinstance(self.require_positive_f1, bool):
+            raise ValueError("Expected boolean opsd.require_positive_f1")
+        if type(self.short_answer_max_words) is not int or self.short_answer_max_words < 0:
+            raise ValueError("Expected non-negative integer opsd.short_answer_max_words")
         self._opsd_eligible: Optional[List[bool]] = None
         if self.gate_scope not in {"all", "compat_replay", "current_compat_replay"}:
             raise ValueError("Unknown opsd.gate_scope")
@@ -119,6 +128,18 @@ class CeOpsdMethod:
         if eligibility is not None and len(eligibility) != len(train_examples):
             raise ValueError("Stale OPSD eligibility mask")
 
+        protocol = self.cfg.get("v31", {})
+        use_picked_gold = protocol.get("version") == "v4" and protocol.get("policy") in {"sft", "opsd"}
+        diagnostics = None
+        if self.log_diagnostics:
+            from methods.v4_diagnostics import Diagnostics
+
+            sources = getattr(self, "_last_replay_log", {}).get("presentation_sources", [])
+            if (self.divergence != "jsd" or self.lambda_opsd <= 0 or epochs != 1 or
+                    self.student_tokens != "on_policy" or len(sources) != len(train_examples)):
+                raise ValueError("Diagnostics require one pass of labelled on-policy JSD presentations")
+            diagnostics = Diagnostics(sources)
+
         batch_idx = 0
         supervised_examples = 0
         supervised_tokens = 0
@@ -127,7 +148,9 @@ class CeOpsdMethod:
                 ce_rows: List[Dict[str, Any]] = []
                 for i, ex in enumerate(batch, start=j * max(1, int(batch_size))):
                     golds = _example_golds(ex)
-                    ce_gold = random.choice(golds)
+                    # MatchedExternal already drew this CE label with its local RNG.
+                    # Preserve all references for the OPSD teacher.
+                    ce_gold = ex.output if use_picked_gold else random.choice(golds)
                     enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, ce_gold, max_len)
                     if not _has_supervised(enc.labels):
                         continue
@@ -142,6 +165,7 @@ class CeOpsdMethod:
                             "enc": enc,
                             "long": len(enc.full_ids) >= _LONG_SEQ_SKIP_OPSD,
                             "opsd_eligible": eligibility is None or eligibility[i],
+                            "presentation_index": i,
                         }
                     )
                 if not ce_rows:
@@ -189,7 +213,11 @@ class CeOpsdMethod:
                             else:
                                 gold, f1 = _nearest_gold_with_f1(pred, row["golds"])
                                 row["teacher_gold"] = gold
-                                gates.append(rollout_gate(pred, gold, f1, self.max_length_ratio))
+                                gates.append(rollout_gate(
+                                    pred, gold, f1, self.max_length_ratio,
+                                    require_positive_f1=self.require_positive_f1,
+                                    short_answer_max_words=self.short_answer_max_words,
+                                ))
                         if gates:
                             skipped_quality += len(gates) - sum(gates)
                             opsd_rows = apply_example_gates(opsd_rows, gates)
@@ -229,8 +257,11 @@ class CeOpsdMethod:
                         rollouts=rollouts,
                         do_step=False,
                         teacher_prototypes=teacher_protos,
+                        diagnostics=diagnostics is not None,
                     )
                     if not step.get("skipped"):
+                        if diagnostics is not None:
+                            diagnostics.observe(batch_idx, step.pop("diagnostic_rows"), opsd_rows)
                         opsd_loss = step["loss_tensor"]
                         opsd_val = float(step["loss"])
                         rollout_token_total += int(step["rollout_token_total"])
@@ -244,7 +275,10 @@ class CeOpsdMethod:
                 # extra forwards. Stacking ranking/closed-pref graphs on a live
                 # CE+OPSD graph OOMs Llama-8B (~47GiB) even when seq < 1024.
                 model._last_lr = float(lr)
-                loss.backward()
+                if diagnostics is not None and opsd_loss is not None:
+                    diagnostics.backward(batch_idx, ce, self.lambda_opsd * opsd_loss, lora)
+                else:
+                    loss.backward()
                 ce_item = float(ce.detach().item())
                 loss_item = float(loss.detach().item())
                 del student_logits, s_ids, s_mask, s_labels, ce, opsd_loss, loss
@@ -314,6 +348,8 @@ class CeOpsdMethod:
                 opsd_effective_tokens=rollout_token_total,
                 rollout_mean_tokens=sampled_tokens / max(1, sampled_count),
             )
+        if diagnostics is not None:
+            metrics.update(diagnostics.result(rollout_count))
         return metrics
 
 

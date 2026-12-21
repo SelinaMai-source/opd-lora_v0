@@ -24,11 +24,12 @@ def current_pool(segment, protocol):
     if (len(fit), len(holdout)) != (45, 5):
         raise ValueError("Expected 45 fit rows and five monitors")
     ordered = list(fit)
-    random.Random(identity_hash((protocol["stream"], protocol["seed"], sid, "current"))).shuffle(ordered)
+    rng = random.Random(identity_hash((protocol["stream"], protocol["seed"], sid, "current")))
+    rng.shuffle(ordered)
     if sid and protocol["policy"] != "kpig":
         ordered.extend(ordered[:11])
     # Legacy CE methods consume .output. Use a sampled gold, keeping .outputs intact.
-    rows = [replace(ex, output=random.choice(ex.outputs)) for ex in ordered]
+    rows = [replace(ex, output=rng.choice(ex.outputs)) for ex in ordered]
     return replace(segment, train=rows, eval=[]), indices
 
 
