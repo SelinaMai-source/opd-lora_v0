@@ -1,0 +1,376 @@
+{
+  "streams": {
+    "instrdialog": {
+      "status": "completed",
+      "run_id": "v4_sddr_replay_instrdialog_seed456",
+      "sampled": 81,
+      "effective": 67,
+      "survival": 0.8271604938271605,
+      "passes": true,
+      "no_sample_stages": 4,
+      "zero_effective_after_first": 3,
+      "post_first_stages": 18,
+      "by_stage": [
+        {
+          "segment_id": 0,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 1,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 2,
+          "sampled": 8,
+          "effective": 7,
+          "survival": 0.875
+        },
+        {
+          "segment_id": 3,
+          "sampled": 8,
+          "effective": 8,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 4,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 5,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 6,
+          "sampled": 1,
+          "effective": 1,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 7,
+          "sampled": 11,
+          "effective": 10,
+          "survival": 0.9090909090909091
+        },
+        {
+          "segment_id": 8,
+          "sampled": 3,
+          "effective": 1,
+          "survival": 0.3333333333333333
+        },
+        {
+          "segment_id": 9,
+          "sampled": 4,
+          "effective": 3,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 10,
+          "sampled": 11,
+          "effective": 10,
+          "survival": 0.9090909090909091
+        },
+        {
+          "segment_id": 11,
+          "sampled": 4,
+          "effective": 4,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 12,
+          "sampled": 6,
+          "effective": 4,
+          "survival": 0.6666666666666666
+        },
+        {
+          "segment_id": 13,
+          "sampled": 7,
+          "effective": 5,
+          "survival": 0.7142857142857143
+        },
+        {
+          "segment_id": 14,
+          "sampled": 4,
+          "effective": 3,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 15,
+          "sampled": 1,
+          "effective": 1,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 16,
+          "sampled": 3,
+          "effective": 3,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 17,
+          "sampled": 7,
+          "effective": 6,
+          "survival": 0.8571428571428571
+        },
+        {
+          "segment_id": 18,
+          "sampled": 3,
+          "effective": 1,
+          "survival": 0.3333333333333333
+        }
+      ]
+    },
+    "instrdialogpp": {
+      "status": "completed",
+      "run_id": "v4_sddr_replay_instrdialogpp_seed456",
+      "sampled": 212,
+      "effective": 161,
+      "survival": 0.7594339622641509,
+      "passes": true,
+      "no_sample_stages": 3,
+      "zero_effective_after_first": 5,
+      "post_first_stages": 37,
+      "by_stage": [
+        {
+          "segment_id": 0,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 1,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 2,
+          "sampled": 0,
+          "effective": 0,
+          "survival": null
+        },
+        {
+          "segment_id": 3,
+          "sampled": 6,
+          "effective": 6,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 4,
+          "sampled": 2,
+          "effective": 0,
+          "survival": 0.0
+        },
+        {
+          "segment_id": 5,
+          "sampled": 5,
+          "effective": 3,
+          "survival": 0.6
+        },
+        {
+          "segment_id": 6,
+          "sampled": 4,
+          "effective": 4,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 7,
+          "sampled": 11,
+          "effective": 10,
+          "survival": 0.9090909090909091
+        },
+        {
+          "segment_id": 8,
+          "sampled": 2,
+          "effective": 2,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 9,
+          "sampled": 7,
+          "effective": 6,
+          "survival": 0.8571428571428571
+        },
+        {
+          "segment_id": 10,
+          "sampled": 6,
+          "effective": 4,
+          "survival": 0.6666666666666666
+        },
+        {
+          "segment_id": 11,
+          "sampled": 10,
+          "effective": 8,
+          "survival": 0.8
+        },
+        {
+          "segment_id": 12,
+          "sampled": 3,
+          "effective": 0,
+          "survival": 0.0
+        },
+        {
+          "segment_id": 13,
+          "sampled": 4,
+          "effective": 4,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 14,
+          "sampled": 4,
+          "effective": 3,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 15,
+          "sampled": 10,
+          "effective": 5,
+          "survival": 0.5
+        },
+        {
+          "segment_id": 16,
+          "sampled": 3,
+          "effective": 3,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 17,
+          "sampled": 11,
+          "effective": 6,
+          "survival": 0.5454545454545454
+        },
+        {
+          "segment_id": 18,
+          "sampled": 6,
+          "effective": 6,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 19,
+          "sampled": 3,
+          "effective": 3,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 20,
+          "sampled": 11,
+          "effective": 6,
+          "survival": 0.5454545454545454
+        },
+        {
+          "segment_id": 21,
+          "sampled": 10,
+          "effective": 9,
+          "survival": 0.9
+        },
+        {
+          "segment_id": 22,
+          "sampled": 11,
+          "effective": 10,
+          "survival": 0.9090909090909091
+        },
+        {
+          "segment_id": 23,
+          "sampled": 4,
+          "effective": 3,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 24,
+          "sampled": 4,
+          "effective": 3,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 25,
+          "sampled": 5,
+          "effective": 4,
+          "survival": 0.8
+        },
+        {
+          "segment_id": 26,
+          "sampled": 10,
+          "effective": 10,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 27,
+          "sampled": 1,
+          "effective": 1,
+          "survival": 1.0
+        },
+        {
+          "segment_id": 28,
+          "sampled": 9,
+          "effective": 6,
+          "survival": 0.6666666666666666
+        },
+        {
+          "segment_id": 29,
+          "sampled": 1,
+          "effective": 0,
+          "survival": 0.0
+        },
+        {
+          "segment_id": 30,
+          "sampled": 8,
+          "effective": 6,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 31,
+          "sampled": 4,
+          "effective": 3,
+          "survival": 0.75
+        },
+        {
+          "segment_id": 32,
+          "sampled": 9,
+          "effective": 6,
+          "survival": 0.6666666666666666
+        },
+        {
+          "segment_id": 33,
+          "sampled": 8,
+          "effective": 7,
+          "survival": 0.875
+        },
+        {
+          "segment_id": 34,
+          "sampled": 11,
+          "effective": 8,
+          "survival": 0.7272727272727273
+        },
+        {
+          "segment_id": 35,
+          "sampled": 3,
+          "effective": 2,
+          "survival": 0.6666666666666666
+        },
+        {
+          "segment_id": 36,
+          "sampled": 3,
+          "effective": 2,
+          "survival": 0.6666666666666666
+        },
+        {
+          "segment_id": 37,
+          "sampled": 3,
+          "effective": 2,
+          "survival": 0.6666666666666666
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "minimum": 0.3,
+  "decision": "continue",
+  "registration": "83d520662caffabfc277c08d1549142dd900922aee1fcf894d91a0bdfaaf8cf6"
+}
