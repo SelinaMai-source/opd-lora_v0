@@ -79,3 +79,19 @@ CUDA_VISIBLE_DEVICES=0 python -B -u -m scripts.run_acl_main --followup --approve
 
 组间顺序固定。每次运行前检查 GPU 空闲、磁盘余量、注册摘要及审批记录。主目录下的 `PAUSE` 阻止后续启动。重用同一条已审核命令可跳过已完成的运行。标准回放方法从兼容的任务边界检查点恢复，外部适配方法从中断的运行开头重试。
 各组有独立的 manifest、status 和 summary。每组结束刷新 `report.json` 和 `report.md`，可用 `--report-only` 重建表格。
+
+## 后台运行和断点续跑
+
+首次放行后，`runs/acl_main/lambda_decision.json` 保存已经确认的权重与校准摘要。此时可以使用 [nohup 守护脚本](../scripts/acl_nohup.py) 监督同一批运行。保留登记时的训练签出和原有环境变量。守护脚本可以在独立的结果签出中更新。
+
+在已登记的训练签出目录中执行以下命令，`WATCHER` 指向结果签出中的 `scripts/acl_nohup.py`。
+
+```bash
+export CUDA_VISIBLE_DEVICES=0
+nohup setsid python -B -u "$WATCHER" </dev/null >>"$ACL_ROOT/logs/acl_followup_nohup.log" 2>&1 &
+```
+
+- 守护进程使用独占锁。若已有队列或训练子进程仍存活，守护进程只观察进度。若队列意外退出，守护进程按原注册清单和审核记录重新启动。在相同进度上连续三次启动失败时会停止重试，状态写入 `runs/acl_main/supervisor.json`。
+- 每次恢复跳过已完成的运行。标准回放方法每个任务完成后原子保存 LoRA、优化器、记忆与监控状态、随机状态和指标。中断时从最近完整的任务边界恢复。外部适配方法从中断的那次运行的首任务重试。保留原始尝试目录和检查点。
+- `runs/acl_main/PAUSE` 暂停后续启动。创建 `runs/acl_main/STOP_SUPERVISOR` 仅停止监督。SSH 断开后后台进程继续工作。机器重启后需要重新启动守护进程，使用相同的持久化数据目录。
+- 队列日志位于 `logs/acl_main_followup.log`。在运行过程中检查每一组的 `status.json` 与 `summary.json`，全局报告在每组完成时刷新。
