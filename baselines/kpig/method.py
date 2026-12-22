@@ -1,11 +1,11 @@
-from __future__ import annotations
+"""Local KPIG adaptation for continual instruction tuning.
 
-"""KPIG (ACL 2025): replay lowest instruction-key-part IG + masked JSD.
-
-No official repo. Paper-faithful: mask longest tokens as key-part, IG =
-CE(full) - CE(masked) on a frozen snapshot, keep K=10 lowest-IG examples,
-train CE + λ JSD(student || stopgrad snapshot) on masked replay.
+Mask the longest instruction tokens and retain K examples with the lowest
+CE(full) − CE(masked) after each task. When rehearsal starts, apply masked
+JSD against the previous snapshot to both current and replay examples.
 """
+
+from __future__ import annotations
 
 import random
 from typing import Any, Dict, List, Tuple
@@ -38,6 +38,7 @@ class KPIGMethod:
 
     def __init__(self, cfg: Dict[str, Any]):
         self.cfg = cfg
+        self._v4 = cfg.get("v31", {}).get("version") == "v4"
         block = method_cfg(cfg, "kpig")
         self.k = replay_k(cfg, "kpig", default=10)
         self.lambda_jsd = float(block.get("lambda_jsd", 0.3))
@@ -201,6 +202,17 @@ class KPIGMethod:
                 return True
         return False
 
+    def _selection_ce(self, model, pair, target):
+        if not self._v4:
+            loss, _ = model.compute_supervised_loss([pair], [target])
+        else:
+            # compute_supervised_loss forces train mode even under no_grad.
+            # Retain the same HF causal loss without re-enabling LoRA dropout.
+            ids, labels, mask = self._encode_pairs(model, [pair], [target], masked=False)
+            loss = model.model(input_ids=ids, attention_mask=mask, labels=labels, return_dict=True).loss
+        return float(loss.detach().item())
+
+    @torch.no_grad()
     def _select_low_ig(
         self,
         model: Any,
@@ -212,26 +224,26 @@ class KPIGMethod:
         scores: List[Tuple[float, int]] = []
         was_training = bool(model.model.training)
         model.model.eval()
-        with torch.no_grad():
+        try:
             for i, (pair, tgt) in enumerate(zip(pairs, targets)):
-                full_loss, _ = model.compute_supervised_loss([pair], [tgt])
                 masked = (mask_key_parts(pair[0], self.mask_frac), pair[1])
-                mask_loss, _ = model.compute_supervised_loss([masked], [tgt])
-                ig = float(full_loss.detach().item()) - float(mask_loss.detach().item())
+                ig = self._selection_ce(model, pair, tgt) - self._selection_ce(model, masked, tgt)
                 scores.append((ig, i))
                 if (i + 1) % 8 == 0:
                     empty_cuda_cache()
-        if was_training:
-            model.model.train()
+        finally:
+            model.model.train(was_training)
         scores.sort(key=lambda x: x[0])
         take = [i for _, i in scores[: min(self.k, len(scores))]]
         return [pairs[i] for i in take], [targets[i] for i in take]
 
-    def _encode_masked(
+    def _encode_pairs(
         self,
         model: Any,
         pairs: List[Tuple[str, str]],
         targets: List[str],
+        *,
+        masked: bool,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         tokenizer = model.tokenizer
         max_len = int(model.cfg.max_seq_len)
@@ -241,7 +253,7 @@ class KPIGMethod:
         for (ins, inp), tgt in zip(pairs, targets):
             enc = build_supervised_labels(
                 tokenizer,
-                mask_key_parts(ins, self.mask_frac),
+                mask_key_parts(ins, self.mask_frac) if masked else ins,
                 inp,
                 str(tgt),
                 max_len=max_len,
@@ -277,7 +289,7 @@ class KPIGMethod:
             stacked = torch.stack(parts)
             return stacked.mean()
 
-        input_ids, labels, attn = self._encode_masked(model, pairs, targets)
+        input_ids, labels, attn = self._encode_pairs(model, pairs, targets, masked=True)
         mask = labels[:, 1:] != -100
         if not bool(mask.any()):
             return input_ids.new_zeros((), dtype=torch.float32)
@@ -317,20 +329,22 @@ class KPIGMethod:
             del s, t, log_s, log_t, p_s, p_t, log_m
         return torch.cat(parts).float().mean()
 
+    @torch.no_grad()
     def _snapshot_forward(self, model: Any, lora: Any, input_ids: Any, attn: Any) -> torch.Tensor:
         peft_model = getattr(lora, "peft_model", None)
-        if peft_model is None or not self._snapshot:
-            with torch.no_grad():
-                return model.forward_logits(input_ids, attn)
-        named = dict(peft_model.named_parameters())
+        named = dict(peft_model.named_parameters()) if peft_model is not None else {}
         backup: Dict[str, torch.Tensor] = {}
-        with torch.no_grad():
+        if self._v4:
+            was_training = model.model.training
+            model.model.eval()
+        try:
             for n, snap in self._snapshot.items():
-                if n not in named:
-                    continue
-                backup[n] = named[n].data.detach().clone()
-                named[n].data.copy_(snap.to(device=named[n].device, dtype=named[n].dtype))
-            logits = model.forward_logits(input_ids, attn)
+                if n in named:
+                    backup[n] = named[n].detach().clone()
+                    named[n].copy_(snap)
+            return model.forward_logits(input_ids, attn).detach()
+        finally:
             for n, data in backup.items():
-                named[n].data.copy_(data)
-        return logits.detach()
+                named[n].copy_(data)
+            if self._v4:
+                model.model.train(was_training)

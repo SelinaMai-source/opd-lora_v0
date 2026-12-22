@@ -109,15 +109,24 @@ def freeze(path, payload):
 
 
 def register(root, data, model, *, profile="strict", group=None, winner=None):
-    directory = root / "registered"
-    directory.mkdir(parents=True, exist_ok=True)
-    revision = engine.git_head(ROOT)
     backbone = "qwen" if group == "qwen" else "llama"
     model_hashes = model_files(backbone)
     if engine.file_manifest(model, include_merges=backbone == "qwen") != model_hashes:
         raise ValueError(f"{backbone} files differ from the locked model")
     if group and winner not in SCOPES:
         raise ValueError("Stage 2 needs a reviewed scope")
+    datasets = validated_streams(data)
+    rows = planned_runs(group, winner) if group else first_stage()
+    configs = (config(row["method_id"], row["stream"], row["seed"],
+                      Path(datasets[row["stream"]]["path"]).name, profile=profile, group=group)
+               for row in rows)
+    path = register_configs(root, datasets, model_hashes, configs)
+    if not group:
+        freeze(root / "stage2_plan.json", stage2_plan(json.loads(path.read_text())))
+    return path
+
+
+def validated_streams(data):
     datasets = json.loads((data / "manifest.json").read_text())["streams"]
     for stream in STREAMS:
         spec = datasets[stream]
@@ -125,11 +134,16 @@ def register(root, data, model, *, profile="strict", group=None, winner=None):
             raise ValueError(f"Dataset hash changed: {stream}")
         if len(spec["tasks"]) != engine.expected_tasks(stream):
             raise ValueError("Wrong task count")
+    return datasets
+
+
+def register_configs(root, datasets, model_hashes, configs):
+    directory = root / "registered"
+    directory.mkdir(parents=True, exist_ok=True)
+    revision = engine.git_head(ROOT)
     entries = []
-    for row in (planned_runs(group, winner) if group else first_stage()):
-        spec = datasets[row["stream"]]
-        cfg = config(row["method_id"], row["stream"], row["seed"], Path(spec["path"]).name,
-                     profile=profile, group=group)
+    for cfg in configs:
+        spec = datasets[cfg["v31"]["stream"]]
         proto = cfg["v31"]
         path = directory / (proto["run_id"] + ".yaml")
         raw = yaml.safe_dump(cfg, sort_keys=False)
@@ -142,8 +156,6 @@ def register(root, data, model, *, profile="strict", group=None, winner=None):
                             counts=[r["eval_count"] for r in spec["tasks"]]))
     path = root / "manifest.json"
     freeze(path, entries)
-    if not group:
-        freeze(root / "stage2_plan.json", stage2_plan(entries))
     return path
 
 
@@ -181,7 +193,17 @@ def validate_v4(entry, attempt):
             raise ValueError(f"Presentation mismatch at {sid}: {total}")
         if train["batches"] != math.ceil(total / 2) or train.get("skipped_unsupervised", 0):
             raise ValueError(f"Incorrect number of updates or missing supervision at {sid}")
-        if entry.get("method_id") in PHASE0:
+        if entry.get("acl_main"):
+            sampled = train.get("rollout_sampled_examples")
+            if not isinstance(sampled, int) or sampled < 0:
+                raise ValueError(f"Missing or invalid rollout count at {sid}")
+            if not train["optimizer"] or any(group["lr"] != 2e-4 for group in train["optimizer"]):
+                raise ValueError(f"Learning rate drift at {sid}")
+            if entry["method_id"] == "sdft" and sampled != total:
+                raise ValueError(f"Missing SDFT rollout attempts at {sid}")
+            if not entry["external"] and train.get("lambda_opsd") != entry["lambda_opsd"]:
+                raise ValueError(f"Unexpected distillation weight at {sid}")
+        if entry.get("method_id") in PHASE0 or (entry.get("acl_main") and entry["method_id"] == "r_opsd"):
             if train.get("n_replay") != (11 if sid else 0) or train.get("supervised_examples") != total:
                 raise ValueError(f"Replay/CE budget mismatch at {sid}")
             eligible = train["replay_log"]["opsd_eligible"]
@@ -218,7 +240,7 @@ def compare(results):
     return report
 
 
-def export_summary(root, manifest, statuses):
+def build_summary(manifest, statuses):
     rows, accuracy, gates, diagnostics = {}, {}, {}, {}
     seeds = list(dict.fromkeys(e["seed"] for e in manifest))
     phase1 = all(e["stage"] == 1 for e in manifest)
@@ -256,8 +278,13 @@ def export_summary(root, manifest, statuses):
     summary = dict(seeds=seeds, measurements=rows, complete=means, gates=gates,
                    completed=sum(len(r) for r in rows.values()), mechanisms=diagnostics,
                    registration=digest(manifest), comparisons=compare(accuracy) if phase1 else {})
+    return summary
+
+
+def export_summary(root, manifest, statuses):
+    summary = build_summary(manifest, statuses)
     engine.atomic_json(root / "summary.json", summary)
-    if phase1 and len(manifest) == 36:
+    if len(manifest) == 36 and all(e["stage"] == 1 for e in manifest):
         pilot_review(root, manifest, statuses)
         write_review(root, summary)
     return summary

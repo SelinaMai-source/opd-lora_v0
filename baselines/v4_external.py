@@ -17,16 +17,16 @@ LOCAL = {
 
 
 def current_pool(segment, protocol):
-    sid = segment.segment_id
+    # Sampling belongs to the original task. Quotas depend on when it arrives.
     fit, holdout, indices = split_train_holdout(
-        segment.train, seed=456, segment_id=sid, holdout_n=5,
+        segment.train, seed=456, segment_id=segment.sampling_id, holdout_n=5,
     )
     if (len(fit), len(holdout)) != (45, 5):
         raise ValueError("Expected 45 fit rows and five monitors")
     ordered = list(fit)
-    rng = random.Random(identity_hash((protocol["stream"], protocol["seed"], sid, "current")))
+    rng = random.Random(identity_hash((protocol["stream"], protocol["seed"], segment.sampling_id, "current")))
     rng.shuffle(ordered)
-    if sid and protocol["policy"] != "kpig":
+    if segment.segment_id and protocol["policy"] != "kpig":
         ordered.extend(ordered[:11])
     # Legacy CE methods consume .output. Use a sampled gold, keeping .outputs intact.
     rows = [replace(ex, output=rng.choice(ex.outputs)) for ex in ordered]
@@ -60,6 +60,9 @@ class MatchedExternal:
             metrics, n_history = self._kpig(stage, **kwargs)
         else:
             metrics = self.method.train_on_segment(segment=stage, **kwargs)
+        # These methods use supervised or masked forward passes only.
+        if self.policy in {"kpig", "clora", "slora"}:
+            metrics["rollout_sampled_examples"] = 0
         total = len(stage.train) + n_history
         if total != (56 if stage.segment_id else 45):
             raise ValueError("Fixed56 budget mismatch")
@@ -108,7 +111,7 @@ def build_external(cfg):
             def _mix_current_and_replay(self, segment, current=None):
                 sid = segment.segment_id
                 pool = list(current)
-                self.stage_rng(sid, "current").shuffle(pool)
+                self.stage_rng(segment.sampling_id, "current").shuffle(pool)
                 n = 11 if sid else 0
                 history = self.select_inscl(segment, min(n, sum(len(m.examples) for m in self._memories)))
                 if n and len(history) < n:

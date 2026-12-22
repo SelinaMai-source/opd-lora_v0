@@ -15,6 +15,7 @@ as extra compute. Neither method loads test data for training.
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import replace
 import math
 import os
 from pathlib import Path
@@ -43,17 +44,23 @@ class _History(CeOpsdMethod):
         super().__init__({**cfg, "ce_opsd": {"lambda_opsd": 0.0}})
         self.protocol = cfg["v31"]
         self.history = []
+        self.sampling_id = None
         self.k = int(cfg["replay"].get("buffer_k", 10))
         if self.k != 10 or self.protocol["target_rho"] != 0.2 or self.gate_scope != "all":
             raise ValueError("Expected Fixed56, K=10 and ungated CE for history baselines")
 
     def rng(self, purpose):
-        key = (self.protocol["stream"], self.protocol["seed"], self.sid, purpose)
+        # Within-task draws follow a task through a permutation. Replay draws
+        # depend on the chronological state of the bank.
+        task_local = purpose in {"current", "memory", "infill", "wasserstein"}
+        sid = self.sampling_id if task_local and self.sampling_id is not None else self.sid
+        key = (self.protocol["stream"], self.protocol["seed"], sid, purpose)
         return random.Random(identity_hash(key))
 
     def train_on_segment(self, *, segment, model, lora, lr, epochs, batch_size):
         self.sid = segment.segment_id
-        fit, hold, indices = split_train_holdout(segment.train, segment_id=self.sid,
+        self.sampling_id = segment.sampling_id
+        fit, hold, indices = split_train_holdout(segment.train, segment_id=self.sampling_id,
                                                 seed=456, holdout_n=5)
         if (len(fit), len(hold), epochs, batch_size) != (45, 5, 1, 2):
             raise ValueError("Expected the 45/5 split, one epoch and batch size 2")
@@ -69,7 +76,11 @@ class _History(CeOpsdMethod):
         if repeats:
             replay += self.rng("shortfall").choices(replay, k=repeats)
         current = list(fit)
-        self.rng("current").shuffle(current)
+        current_rng = self.rng("current")
+        current_rng.shuffle(current)
+        replay_rng = self.rng("replay_gold")
+        current = [replace(ex, output=current_rng.choice(ex.outputs)) for ex in current]
+        replay = [replace(ex, output=replay_rng.choice(ex.outputs)) for ex in replay]
         metrics, positions = self._train_fixed(current, replay, model, lora, lr)
         new = self._memory(fit, model, lora, metrics)
         if not 0 < len(new) <= self.k:
@@ -183,6 +194,7 @@ class ForeverFixed56(_History):
         metrics = dict(batches=len(results), forever_events=events, drift=clock.tau,
                        steps_per_day=clock.period, calibrated_day=clock.day, lr=lr)
         metrics["train.n_steps"] = len(results)
+        metrics["rollout_sampled_examples"] = sum(r["rollout_sampled_examples"] for r in results)
         for key in ("supervised_examples", "skipped_unsupervised", "num_total_tokens", "anchor_loss"):
             metrics[key] = sum(r.get(key, 0) for r in results)
         for key in ("train.loss", "train.ce", "grad_norm"):
@@ -333,6 +345,9 @@ class SERSFixed56(_History):
                                                temperature=0.9, repetition_penalty=1.2, num_beams=1,
                                                pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id,
                                                use_cache=True)
+                if len(samples) != len(batch):
+                    raise ValueError("Expected one SERS infill per masked input")
+                self._infill_sampled += len(samples)
                 for source, row in zip(batch, samples):
                     decoded = tok.decode(row[ids["input_ids"].shape[1]:], skip_special_tokens=True)
                     text = re.split(r"\n\n|###|\nInput:", decoded.strip(), maxsplit=1)[0].strip()
@@ -376,6 +391,7 @@ class SERSFixed56(_History):
         model.model.eval()
         try:
             with lora.peft_model.disable_adapter():
+                self._infill_sampled = 0
                 candidates = self._infill(fit, model, self.rng("infill"))
                 ids = _cluster_indices(self._encode(candidates), self.k)
                 chosen = [candidates[i] for i in ids]
@@ -390,7 +406,12 @@ class SERSFixed56(_History):
                 label = label or adapted[i] or base[i]
                 if label:
                     memory.append(Example(row.instruction, row.input, label))
-            metrics.update(sers_candidates=len(candidates), sers_cluster_selected=len(chosen),
+            # Count attempts before deduplication and quality filtering. Greedy
+            # label generation is an additional cost, separate from sampling.
+            metrics["rollout_sampled_examples"] = self._infill_sampled
+            metrics.update(sers_infill_sampled_examples=self._infill_sampled,
+                           sers_greedy_label_examples=len(base) + len(adapted) + len(hard),
+                           sers_candidates=len(candidates), sers_cluster_selected=len(chosen),
                            sers_evolved=len(hard), sers_empty_labels=len(chosen) - len(memory))
             return memory
         finally:

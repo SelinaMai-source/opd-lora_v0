@@ -60,6 +60,8 @@ class SDFTEMAMethod(V31Replay):
             for batch in _batch_examples(train_examples, batch_size):
                 prompts = [format_for_infer(tok, ex.instruction, ex.input) for ex in batch]
                 rolls = model.sample_rollouts(prompts, max_new_tokens=64, temperature=1.0, top_p=1.0)
+                if len(rolls) != len(prompts):
+                    raise ValueError("Expected one SDFT rollout per presentation")
                 student_ids, teacher_ids, spans = [], [], []
                 for ex, prompt, roll in zip(batch, prompts, rolls):
                     if not roll:
@@ -121,6 +123,7 @@ class SDFTEMAMethod(V31Replay):
         return {
             "batches": steps, "train.loss": loss_total / max(1, steps),
             "num_total_tokens": tokens, "rollout_completion_tokens": tokens,
+            "rollout_sampled_examples": examples + skipped,
             "distilled_examples": examples, "empty_rollouts": skipped,
             "lr": float(lora._optimizer.param_groups[0]["lr"]),
             "truncated_examples": truncated, "ema_decay": 0.99,

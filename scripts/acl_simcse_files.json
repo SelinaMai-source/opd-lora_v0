@@ -1,0 +1,8 @@
+{
+  "config.json": "527a3fdebbfa8391eeec15291287a3954c9fe08d6173f397948c37989523229d",
+  "merges.txt": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862",
+  "pytorch_model.bin": "7a542e166481b05379269f684496cd391b891e87f5adb5e4dd80ea6e5df10cb5",
+  "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+  "tokenizer_config.json": "80afdc1b9ca7c489e4de769812aa78ef23ce2c7b88ef7e968e07555816bac951",
+  "vocab.json": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+}

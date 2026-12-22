@@ -1,6 +1,6 @@
 # opd-lora v4
 
-[SDDR、门控 OPSD 及统一实验协议](docs/v4.md) · [任务注册与汇总](scripts/run_v4.py) · [扩展 CITB 评测集](scripts/prepare_v4_citb.py)
+[SDDR、门控 OPSD 及统一实验协议](docs/v4.md) · [Stage 1 结果](results/v4/stage1/) · [ACL Main 134 次实验与审核](docs/acl_main.md) · [队列入口](scripts/run_acl_main.py) · [扩展 CITB 评测集](scripts/prepare_v4_citb.py)
 
 v4 使用独立的训练与评测清单。下方保留 v3 的复现实验说明。历史分数与 v4 的扩展评测分数不能直接比较。
 

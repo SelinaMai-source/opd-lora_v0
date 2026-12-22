@@ -129,7 +129,9 @@ class CeOpsdMethod:
             raise ValueError("Stale OPSD eligibility mask")
 
         protocol = self.cfg.get("v31", {})
-        use_picked_gold = protocol.get("version") == "v4" and protocol.get("policy") in {"sft", "opsd"}
+        use_picked_gold = protocol.get("version") == "v4" and protocol.get("policy") in {
+            "sft", "opsd", "forever", "sers",
+        }
         diagnostics = None
         if self.log_diagnostics:
             from methods.v4_diagnostics import Diagnostics
@@ -148,7 +150,7 @@ class CeOpsdMethod:
                 ce_rows: List[Dict[str, Any]] = []
                 for i, ex in enumerate(batch, start=j * max(1, int(batch_size))):
                     golds = _example_golds(ex)
-                    # MatchedExternal already drew this CE label with its local RNG.
+                    # External adapters already drew this CE label with their local RNG.
                     # Preserve all references for the OPSD teacher.
                     ce_gold = ex.output if use_picked_gold else random.choice(golds)
                     enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, ce_gold, max_len)
@@ -340,7 +342,7 @@ class CeOpsdMethod:
                 skipped_unsupervised=len(train_examples) * max(1, epochs) - supervised_examples,
                 rollout_completion_tokens=rollout_token_total, opsd_effective_examples=rollout_count,
             )
-        if eligibility is not None:
+        if eligibility is not None or protocol.get("version") == "v4":
             metrics.update(
                 gate_scope=self.gate_scope, opsd_applied=rollout_count > 0,
                 opsd_skipped_scope=skipped_scope, opsd_skipped_quality=skipped_quality,
