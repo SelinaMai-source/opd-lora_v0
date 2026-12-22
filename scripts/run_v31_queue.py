@@ -114,7 +114,7 @@ def run():
         execute(root, data_root, model_root, args)
 
 
-def execute(root, data_root, model_root, args, *, before_run=None):
+def execute(root, data_root, model_root, args, *, before_run=None, source_for=None):
     sha = git_head(ROOT)
     manifest = json.loads(args.manifest.read_text())
     if any(e.get("version") == "v4" for e in manifest):
@@ -162,6 +162,11 @@ def execute(root, data_root, model_root, args, *, before_run=None):
             continue
         if entry.get("version") == "v4":
             before_run(entry, manifest, statuses)
+            if source_for is not None:
+                source = source_for(entry)
+                if git_dirty(source):
+                    raise RuntimeError("Uncommitted changes in selected training source")
+                sha = git_head(source)
             from scripts.run_v4 import wait_for_device
             wait_for_device(root)
         config_file = ROOT / entry["config"]
@@ -177,6 +182,8 @@ def execute(root, data_root, model_root, args, *, before_run=None):
         if checkpoint.is_file() and not status["attempts"]:
             raise RuntimeError(f"Checkpoint has no recorded execution provenance: {checkpoint}")
         exec_sha = status["attempts"][-1]["git_sha"] if checkpoint.is_file() else sha
+        if source_for is not None and exec_sha != entry["git_sha"]:
+            raise ValueError("Cannot transfer a checkpoint between training revisions")
         checkout = revision_checkout(root, exec_sha)
         gradient_checkpointing = bool(cfg["v31"].get("gradient_checkpointing") or
             status["attempts"] and (

@@ -15,8 +15,8 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def validated_summary(root):
-    entries = read(root / "manifest.json")
+def validated_summary(root, *, manifest=None):
+    entries = read(manifest or root / "manifest.json")
     statuses = read(root / "status.json")
     if set(statuses) != {e["run_id"] for e in entries}:
         raise ValueError("Run identifiers differ from registration")

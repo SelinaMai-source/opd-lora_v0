@@ -95,3 +95,11 @@ nohup setsid python -B -u "$WATCHER" </dev/null >>"$ACL_ROOT/logs/acl_followup_n
 - 每次恢复跳过已完成的运行。标准回放方法每个任务完成后原子保存 LoRA、优化器、记忆与监控状态、随机状态和指标。中断时从最近完整的任务边界恢复。外部适配方法从中断的那次运行的首任务重试。保留原始尝试目录和检查点。
 - `runs/acl_main/PAUSE` 暂停后续启动。创建 `runs/acl_main/STOP_SUPERVISOR` 仅停止监督。SSH 断开后后台进程继续工作。机器重启后需要重新启动守护进程，使用相同的持久化数据目录。
 - 队列日志位于 `logs/acl_main_followup.log`。在运行过程中检查每一组的 `status.json` 与 `summary.json`，全局报告在每组完成时刷新。
+
+## CLoRA 长文本显存修复
+
+InstrDialog++ 的首个 CLoRA 运行在任务 27（从 0 开始）生成长文本交叉熵时显存不足。原始尝试保留在运行历史中。仅该方法在该流的三个种子统一使用新的执行版本。序列长度至少为 1,024 的批次仍执行一次相同的模型前向，按右移后的标签筛选非忽略位置，再将这些位置的 logits 转为 FP32 并计算逐 token 平均交叉熵。保留原批大小、2,048 token 上限、样本、优化器、正则项和更新次数。小模型测试比较了损失、梯度、dropout 随机状态和更新后的 LoRA 参数。
+
+原注册文件保持不变。恢复操作根据真实 OOM 记录生成独立的 `baselines/manifest.clora.json` 与 `baselines/clora_amendment.json`。仅更新上述三个运行的执行提交，其他运行从原始提交启动。执行日志逐次写入实际代码版本、配置摘要和 `clora_compact_ce_batches`。耗时表按成功运行计，失败尝试消耗单独记录。
+
+需要恢复这次已登记的队列时，先在修复版本中调用 `scripts.run_acl_main.clora_amendment` 固定原清单摘要、补跑清单和执行版本。在修复版的干净签出中向已批准的 `--followup` 命令或 `scripts/acl_nohup.py` 追加 `--clora-recovery "$ORIGINAL_CHECKOUT"`。该参数指向原训练提交的干净签出。

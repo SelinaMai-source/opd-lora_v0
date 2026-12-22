@@ -67,7 +67,7 @@ def progress(root, groups):
     return completed, live
 
 
-def supervise(root, checkout):
+def supervise(root, checkout, *, original=None):
     plan = read(root / "plan.json")
     groups = {name: plan["groups"][name] for name in GROUPS}
     total = sum(groups.values())
@@ -75,6 +75,10 @@ def supervise(root, checkout):
     command = [sys.executable, "-B", "-u", "-m", "scripts.run_acl_main", "--followup",
                "--approve-calibration", approved["review_digest"],
                "--selected-lambda", str(approved["selected_lambda"])]
+    expected = plan["git_sha"]
+    if original is not None:
+        command.extend(["--clora-recovery", str(original)])
+        expected = read(root / "baselines/clora_amendment.json")["retry_sha"]
     log = root.parents[1] / "logs/acl_main_followup.log"
     last = None
     child = None
@@ -127,7 +131,7 @@ def supervise(root, checkout):
             return 0
         else:
             sha = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip()
-            if sha != plan["git_sha"] or approval(root) != approved or read(root / "plan.json") != plan:
+            if sha != expected or approval(root) != approved or read(root / "plan.json") != plan:
                 raise RuntimeError("Pinned revision, plan or lambda decision changed")
             before = count
             with log.open("ab") as output:
@@ -153,7 +157,11 @@ def main():
         except BlockingIOError:
             print("Supervisor already active", flush=True)
             return 0
-        return supervise(root, checkout)
+        if len(sys.argv) == 1:
+            return supervise(root, checkout)
+        if len(sys.argv) == 3 and sys.argv[1] == "--clora-recovery":
+            return supervise(root, checkout, original=Path(sys.argv[2]).resolve())
+        raise ValueError("Expected no arguments or --clora-recovery ORIGINAL_CHECKOUT")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import fcntl
 import os
 from pathlib import Path
 import signal
+import subprocess
 
 import yaml
 from scripts import run_v31_queue as engine, run_v4
@@ -43,7 +44,7 @@ def verify_assets(base, datasets, stage1):
     return hashes
 
 
-def register_plan(base, stage1, main):
+def register_plan(base, stage1, main, source=run_v4.ROOT):
     data = Path(os.environ["OPD_DATA_ROOT"]).resolve()
     if not data.is_relative_to(base):
         raise ValueError("Data must be local to this project")
@@ -55,7 +56,7 @@ def register_plan(base, stage1, main):
     runs = [row for group in GROUPS for row in planned_runs(group)]
     if len(runs) != 134 or len({row["run_id"] for row in runs}) != 134:
         raise ValueError("Incomplete or duplicate ACL matrix")
-    plan = dict(git_sha=engine.git_head(run_v4.ROOT), stage1_manifest=digest(entries),
+    plan = dict(git_sha=engine.git_head(source), stage1_manifest=digest(entries),
                 models=assets, canonical=digest(streams["A"][1]), order_b=digest(streams["B"][1]),
                 order_seed=ORDER_SEED, weights=list(WEIGHTS), requires_review_after=[0, 12],
                 groups={g: sum(r["group"] == g for r in runs) for g in GROUPS}, runs=runs)
@@ -63,7 +64,7 @@ def register_plan(base, stage1, main):
     return plan, streams
 
 
-def register_group(main, group, streams, weight):
+def register_group(main, group, streams, weight, source=run_v4.ROOT):
     root = main / group
     for child in ("runs", "checkpoints", "logs", "caches"):
         (root / child).mkdir(parents=True, exist_ok=True)
@@ -71,12 +72,40 @@ def register_group(main, group, streams, weight):
     backbone = "qwen" if group == "qwen" else "llama"
     model = Path(os.environ["OPD_QWEN_ROOT" if group == "qwen" else "OPD_MODEL_ROOT"]).resolve()
     manifest = run_v4.register_configs(root, specs, model_files(backbone),
-                                       configs(group, specs, weight))
-    return manifest, data, model
+                                       configs(group, specs, weight), source=source)
+    if group == "baselines" and source != run_v4.ROOT:
+        manifest = clora_amendment(root, manifest, engine.git_head(source), engine.git_head(run_v4.ROOT))
+    return manifest, data, model, source
+
+
+def clora_long_stream(entry):
+    return entry["method_id"] == "clora" and entry["stream"] == "instrdialogpp"
+
+
+def clora_amendment(root, manifest, original_sha, retry_sha):
+    """Keep the initial registration intact. Change only the implementation revision."""
+    entries, statuses = read(manifest), read(root / "status.json")
+    affected = [e for e in entries if clora_long_stream(e)]
+    if len(affected) != 3 or any(e["git_sha"] != original_sha for e in entries):
+        raise ValueError("Unexpected original CLoRA registration")
+    failures = [e["run_id"] for e in affected if any(
+        a["git_sha"] == original_sha and a.get("oom") for a in statuses[e["run_id"]]["attempts"])]
+    if not failures or any(statuses[e["run_id"]]["status"] == "completed" and
+            statuses[e["run_id"]]["attempts"][-1]["git_sha"] != retry_sha for e in affected):
+        raise ValueError("Requires a recorded OOM and no completed original CLoRA++ result")
+    revised = [dict(e, git_sha=retry_sha) if clora_long_stream(e) else e for e in entries]
+    path = root / "manifest.clora.json"
+    run_v4.freeze(root / "clora_amendment.json", dict(
+        original_sha=original_sha, retry_sha=retry_sha, original_manifest=digest(entries),
+        revised_manifest=digest(revised), original_oom_runs=failures,
+        run_ids=[e["run_id"] for e in affected],
+        change="CLoRA InstrDialog++ only. Compute long-batch CE on non-ignored labels in FP32."))
+    run_v4.freeze(path, revised)
+    return path
 
 
 def run_group(main, group, registration, approval):
-    manifest, data, model = registration
+    manifest, data, model, source = registration
     root = main / group
     args = argparse.Namespace(manifest=manifest, stage="2", run_id=None, resume=True)
     entries = read(manifest)
@@ -89,11 +118,14 @@ def run_group(main, group, registration, approval):
 
     with (root / "queue.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        engine.execute(root, data, model, args, before_run=guard)
+        def source_for(entry):
+            return run_v4.ROOT if clora_long_stream(entry) else source
+
+        engine.execute(root, data, model, args, before_run=guard, source_for=source_for)
         statuses = read(root / "status.json")
         run_v4.export_summary(root, entries, statuses)
         if not engine.STOP_AFTER_RUN:
-            validated_summary(root)
+            validated_summary(root, manifest=manifest)
 
 
 def report(stage1, main):
@@ -112,8 +144,18 @@ def run(args, base, stage1, main):
         return report(stage1, main)
     if engine.git_dirty(run_v4.ROOT):
         raise RuntimeError("Use a clean revision for registration and execution")
-    plan, streams = register_plan(base, stage1, main)
-    jobs = {g: register_group(main, g, streams, None) for g in CALIBRATION}
+    source = run_v4.ROOT
+    if args.clora_recovery:
+        source = args.clora_recovery.resolve()
+        if (source == run_v4.ROOT or not source.is_relative_to(base) or engine.git_dirty(source)
+                or engine.git_head(source) != read(main / "plan.json")["git_sha"]):
+            raise ValueError("Expected original clean registered source")
+        changed = subprocess.check_output(["git", "-C", str(run_v4.ROOT), "diff", "--name-only",
+            engine.git_head(source), "HEAD", "--", "core", "baselines", "methods"], text=True)
+        if set(changed.splitlines()) != {"core/models/base_model.py", "baselines/clora/method.py"}:
+            raise ValueError("Unexpected training code changes")
+    plan, streams = register_plan(base, stage1, main, source)
+    jobs = {g: register_group(main, g, streams, None, source) for g in CALIBRATION}
     print(f"Registered {len(plan['runs'])} follow-up runs. Plan {digest(plan)}.", flush=True)
     if args.register_only:
         print("Registration only. Calibration has 12 configurations. The next 122 require lambda review.")
@@ -144,7 +186,7 @@ def run(args, base, stage1, main):
         raise ValueError("Calibration report changed")
     approved = review_weight(review, args.selected_lambda, args.approve_calibration)
     run_v4.freeze(main / "lambda_decision.json", approved)
-    jobs = {g: register_group(main, g, streams, args.selected_lambda) for g in FOLLOWUP}
+    jobs = {g: register_group(main, g, streams, args.selected_lambda, source) for g in FOLLOWUP}
     for group in FOLLOWUP:
         run_group(main, group, jobs[group], approved)
         report(stage1, main)
@@ -162,7 +204,10 @@ def parse_args(argv=None):
     parser.add_argument("--approve-summary")
     parser.add_argument("--approve-calibration")
     parser.add_argument("--selected-lambda", type=float, choices=WEIGHTS)
+    parser.add_argument("--clora-recovery", type=Path, metavar="ORIGINAL_CHECKOUT")
     args = parser.parse_args(argv)
+    if args.clora_recovery and not args.followup:
+        parser.error("CLoRA recovery requires the approved follow-up mode")
     if args.calibrate != bool(args.approve_summary):
         parser.error("--calibrate needs the reviewed Stage 1 summary digest")
     if args.followup != bool(args.approve_calibration) or args.followup != (args.selected_lambda is not None):

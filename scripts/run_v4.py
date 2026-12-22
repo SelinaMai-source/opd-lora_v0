@@ -137,10 +137,10 @@ def validated_streams(data):
     return datasets
 
 
-def register_configs(root, datasets, model_hashes, configs):
+def register_configs(root, datasets, model_hashes, configs, *, source=ROOT):
     directory = root / "registered"
     directory.mkdir(parents=True, exist_ok=True)
-    revision = engine.git_head(ROOT)
+    revision = engine.git_head(source)
     entries = []
     for cfg in configs:
         spec = datasets[cfg["v31"]["stream"]]

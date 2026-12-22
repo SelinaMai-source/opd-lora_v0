@@ -12,6 +12,23 @@ from core.train_labels import build_supervised_labels
 from core.formatting import format_for_infer
 
 
+def _compact_causal_ce(logits, labels):
+    """HF token-mean CE and accuracy on supervised next-token positions."""
+    import torch.nn.functional as F
+
+    # A label at t + 1 is predicted by logits at t. Index the original tensor
+    # directly so neither a contiguous full shift nor a full fp32 copy is made.
+    batch, pos = labels[:, 1:].ne(-100).nonzero(as_tuple=True)
+    targets = labels[batch, pos + 1]
+    count = targets.numel()
+    if not count:
+        raise RuntimeError("No supervised next-token labels in this batch")
+    selected = logits[batch, pos].float()
+    loss = F.cross_entropy(selected, targets)
+    correct = int(selected.detach().argmax(dim=-1).eq(targets).sum().item())
+    return loss, correct / count, count
+
+
 def apply_prefix_mixing_to_supervised_tokens(
     *,
     full_ids: List[int],
@@ -646,8 +663,11 @@ class HFCausalLMBackbone(BaseBackbone):
             "scheduled_sampling_applied_examples": int(scheduled_sampling_applied_count),
         }
 
-    def compute_supervised_loss(self, pairs: List[Tuple[str, str]], targets: List[str]):
-        """Tokenize + forward CE. Does not call backward or generate."""
+    def compute_supervised_loss(
+        self, pairs: List[Tuple[str, str]], targets: List[str], *,
+        compact_ce_min_length: Optional[int] = None,
+    ):
+        """Run supervised CE, optionally excluding ignored rows before the fp32 upcast."""
         import torch
 
         if len(pairs) != len(targets):
@@ -693,12 +713,22 @@ class HFCausalLMBackbone(BaseBackbone):
             labels[i, :cur_len] = torch.tensor(lab[:cur_len], dtype=torch.long, device=self.device)
             attention_mask[i, :cur_len] = torch.tensor(attn[:cur_len], dtype=torch.long, device=self.device)
 
+        compact = compact_ce_min_length is not None and max_batch_len >= compact_ce_min_length
         was_training = bool(self.model.training)
         self.model.train()
-        outputs = self.model(input_ids=input_ids, attention_mask=attention_mask, labels=labels, return_dict=True)
-        loss = outputs.loss
-        if not was_training:
-            self.model.eval()
+        try:
+            outputs = self.model(input_ids=input_ids, attention_mask=attention_mask,
+                                 labels=None if compact else labels, return_dict=True)
+        finally:
+            if not was_training:
+                self.model.eval()
+        if compact:
+            loss, answer_token_acc, num_loss_tokens = _compact_causal_ce(outputs.logits, labels)
+        else:
+            loss = outputs.loss
+            with torch.no_grad():
+                answer_token_acc, _, num_loss_tokens = teacher_forced_token_accuracy_shifted(outputs.logits, labels)
+        del outputs
 
         if self.cfg.debug_nan_guard:
             has_bad_loss = bool(torch.isnan(loss).any().item() or torch.isinf(loss).any().item())
@@ -706,7 +736,6 @@ class HFCausalLMBackbone(BaseBackbone):
                 raise RuntimeError("NaN/Inf detected in compute_supervised_loss")
 
         with torch.no_grad():
-            answer_token_acc, _, num_loss_tokens = teacher_forced_token_accuracy_shifted(outputs.logits, labels)
             supervised_tokens = int(count_supervised_label_tokens(labels))
             total_tokens = int(attention_mask.sum().item())
             if supervised_tokens <= 0:
@@ -723,6 +752,8 @@ class HFCausalLMBackbone(BaseBackbone):
             "train_batch_acc": 0.0,
             "lr": float(getattr(self, "_last_lr", 0.0) or 0.0),
         }
+        if compact_ce_min_length is not None:
+            stats["compact_ce"] = compact
         return loss, stats
 
     def score_answer_nlls(self, pairs: List[Tuple[str, str]], targets: List[str]) -> List[float]:

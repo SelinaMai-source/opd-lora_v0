@@ -70,6 +70,10 @@ class CLoRAMethod:
         total_tokens = 0
         supervised_tokens = 0
         batches = 0
+        # Keep the full context, dropout and update schedule on long v4 tasks.
+        v4 = self.cfg.get("v31", {}).get("version") == "v4"
+        loss_options = {"compact_ce_min_length": 1024} if v4 else {}
+        compact_batches = 0
         model._last_lr = float(lr)
 
         for _ in range(max(1, int(epochs))):
@@ -80,7 +84,8 @@ class CLoRAMethod:
             order_targets = [targets[i] for i in idxs]
             for b_pairs, b_targets in batch_pairs(order_pairs, order_targets, batch_size):
                 zero_lora_grad(lora)
-                ce_loss, stats = model.compute_supervised_loss(b_pairs, b_targets)
+                ce_loss, stats = model.compute_supervised_loss(b_pairs, b_targets, **loss_options)
+                compact_batches += int(stats.get("compact_ce", False))
                 reg = self._reg_loss(lora)
                 loss = ce_loss + self.lambda_reg * reg
                 loss.backward()
@@ -111,6 +116,8 @@ class CLoRAMethod:
                 "active_adapter": lora.get_active_adapter_name(),
             },
         )
+        if v4:
+            metrics["clora_compact_ce_batches"] = compact_batches
         return metrics
 
     def _maybe_init_bases(self, lora: Any) -> None:
