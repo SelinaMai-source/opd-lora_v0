@@ -1,6 +1,6 @@
-# ACL 2027 · v4 Stage 1 阶段结果（26/36）
+# ACL 2027 · v4 Stage 1 最终结果（36/36）
 
-截至 2026-12-22 05:14 UTC。只收录已完成且通过校验的运行。空白项以 — 标示。Stage 2 等待人工确认。
+截至 2026-12-22 09:23 UTC。全部运行已通过逐任务校验。后续 λ 校准需要单独审核。
 
 训练使用 [代码 6d1f7395](https://github.com/SelinaMai-source/opd-lora_v0/tree/6d1f73953b53d37c1a5fa675571788099b6bb10e) 和 [统一评测协议](../../../docs/v4.md)。模型为 Llama 3.1 8B Instruct，固定任务顺序、Fixed-56、严格门控。
 
@@ -10,30 +10,46 @@
 
 | 任务流 | 方法 | 456 | 789 | 42 | 三种子均值 ± SD |
 |---|---|---:|---:|---:|---:|
-| InstrDialog | R + CE | 0.3074 | 0.3411 | — | — |
-| InstrDialog | U + CE | 0.4032 | 0.3442 | — | — |
-| InstrDialog | SDDR + CE | 0.3674 | 0.3747 | — | — |
-| InstrDialog | SDDR + Vanilla OPSD | 0.4137 | — | — | — |
+| InstrDialog | R + CE | 0.3074 | 0.3411 | 0.3579 | 0.3354 ± 0.0257 |
+| InstrDialog | U + CE | 0.4032 | 0.3442 | 0.3558 | 0.3677 ± 0.0312 |
+| InstrDialog | SDDR + CE | 0.3674 | 0.3747 | 0.3558 | 0.3660 ± 0.0096 |
+| InstrDialog | SDDR + Vanilla OPSD | 0.4137 | 0.3674 | 0.3716 | 0.3842 ± 0.0256 |
 | InstrDialog | SDDR + Replay-only | 0.3537 | 0.3779 | 0.3916 | 0.3744 ± 0.0192 |
 | InstrDialog | SDDR + Current + Replay | 0.3937 | 0.3768 | 0.3726 | 0.3811 ± 0.0111 |
-| InstrDialog++ | R + CE | 0.4086 | 0.4335 | — | — |
-| InstrDialog++ | U + CE | 0.4159 | 0.4366 | — | — |
-| InstrDialog++ | SDDR + CE | 0.4090 | 0.4238 | — | — |
-| InstrDialog++ | SDDR + Vanilla OPSD | 0.4227 | — | — | — |
+| InstrDialog++ | R + CE | 0.4086 | 0.4335 | 0.4303 | 0.4241 ± 0.0136 |
+| InstrDialog++ | U + CE | 0.4159 | 0.4366 | 0.4291 | 0.4272 ± 0.0105 |
+| InstrDialog++ | SDDR + CE | 0.4090 | 0.4238 | 0.4508 | 0.4279 ± 0.0212 |
+| InstrDialog++ | SDDR + Vanilla OPSD | 0.4227 | 0.4178 | 0.4279 | 0.4228 ± 0.0051 |
 | InstrDialog++ | SDDR + Replay-only | 0.4087 | 0.4544 | 0.4260 | 0.4297 ± 0.0231 |
 | InstrDialog++ | SDDR + Current + Replay | 0.4284 | 0.4344 | 0.3970 | 0.4199 ± 0.0201 |
 
-## 共同种子上的阶段性比较
+## 同种子配对差值
 
-以下五种方法在两条流上均已完成的种子为 456、789。Vanilla OPSD 的单种子结果可在上表单独查看。胜出判定以完整三种子配对为准。
+下表为左侧方法减对手的终局 Acc，单位为百分点。胜数按同一任务流与训练种子配对。
 
-| 方法 | InstrDialog | InstrDialog++ |
-|---|---:|---:|
-| R + CE | 0.3242 | 0.4210 |
-| U + CE | 0.3737 | 0.4262 |
-| SDDR + CE | 0.3711 | 0.4164 |
-| SDDR + Replay-only | 0.3658 | 0.4315 |
-| SDDR + Current + Replay | 0.3853 | 0.4314 |
+| 任务流 | 方法 | 对手 | 456 | 789 | 42 | 均值 | 胜出 |
+|---|---|---|---:|---:|---:|---:|---:|
+| InstrDialog | SDDR + Replay-only | U + CE | -4.95 | +3.37 | +3.58 | +0.67 | 2/3 |
+| InstrDialog | SDDR + Replay-only | SDDR + CE | -1.37 | +0.32 | +3.58 | +0.84 | 2/3 |
+| InstrDialog | SDDR + Replay-only | SDDR + Vanilla OPSD | -6.00 | +1.05 | +2.00 | -0.98 | 2/3 |
+| InstrDialog++ | SDDR + Replay-only | U + CE | -0.72 | +1.78 | -0.30 | +0.25 | 1/3 |
+| InstrDialog++ | SDDR + Replay-only | SDDR + CE | -0.03 | +3.06 | -2.47 | +0.18 | 1/3 |
+| InstrDialog++ | SDDR + Replay-only | SDDR + Vanilla OPSD | -1.41 | +3.66 | -0.19 | +0.69 | 1/3 |
+| InstrDialog | SDDR + Current + Replay | U + CE | -0.95 | +3.26 | +1.68 | +1.33 | 2/3 |
+| InstrDialog | SDDR + Current + Replay | SDDR + CE | +2.63 | +0.21 | +1.68 | +1.51 | 3/3 |
+| InstrDialog | SDDR + Current + Replay | SDDR + Vanilla OPSD | -2.00 | +0.95 | +0.11 | -0.32 | 2/3 |
+| InstrDialog++ | SDDR + Current + Replay | U + CE | +1.26 | -0.22 | -3.21 | -0.72 | 1/3 |
+| InstrDialog++ | SDDR + Current + Replay | SDDR + CE | +1.94 | +1.06 | -5.38 | -0.79 | 2/3 |
+| InstrDialog++ | SDDR + Current + Replay | SDDR + Vanilla OPSD | +0.57 | +1.67 | -3.09 | -0.29 | 2/3 |
+
+均值筛选条件要求同一个变体在两条流上分别超过 U+CE 与 SDDR+CE。三种子筛选不能确立稳定提升或显著性。
+
+- SDDR + Replay-only　达到均值筛选条件。
+  - InstrDialog 对 U+CE 胜 2/3，对 SDDR+CE 胜 2/3。
+  - InstrDialog++ 对 U+CE 胜 1/3，对 SDDR+CE 胜 1/3。
+- SDDR + Current + Replay　未达到均值筛选条件。
+  - InstrDialog 对 U+CE 胜 2/3，对 SDDR+CE 胜 3/3。
+  - InstrDialog++ 对 U+CE 胜 1/3，对 SDDR+CE 胜 2/3。
 
 ## 门控检查
 
@@ -56,8 +72,9 @@
 
 ## 数据文件
 
+- [tables.md](tables.md) 和 [tables.json](tables.json) 汇总主表六个指标及附录指标的均值和样本标准差。
 - [runs.csv](runs.csv) 逐次终局准确率、历史准确率、Learning、BWT、对角线降幅、耗时和显存。
 - [tasks.csv](tasks.csv) 各任务学习后及终局的严格匹配正确数、分母和门控计数。任务编号从 0 开始。
-- [summary.json](summary.json) 原始数值汇总及逐任务门控记录。未完成配对的比较结论为 null。
+- [summary.json](summary.json) 原始数值汇总及逐任务门控记录。
 - [pilot_review.json](pilot_review.json) 与 [stage1_review.json](stage1_review.json) 记录首轮门控和当前审核状态。
-- [snapshot.json](snapshot.json) 记录训练版本、数据和模型摘要、已完成运行的来源校验值及尚未收录的运行。
+- [snapshot.json](snapshot.json) 记录训练版本、数据和模型摘要、已完成运行的来源校验值。

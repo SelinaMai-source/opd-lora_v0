@@ -1,7 +1,7 @@
 {
-  "captured_utc": "2026-12-22T05:14:22.760048+00:00",
+  "captured_utc": "2026-12-22T09:23:00.042391+00:00",
   "stage": 1,
-  "completed": 26,
+  "completed": 36,
   "registered": 36,
   "training_commit": "6d1f73953b53d37c1a5fa675571788099b6bb10e",
   "model": "Llama-3.1-8B-Instruct",
@@ -150,26 +150,67 @@
       "config_sha256": "58a389fffca20e5c0386aacbfcf0bb51f17ce010d98a2740587ddb355372625d",
       "final_metrics_sha256": "47b82f288abe7755422b2a55eb08fa6c605b17252c1557c3684eb852f3c073b8",
       "completed_utc": "2026-12-22T04:53:44.006333+00:00"
+    },
+    "v4_sddr_vanilla_instrdialog_seed789": {
+      "config_sha256": "c82aef85f8ef9b896b2d8860472b7d4b6921f99a12f6cf3c1800ffab34cdc1e3",
+      "final_metrics_sha256": "30ce879b4efa01c3eee10f4ebf3be0b17eb776fde9f4a32bed063eacc933ff31",
+      "completed_utc": "2026-12-22T05:19:26.930891+00:00"
+    },
+    "v4_sddr_vanilla_instrdialogpp_seed789": {
+      "config_sha256": "8748b1cee7f3296156b78dd5287ee9d051bf40e2ef93c3f1f93a900edeb8e569",
+      "final_metrics_sha256": "27318b83cfbd1abb9a7841d52783321102faf081be57ca4d746f64e8b4e36511",
+      "completed_utc": "2026-12-22T06:11:53.865300+00:00"
+    },
+    "v4_sddr_ce_instrdialog_seed42": {
+      "config_sha256": "481654839528eb22505813407eb476b8477e7114f71c2854354a7f1d6ce112f1",
+      "final_metrics_sha256": "667a8aec3c2c34d8923c9ff11b3db9080cf4dfa548f8948443c805b62ad87ab0",
+      "completed_utc": "2026-12-22T06:23:35.872661+00:00"
+    },
+    "v4_sddr_ce_instrdialogpp_seed42": {
+      "config_sha256": "b01a73cb4a7b1e77d00c38223a6a5070f9f163a7eed5042e29c667ef495b50c1",
+      "final_metrics_sha256": "395b655be785bb6a0370f4a88acc3c4a74c08d7fceca99b7f57ca54f6c6d9d5a",
+      "completed_utc": "2026-12-22T06:51:38.394497+00:00"
+    },
+    "v4_u_ce_instrdialog_seed42": {
+      "config_sha256": "3a69d095c2401d5d34589d09197d58538d56394542816e36b22a0ac3e0c69781",
+      "final_metrics_sha256": "be2dee764a44a6773521f8edafa060b89189988fa6bf42cbcc59b8ca647d3365",
+      "completed_utc": "2026-12-22T07:03:19.894406+00:00"
+    },
+    "v4_u_ce_instrdialogpp_seed42": {
+      "config_sha256": "adbc07f81de2265d7c08aa252b9066acd58861f7ff87eda7a67f17687a677cfa",
+      "final_metrics_sha256": "fe942c10f55517bc203a72d2df24cb7b7595a4293d5dbb67d481b06c5f1d50a0",
+      "completed_utc": "2026-12-22T07:32:53.871321+00:00"
+    },
+    "v4_r_ce_instrdialog_seed42": {
+      "config_sha256": "71189416b683e2703678cbb5368f38843948f49f06d71d7396138d1a8ef99265",
+      "final_metrics_sha256": "71fc310cf1cb35fd2a5e69bb05093b55fbdbae9a9172407748e61d5f022fc31b",
+      "completed_utc": "2026-12-22T07:44:20.071302+00:00"
+    },
+    "v4_r_ce_instrdialogpp_seed42": {
+      "config_sha256": "fcd9f9fb154464dc7ff1847044d545f959ea071717837f0884ed362b6604f2f1",
+      "final_metrics_sha256": "efa62ff69bcdbd5810f8d22b7638bd60d8a70ba406bd7009381e81b1d518f4a0",
+      "completed_utc": "2026-12-22T08:12:01.833580+00:00"
+    },
+    "v4_sddr_vanilla_instrdialog_seed42": {
+      "config_sha256": "61c1e4dd4890a75a4334c1a167fef4d21508e31e80bf0ed1691b216ebc3b9b4b",
+      "final_metrics_sha256": "b9d620797a3d5c7b705ff7e4b47720f78e4d2384201becc2a661edfdbbea623b",
+      "completed_utc": "2026-12-22T08:34:43.662281+00:00"
+    },
+    "v4_sddr_vanilla_instrdialogpp_seed42": {
+      "config_sha256": "5a39ebe0ac54b87792e6008fae82e583973ae4f4d19657b0de98d2b5b4d6dced",
+      "final_metrics_sha256": "8f4ac219d82e2f68c1b716173f2cca69af63334dee4a352afda16e5fa3a7dcc2",
+      "completed_utc": "2026-12-22T09:22:57.114688+00:00"
     }
   },
-  "excluded": {
-    "v4_sddr_vanilla_instrdialog_seed789": "running",
-    "v4_sddr_vanilla_instrdialogpp_seed789": "planned",
-    "v4_sddr_ce_instrdialog_seed42": "planned",
-    "v4_sddr_ce_instrdialogpp_seed42": "planned",
-    "v4_u_ce_instrdialog_seed42": "planned",
-    "v4_u_ce_instrdialogpp_seed42": "planned",
-    "v4_r_ce_instrdialog_seed42": "planned",
-    "v4_r_ce_instrdialogpp_seed42": "planned",
-    "v4_sddr_vanilla_instrdialog_seed42": "planned",
-    "v4_sddr_vanilla_instrdialogpp_seed42": "planned"
-  },
+  "excluded": {},
   "file_sha256": {
-    "README.md": "dc8263891ff3969871e4b1f590e269a192d4360f11c1ab2c8a509280b9a7c354",
+    "README.md": "5e805fb5ce00a1fcb7520e955cb47d7cc207fc592a2993b1af56c1f6d3b2a1a1",
     "pilot_review.json": "ed05c97d5a16702e88fca2576499d32d49d294f4b7039f8b38722aaffb9f6a28",
-    "runs.csv": "b9aaf84ad04adbb06fcda8c47d54296cac8483e12ba1e9cc0ff74aa278fa74e0",
-    "stage1_review.json": "69812f663a962ad3b1a6dd0eb06bcfa7c0e6a5cb3cc165cd8dafaa0759772f79",
-    "summary.json": "084c0101cf0fcfca34c2d4f086300b2dae9c014c6656562f2df120d09bbed602",
-    "tasks.csv": "a0c5cf379c56a4ecb4d22788d465a40a87dd2602197a06565dbfb0b58ca9f4f3"
+    "runs.csv": "8fd459c8262d105feeeb8a825b72c1d07febd9da61af16c491ec346934b8a3d5",
+    "stage1_review.json": "7b3cbdf16afd687e091642ff1f44d3f3c110dff81372f92be22722b741a1d88a",
+    "summary.json": "da5ee5140d63c8ed65178d09da236f36549f0429270266cd04c3900dc6258ae8",
+    "tables.json": "145662eb17ce12782c1305cf18a198992459a29f402ec85006aa02273bb011b7",
+    "tables.md": "ed6b3af5673117df4bfc0072ea7d40a70079cc0d9917f5dc012c2541fec5c7ba",
+    "tasks.csv": "262ed8e0065a51df0caa2efec2600ea2088987e30a1f00633fd795e1cdafe581"
   }
 }
