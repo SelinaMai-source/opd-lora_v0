@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1240 982" width="1240" height="982" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Training time and accuracy on InstrDialog and InstrDialog++</title>
+<desc id="desc">Points show three-seed means. The ringed frontier maximizes final or historical accuracy while minimizing training time. Number labels refer to the method key below.</desc>
+<rect width="1240" height="982" fill="white"/>
+<text x="36" y="43" font-size="29" font-weight="700" text-anchor="start" fill="#182c40">Training time and final accuracy</text>
+<text x="36" y="72" font-size="17" font-weight="400" text-anchor="start" fill="#182c40">Llama 3.1 8B Instruct  ·  Order A  ·  Three-seed means  ·  Replay-only λ = 0.2</text>
+<path d="M812 40h50" stroke="#172f47" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="837" cy="40" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<text x="877" y="45" font-size="17" font-weight="700" text-anchor="start" fill="#182c40">Non-dominated means</text>
+<text x="812" y="72" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">Higher scores and shorter times are better.</text>
+<g id="instrdialog-seen_avg_score" transform="translate(92 133)">
+<text x="0" y="-22" font-size="19" font-weight="700" text-anchor="start" fill="#182c40">InstrDialog  ·  Acc (%)</text>
+<text x="500" y="-22" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">Training time (min)</text>
+<path d="M0.0 0V242 M0 242.0H500" stroke="#dbe3ea"/>
+<text x="0.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">2.4</text>
+<text x="-10" y="247.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">29.8</text>
+<path d="M125.0 0V242 M0 181.5H500" stroke="#dbe3ea"/>
+<text x="125.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">6.9</text>
+<text x="-10" y="186.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">32.2</text>
+<path d="M250.0 0V242 M0 121.0H500" stroke="#dbe3ea"/>
+<text x="250.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">11.4</text>
+<text x="-10" y="126.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">34.5</text>
+<path d="M375.0 0V242 M0 60.5H500" stroke="#dbe3ea"/>
+<text x="375.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">15.9</text>
+<text x="-10" y="65.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">36.9</text>
+<path d="M500.0 0V242 M0 0.0H500" stroke="#dbe3ea"/>
+<text x="500.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">20.5</text>
+<text x="-10" y="5.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">39.2</text>
+<path d="M0 0V242H500" fill="none" stroke="#65788b"/>
+<polyline points="41.67,169.38 42.63,120.55 125.48,62.67 154.91,45.49 458.33,20.17" fill="none" stroke="#172f47" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M154.91 45.49L170 30" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M125.48 62.67L105 71" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M126.43 67.19L148 67" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M458.33 20.17L479 12" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M129.15 145.87L145 130" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M453.45 80.76L469 65" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M41.67 169.38L62 161" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M280.03 212.79L296 197" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M216.22 59.05L232 43" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M42.10 221.83L58 206" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M403.18 123.26L419 108" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M49.54 141.35L65 126" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M42.63 120.55L27 136" stroke="#8495a6" stroke-width="1.2"/>
+<g data-method="sddr_replay" data-frontier="1"><title>SDDR + gated OPSD (ours) · 478.77 s · Acc 37.439%</title>
+<circle cx="154.91" cy="45.49" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="154.91" cy="45.49" r="5" fill="#a12250"/>
+<circle cx="170" cy="30" r="10.5" fill="white" stroke="#a12250"/><text x="170" y="34.5" font-size="13" font-weight="700" text-anchor="middle" fill="#a12250">1</text>
+</g>
+<g data-method="u_ce" data-frontier="1"><title>U + CE · 414.93 s · Acc 36.772%</title>
+<circle cx="125.48" cy="62.67" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="125.48" cy="62.67" r="5" fill="#1760ab"/>
+<circle cx="105" cy="71" r="10.5" fill="white" stroke="#1760ab"/><text x="105" y="75.5" font-size="13" font-weight="700" text-anchor="middle" fill="#1760ab">2</text>
+</g>
+<g data-method="sddr_ce" data-frontier="0"><title>SDDR + CE · 416.98 s · Acc 36.596%</title>
+<circle cx="126.43" cy="67.19" r="5" fill="#087766"/>
+<circle cx="148" cy="67" r="10.5" fill="white" stroke="#087766"/><text x="148" y="71.5" font-size="13" font-weight="700" text-anchor="middle" fill="#087766">3</text>
+</g>
+<g data-method="sddr_vanilla" data-frontier="1"><title>SDDR + vanilla OPSD · 1137.17 s · Acc 38.421%</title>
+<circle cx="458.33" cy="20.17" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="458.33" cy="20.17" r="5" fill="#b55509"/>
+<circle cx="479" cy="12" r="10.5" fill="white" stroke="#b55509"/><text x="479" y="16.5" font-size="13" font-weight="700" text-anchor="middle" fill="#b55509">4</text>
+</g>
+<g data-method="r_ce" data-frontier="0"><title>R + CE · 422.88 s · Acc 33.544%</title>
+<circle cx="129.15" cy="145.87" r="5" fill="#445569"/>
+<circle cx="145" cy="130" r="10.5" fill="white" stroke="#445569"/><text x="145" y="134.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">5</text>
+</g>
+<g data-method="r_opsd" data-frontier="0"><title>R + CE + OPSD · 1126.56 s · Acc 36.070%</title>
+<circle cx="453.45" cy="80.76" r="5" fill="#445569"/>
+<circle cx="469" cy="65" r="10.5" fill="white" stroke="#445569"/><text x="469" y="69.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">6</text>
+</g>
+<g data-method="sft" data-frontier="1"><title>Sequential SFT · 233.05 s · Acc 32.632%</title>
+<circle cx="41.67" cy="169.38" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="41.67" cy="169.38" r="5" fill="#445569"/>
+<circle cx="62" cy="161" r="10.5" fill="white" stroke="#445569"/><text x="62" y="165.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">7</text>
+</g>
+<g data-method="sdft" data-frontier="0"><title>SDFT · 750.27 s · Acc 30.947%</title>
+<circle cx="280.03" cy="212.79" r="5" fill="#60568d"/>
+<circle cx="296" cy="197" r="10.5" fill="white" stroke="#60568d"/><text x="296" y="201.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">8</text>
+</g>
+<g data-method="kpig" data-frontier="0"><title>KPIG · 611.82 s · Acc 36.912%</title>
+<circle cx="216.22" cy="59.05" r="5" fill="#60568d"/>
+<circle cx="232" cy="43" r="10.5" fill="white" stroke="#60568d"/><text x="232" y="47.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">9</text>
+</g>
+<g data-method="forever" data-frontier="0"><title>FOREVER · 233.99 s · Acc 30.596%</title>
+<circle cx="42.10" cy="221.83" r="5" fill="#60568d"/>
+<circle cx="58" cy="206" r="10.5" fill="white" stroke="#60568d"/><text x="58" y="210.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">10</text>
+</g>
+<g data-method="sers" data-frontier="0"><title>SERS · 1017.48 s · Acc 34.421%</title>
+<circle cx="403.18" cy="123.26" r="5" fill="#60568d"/>
+<circle cx="419" cy="108" r="10.5" fill="white" stroke="#60568d"/><text x="419" y="112.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">11</text>
+</g>
+<g data-method="clora" data-frontier="0"><title>CLoRA · 250.13 s · Acc 33.719%</title>
+<circle cx="49.54" cy="141.35" r="5" fill="#60568d"/>
+<circle cx="65" cy="126" r="10.5" fill="white" stroke="#60568d"/><text x="65" y="130.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">12</text>
+</g>
+<g data-method="slora" data-frontier="1"><title>SLoRA · 235.14 s · Acc 34.526%</title>
+<circle cx="42.63" cy="120.55" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="42.63" cy="120.55" r="5" fill="#60568d"/>
+<circle cx="27" cy="136" r="10.5" fill="white" stroke="#60568d"/><text x="27" y="140.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">13</text>
+</g>
+</g>
+<g id="instrdialogpp-seen_avg_score" transform="translate(702 133)">
+<text x="0" y="-22" font-size="19" font-weight="700" text-anchor="start" fill="#182c40">InstrDialog++  ·  Acc (%)</text>
+<text x="500" y="-22" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">Training time (min)</text>
+<path d="M0.0 0V242 M0 242.0H500" stroke="#dbe3ea"/>
+<text x="0.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">5.6</text>
+<text x="-10" y="247.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">26.7</text>
+<path d="M125.0 0V242 M0 181.5H500" stroke="#dbe3ea"/>
+<text x="125.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">15.1</text>
+<text x="-10" y="186.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">31.1</text>
+<path d="M250.0 0V242 M0 121.0H500" stroke="#dbe3ea"/>
+<text x="250.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">24.7</text>
+<text x="-10" y="126.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">35.6</text>
+<path d="M375.0 0V242 M0 60.5H500" stroke="#dbe3ea"/>
+<text x="375.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">34.2</text>
+<text x="-10" y="65.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">40.1</text>
+<path d="M500.0 0V242 M0 0.0H500" stroke="#dbe3ea"/>
+<text x="500.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">43.8</text>
+<text x="-10" y="5.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">44.6</text>
+<path d="M0 0V242H500" fill="none" stroke="#65788b"/>
+<polyline points="41.67,125.23 42.57,20.17" fill="none" stroke="#172f47" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M200.67 21.42L221 13" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M176.12 24.84L197 45" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M168.79 23.90L160 44" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M446.38 30.75L462 46" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M176.35 28.95L176 65" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M458.33 21.29L479 13" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M41.67 125.23L57 110" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M226.67 221.83L242 206" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M230.39 35.21L246 20" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M42.57 20.17L63 12" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M364.43 66.46L380 51" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M47.51 75.75L63 60" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M45.36 74.71L37 95" stroke="#8495a6" stroke-width="1.2"/>
+<g data-method="sddr_replay" data-frontier="0"><title>SDDR + gated OPSD (ours) · 1253.61 s · Acc 42.970%</title>
+<circle cx="200.67" cy="21.42" r="5" fill="#a12250"/>
+<circle cx="221" cy="13" r="10.5" fill="white" stroke="#a12250"/><text x="221" y="17.5" font-size="13" font-weight="700" text-anchor="middle" fill="#a12250">1</text>
+</g>
+<g data-method="u_ce" data-frontier="0"><title>U + CE · 1141.02 s · Acc 42.717%</title>
+<circle cx="176.12" cy="24.84" r="5" fill="#1760ab"/>
+<circle cx="197" cy="45" r="10.5" fill="white" stroke="#1760ab"/><text x="197" y="49.5" font-size="13" font-weight="700" text-anchor="middle" fill="#1760ab">2</text>
+</g>
+<g data-method="sddr_ce" data-frontier="0"><title>SDDR + CE · 1107.42 s · Acc 42.786%</title>
+<circle cx="168.79" cy="23.90" r="5" fill="#087766"/>
+<circle cx="160" cy="44" r="10.5" fill="white" stroke="#087766"/><text x="160" y="48.5" font-size="13" font-weight="700" text-anchor="middle" fill="#087766">3</text>
+</g>
+<g data-method="sddr_vanilla" data-frontier="0"><title>SDDR + vanilla OPSD · 2380.45 s · Acc 42.280%</title>
+<circle cx="446.38" cy="30.75" r="5" fill="#b55509"/>
+<circle cx="462" cy="46" r="10.5" fill="white" stroke="#b55509"/><text x="462" y="50.5" font-size="13" font-weight="700" text-anchor="middle" fill="#b55509">4</text>
+</g>
+<g data-method="r_ce" data-frontier="0"><title>R + CE · 1142.09 s · Acc 42.413%</title>
+<circle cx="176.35" cy="28.95" r="5" fill="#445569"/>
+<circle cx="176" cy="65" r="10.5" fill="white" stroke="#445569"/><text x="176" y="69.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">5</text>
+</g>
+<g data-method="r_opsd" data-frontier="0"><title>R + CE + OPSD · 2435.28 s · Acc 42.979%</title>
+<circle cx="458.33" cy="21.29" r="5" fill="#445569"/>
+<circle cx="479" cy="13" r="10.5" fill="white" stroke="#445569"/><text x="479" y="17.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">6</text>
+</g>
+<g data-method="sft" data-frontier="1"><title>Sequential SFT · 524.43 s · Acc 35.299%</title>
+<circle cx="41.67" cy="125.23" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="41.67" cy="125.23" r="5" fill="#445569"/>
+<circle cx="57" cy="110" r="10.5" fill="white" stroke="#445569"/><text x="57" y="114.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">7</text>
+</g>
+<g data-method="sdft" data-frontier="0"><title>SDFT · 1372.84 s · Acc 28.161%</title>
+<circle cx="226.67" cy="221.83" r="5" fill="#60568d"/>
+<circle cx="242" cy="206" r="10.5" fill="white" stroke="#60568d"/><text x="242" y="210.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">8</text>
+</g>
+<g data-method="kpig" data-frontier="0"><title>KPIG · 1389.91 s · Acc 41.950%</title>
+<circle cx="230.39" cy="35.21" r="5" fill="#60568d"/>
+<circle cx="246" cy="20" r="10.5" fill="white" stroke="#60568d"/><text x="246" y="24.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">9</text>
+</g>
+<g data-method="forever" data-frontier="1"><title>FOREVER · 528.55 s · Acc 43.062%</title>
+<circle cx="42.57" cy="20.17" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="42.57" cy="20.17" r="5" fill="#60568d"/>
+<circle cx="63" cy="12" r="10.5" fill="white" stroke="#60568d"/><text x="63" y="16.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">10</text>
+</g>
+<g data-method="sers" data-frontier="0"><title>SERS · 2004.65 s · Acc 39.641%</title>
+<circle cx="364.43" cy="66.46" r="5" fill="#60568d"/>
+<circle cx="380" cy="51" r="10.5" fill="white" stroke="#60568d"/><text x="380" y="55.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">11</text>
+</g>
+<g data-method="clora" data-frontier="0"><title>CLoRA · 551.23 s · Acc 38.955%</title>
+<circle cx="47.51" cy="75.75" r="5" fill="#60568d"/>
+<circle cx="63" cy="60" r="10.5" fill="white" stroke="#60568d"/><text x="63" y="64.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">12</text>
+</g>
+<g data-method="slora" data-frontier="0"><title>SLoRA · 541.35 s · Acc 39.032%</title>
+<circle cx="45.36" cy="74.71" r="5" fill="#60568d"/>
+<circle cx="37" cy="95" r="10.5" fill="white" stroke="#60568d"/><text x="37" y="99.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">13</text>
+</g>
+</g>
+<g id="instrdialog-historical_accuracy" transform="translate(92 468)">
+<text x="0" y="-22" font-size="19" font-weight="700" text-anchor="start" fill="#182c40">InstrDialog  ·  Hist (%)</text>
+<text x="500" y="-22" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">Training time (min)</text>
+<path d="M0.0 0V242 M0 242.0H500" stroke="#dbe3ea"/>
+<text x="0.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">2.4</text>
+<text x="-10" y="247.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">31.4</text>
+<path d="M125.0 0V242 M0 181.5H500" stroke="#dbe3ea"/>
+<text x="125.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">6.9</text>
+<text x="-10" y="186.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">33.9</text>
+<path d="M250.0 0V242 M0 121.0H500" stroke="#dbe3ea"/>
+<text x="250.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">11.4</text>
+<text x="-10" y="126.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">36.4</text>
+<path d="M375.0 0V242 M0 60.5H500" stroke="#dbe3ea"/>
+<text x="375.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">15.9</text>
+<text x="-10" y="65.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">38.9</text>
+<path d="M500.0 0V242 M0 0.0H500" stroke="#dbe3ea"/>
+<text x="500.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">20.5</text>
+<text x="-10" y="5.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">41.4</text>
+<path d="M0 0V242H500" fill="none" stroke="#65788b"/>
+<polyline points="41.67,170.52 42.63,120.10 125.48,62.48 154.91,46.28 458.33,20.17" fill="none" stroke="#172f47" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M154.91 46.28L170 31" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M125.48 62.48L105 71" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M126.43 68.78L148 69" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M458.33 20.17L479 12" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M129.15 145.31L145 130" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M453.45 80.49L469 65" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M41.67 170.52L62 162" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M280.03 211.93L296 196" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M216.22 60.68L232 45" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M42.10 221.83L58 206" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M403.18 122.80L419 107" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M49.54 143.51L65 128" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M42.63 120.10L58 105" stroke="#8495a6" stroke-width="1.2"/>
+<g data-method="sddr_replay" data-frontier="1"><title>SDDR + gated OPSD (ours) · 478.77 s · Hist 39.481%</title>
+<circle cx="154.91" cy="46.28" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="154.91" cy="46.28" r="5" fill="#a12250"/>
+<circle cx="170" cy="31" r="10.5" fill="white" stroke="#a12250"/><text x="170" y="35.5" font-size="13" font-weight="700" text-anchor="middle" fill="#a12250">1</text>
+</g>
+<g data-method="u_ce" data-frontier="1"><title>U + CE · 414.93 s · Hist 38.815%</title>
+<circle cx="125.48" cy="62.48" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="125.48" cy="62.48" r="5" fill="#1760ab"/>
+<circle cx="105" cy="71" r="10.5" fill="white" stroke="#1760ab"/><text x="105" y="75.5" font-size="13" font-weight="700" text-anchor="middle" fill="#1760ab">2</text>
+</g>
+<g data-method="sddr_ce" data-frontier="0"><title>SDDR + CE · 416.98 s · Hist 38.556%</title>
+<circle cx="126.43" cy="68.78" r="5" fill="#087766"/>
+<circle cx="148" cy="69" r="10.5" fill="white" stroke="#087766"/><text x="148" y="73.5" font-size="13" font-weight="700" text-anchor="middle" fill="#087766">3</text>
+</g>
+<g data-method="sddr_vanilla" data-frontier="1"><title>SDDR + vanilla OPSD · 1137.17 s · Hist 40.556%</title>
+<circle cx="458.33" cy="20.17" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="458.33" cy="20.17" r="5" fill="#b55509"/>
+<circle cx="479" cy="12" r="10.5" fill="white" stroke="#b55509"/><text x="479" y="16.5" font-size="13" font-weight="700" text-anchor="middle" fill="#b55509">4</text>
+</g>
+<g data-method="r_ce" data-frontier="0"><title>R + CE · 422.88 s · Hist 35.407%</title>
+<circle cx="129.15" cy="145.31" r="5" fill="#445569"/>
+<circle cx="145" cy="130" r="10.5" fill="white" stroke="#445569"/><text x="145" y="134.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">5</text>
+</g>
+<g data-method="r_opsd" data-frontier="0"><title>R + CE + OPSD · 1126.56 s · Hist 38.074%</title>
+<circle cx="453.45" cy="80.49" r="5" fill="#445569"/>
+<circle cx="469" cy="65" r="10.5" fill="white" stroke="#445569"/><text x="469" y="69.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">6</text>
+</g>
+<g data-method="sft" data-frontier="1"><title>Sequential SFT · 233.05 s · Hist 34.370%</title>
+<circle cx="41.67" cy="170.52" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="41.67" cy="170.52" r="5" fill="#445569"/>
+<circle cx="62" cy="162" r="10.5" fill="white" stroke="#445569"/><text x="62" y="166.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">7</text>
+</g>
+<g data-method="sdft" data-frontier="0"><title>SDFT · 750.27 s · Hist 32.667%</title>
+<circle cx="280.03" cy="211.93" r="5" fill="#60568d"/>
+<circle cx="296" cy="196" r="10.5" fill="white" stroke="#60568d"/><text x="296" y="200.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">8</text>
+</g>
+<g data-method="kpig" data-frontier="0"><title>KPIG · 611.82 s · Hist 38.889%</title>
+<circle cx="216.22" cy="60.68" r="5" fill="#60568d"/>
+<circle cx="232" cy="45" r="10.5" fill="white" stroke="#60568d"/><text x="232" y="49.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">9</text>
+</g>
+<g data-method="forever" data-frontier="0"><title>FOREVER · 233.99 s · Hist 32.259%</title>
+<circle cx="42.10" cy="221.83" r="5" fill="#60568d"/>
+<circle cx="58" cy="206" r="10.5" fill="white" stroke="#60568d"/><text x="58" y="210.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">10</text>
+</g>
+<g data-method="sers" data-frontier="0"><title>SERS · 1017.48 s · Hist 36.333%</title>
+<circle cx="403.18" cy="122.80" r="5" fill="#60568d"/>
+<circle cx="419" cy="107" r="10.5" fill="white" stroke="#60568d"/><text x="419" y="111.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">11</text>
+</g>
+<g data-method="clora" data-frontier="0"><title>CLoRA · 250.13 s · Hist 35.481%</title>
+<circle cx="49.54" cy="143.51" r="5" fill="#60568d"/>
+<circle cx="65" cy="128" r="10.5" fill="white" stroke="#60568d"/><text x="65" y="132.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">12</text>
+</g>
+<g data-method="slora" data-frontier="1"><title>SLoRA · 235.14 s · Hist 36.444%</title>
+<circle cx="42.63" cy="120.10" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="42.63" cy="120.10" r="5" fill="#60568d"/>
+<circle cx="58" cy="105" r="10.5" fill="white" stroke="#60568d"/><text x="58" y="109.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">13</text>
+</g>
+</g>
+<g id="instrdialogpp-historical_accuracy" transform="translate(702 468)">
+<text x="0" y="-22" font-size="19" font-weight="700" text-anchor="start" fill="#182c40">InstrDialog++  ·  Hist (%)</text>
+<text x="500" y="-22" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">Training time (min)</text>
+<path d="M0.0 0V242 M0 242.0H500" stroke="#dbe3ea"/>
+<text x="0.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">5.6</text>
+<text x="-10" y="247.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">27.3</text>
+<path d="M125.0 0V242 M0 181.5H500" stroke="#dbe3ea"/>
+<text x="125.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">15.1</text>
+<text x="-10" y="186.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">31.9</text>
+<path d="M250.0 0V242 M0 121.0H500" stroke="#dbe3ea"/>
+<text x="250.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">24.7</text>
+<text x="-10" y="126.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">36.4</text>
+<path d="M375.0 0V242 M0 60.5H500" stroke="#dbe3ea"/>
+<text x="375.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">34.2</text>
+<text x="-10" y="65.5" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">41.0</text>
+<path d="M500.0 0V242 M0 0.0H500" stroke="#dbe3ea"/>
+<text x="500.0" y="263" font-size="15" font-weight="400" text-anchor="middle" fill="#182c40">43.8</text>
+<text x="-10" y="5.0" font-size="15" font-weight="400" text-anchor="end" fill="#182c40">45.6</text>
+<path d="M0 0V242H500" fill="none" stroke="#65788b"/>
+<polyline points="41.67,127.95 42.57,21.05 200.67,20.17" fill="none" stroke="#172f47" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M200.67 20.17L221 12" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M176.12 24.08L197 45" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M168.79 23.13L160 43" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M446.38 30.01L462 46" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M176.35 28.44L176 64" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M458.33 20.51L479 12" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M41.67 127.95L57 112" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M226.67 221.83L242 206" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M230.39 36.40L246 21" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M42.57 21.05L63 13" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M364.43 65.15L380 50" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M47.51 79.00L68 71" stroke="#8495a6" stroke-width="1.2"/>
+<path d="M45.36 72.94L25 81" stroke="#8495a6" stroke-width="1.2"/>
+<g data-method="sddr_replay" data-frontier="1"><title>SDDR + gated OPSD (ours) · 1253.61 s · Hist 44.059%</title>
+<circle cx="200.67" cy="20.17" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="200.67" cy="20.17" r="5" fill="#a12250"/>
+<circle cx="221" cy="12" r="10.5" fill="white" stroke="#a12250"/><text x="221" y="16.5" font-size="13" font-weight="700" text-anchor="middle" fill="#a12250">1</text>
+</g>
+<g data-method="u_ce" data-frontier="0"><title>U + CE · 1141.02 s · Hist 43.763%</title>
+<circle cx="176.12" cy="24.08" r="5" fill="#1760ab"/>
+<circle cx="197" cy="45" r="10.5" fill="white" stroke="#1760ab"/><text x="197" y="49.5" font-size="13" font-weight="700" text-anchor="middle" fill="#1760ab">2</text>
+</g>
+<g data-method="sddr_ce" data-frontier="0"><title>SDDR + CE · 1107.42 s · Hist 43.835%</title>
+<circle cx="168.79" cy="23.13" r="5" fill="#087766"/>
+<circle cx="160" cy="43" r="10.5" fill="white" stroke="#087766"/><text x="160" y="47.5" font-size="13" font-weight="700" text-anchor="middle" fill="#087766">3</text>
+</g>
+<g data-method="sddr_vanilla" data-frontier="0"><title>SDDR + vanilla OPSD · 2380.45 s · Hist 43.315%</title>
+<circle cx="446.38" cy="30.01" r="5" fill="#b55509"/>
+<circle cx="462" cy="46" r="10.5" fill="white" stroke="#b55509"/><text x="462" y="50.5" font-size="13" font-weight="700" text-anchor="middle" fill="#b55509">4</text>
+</g>
+<g data-method="r_ce" data-frontier="0"><title>R + CE · 1142.09 s · Hist 43.433%</title>
+<circle cx="176.35" cy="28.44" r="5" fill="#445569"/>
+<circle cx="176" cy="64" r="10.5" fill="white" stroke="#445569"/><text x="176" y="68.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">5</text>
+</g>
+<g data-method="r_opsd" data-frontier="0"><title>R + CE + OPSD · 2435.28 s · Hist 44.033%</title>
+<circle cx="458.33" cy="20.51" r="5" fill="#445569"/>
+<circle cx="479" cy="12" r="10.5" fill="white" stroke="#445569"/><text x="479" y="16.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">6</text>
+</g>
+<g data-method="sft" data-frontier="1"><title>Sequential SFT · 524.43 s · Hist 35.911%</title>
+<circle cx="41.67" cy="127.95" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="41.67" cy="127.95" r="5" fill="#445569"/>
+<circle cx="57" cy="112" r="10.5" fill="white" stroke="#445569"/><text x="57" y="116.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">7</text>
+</g>
+<g data-method="sdft" data-frontier="0"><title>SDFT · 1372.84 s · Hist 28.814%</title>
+<circle cx="226.67" cy="221.83" r="5" fill="#60568d"/>
+<circle cx="242" cy="206" r="10.5" fill="white" stroke="#60568d"/><text x="242" y="210.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">8</text>
+</g>
+<g data-method="kpig" data-frontier="0"><title>KPIG · 1389.91 s · Hist 42.832%</title>
+<circle cx="230.39" cy="36.40" r="5" fill="#60568d"/>
+<circle cx="246" cy="21" r="10.5" fill="white" stroke="#60568d"/><text x="246" y="25.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">9</text>
+</g>
+<g data-method="forever" data-frontier="1"><title>FOREVER · 528.55 s · Hist 43.992%</title>
+<circle cx="42.57" cy="21.05" r="8" fill="white" stroke="#172f47" stroke-width="2"/>
+<circle cx="42.57" cy="21.05" r="5" fill="#60568d"/>
+<circle cx="63" cy="13" r="10.5" fill="white" stroke="#60568d"/><text x="63" y="17.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">10</text>
+</g>
+<g data-method="sers" data-frontier="0"><title>SERS · 2004.65 s · Hist 40.659%</title>
+<circle cx="364.43" cy="65.15" r="5" fill="#60568d"/>
+<circle cx="380" cy="50" r="10.5" fill="white" stroke="#60568d"/><text x="380" y="54.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">11</text>
+</g>
+<g data-method="clora" data-frontier="0"><title>CLoRA · 551.23 s · Hist 39.612%</title>
+<circle cx="47.51" cy="79.00" r="5" fill="#60568d"/>
+<circle cx="68" cy="71" r="10.5" fill="white" stroke="#60568d"/><text x="68" y="75.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">12</text>
+</g>
+<g data-method="slora" data-frontier="0"><title>SLoRA · 541.35 s · Hist 40.069%</title>
+<circle cx="45.36" cy="72.94" r="5" fill="#60568d"/>
+<circle cx="25" cy="81" r="10.5" fill="white" stroke="#60568d"/><text x="25" y="85.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">13</text>
+</g>
+</g>
+<rect x="28" y="761" width="1184" height="169" rx="10" fill="#f2f6fa"/>
+<text x="52" y="789" font-size="16" font-weight="700" text-anchor="start" fill="#182c40">SDDR and compatible replay</text>
+<circle cx="62" cy="816" r="10.5" fill="white" stroke="#a12250"/><text x="62" y="820.5" font-size="13" font-weight="700" text-anchor="middle" fill="#a12250">1</text>
+<text x="82" y="821" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">SDDR + gated OPSD (ours)</text>
+<circle cx="62" cy="847" r="10.5" fill="white" stroke="#1760ab"/><text x="62" y="851.5" font-size="13" font-weight="700" text-anchor="middle" fill="#1760ab">2</text>
+<text x="82" y="852" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">U + CE</text>
+<circle cx="62" cy="878" r="10.5" fill="white" stroke="#087766"/><text x="62" y="882.5" font-size="13" font-weight="700" text-anchor="middle" fill="#087766">3</text>
+<text x="82" y="883" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">SDDR + CE</text>
+<circle cx="62" cy="909" r="10.5" fill="white" stroke="#b55509"/><text x="62" y="913.5" font-size="13" font-weight="700" text-anchor="middle" fill="#b55509">4</text>
+<text x="82" y="914" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">SDDR + vanilla OPSD</text>
+<text x="382" y="789" font-size="16" font-weight="700" text-anchor="start" fill="#182c40">Controls</text>
+<circle cx="392" cy="816" r="10.5" fill="white" stroke="#445569"/><text x="392" y="820.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">5</text>
+<text x="412" y="821" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">R + CE</text>
+<circle cx="392" cy="847" r="10.5" fill="white" stroke="#445569"/><text x="392" y="851.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">6</text>
+<text x="412" y="852" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">R + CE + OPSD</text>
+<circle cx="392" cy="878" r="10.5" fill="white" stroke="#445569"/><text x="392" y="882.5" font-size="13" font-weight="700" text-anchor="middle" fill="#445569">7</text>
+<text x="412" y="883" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">Sequential SFT</text>
+<text x="645" y="789" font-size="16" font-weight="700" text-anchor="start" fill="#182c40">Matched baseline adaptations</text>
+<circle cx="655" cy="816" r="10.5" fill="white" stroke="#60568d"/><text x="655" y="820.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">8</text>
+<text x="675" y="821" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">SDFT</text>
+<circle cx="655" cy="847" r="10.5" fill="white" stroke="#60568d"/><text x="655" y="851.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">9</text>
+<text x="675" y="852" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">KPIG</text>
+<circle cx="655" cy="878" r="10.5" fill="white" stroke="#60568d"/><text x="655" y="882.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">10</text>
+<text x="675" y="883" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">FOREVER</text>
+<circle cx="945" cy="816" r="10.5" fill="white" stroke="#60568d"/><text x="945" y="820.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">11</text>
+<text x="965" y="821" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">SERS</text>
+<circle cx="945" cy="847" r="10.5" fill="white" stroke="#60568d"/><text x="945" y="851.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">12</text>
+<text x="965" y="852" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">CLoRA</text>
+<circle cx="945" cy="878" r="10.5" fill="white" stroke="#60568d"/><text x="945" y="882.5" font-size="13" font-weight="700" text-anchor="middle" fill="#60568d">13</text>
+<text x="965" y="883" font-size="16" font-weight="400" text-anchor="start" fill="#182c40">SLoRA</text>
+<text x="36" y="961" font-size="15" font-weight="400" text-anchor="start" fill="#182c40">Acc averages all final task scores. Hist excludes the last task. Training time excludes evaluation. Dashed lines connect observed frontier points.</text>
+</svg>

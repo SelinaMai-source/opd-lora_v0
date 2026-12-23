@@ -1,0 +1,14 @@
+{
+  "original_sha": "fb04bfea33b47e59510ecf7b9faf2d19a6e17917",
+  "retry_sha": "9472d82643b54e89748dd088bbc4023c908c0183",
+  "original_manifest": "e990f0b596089b144c06caf65e3de4dd53cc38e5ee265fcf7e0783854b4121da",
+  "revised_manifest": "18acc001528f46a6a78a5d48f9440c7b53856dfcca24f0b671e149d08950a0db",
+  "original_oom_runs": [
+    "v4_baselines_slora_instrdialogpp_seed789"
+  ],
+  "run_ids": [
+    "v4_baselines_slora_instrdialogpp_seed789",
+    "v4_baselines_slora_instrdialogpp_seed42"
+  ],
+  "change": "Remaining SLoRA InstrDialog++ runs. Use the same masked FP32 CE as the CLoRA recovery."
+}
