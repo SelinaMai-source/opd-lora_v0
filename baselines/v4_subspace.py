@@ -275,6 +275,7 @@ class _PaRSP:
 class _SubspaceBaseline:
     def __init__(self, cfg):
         self.name = cfg["v31"]["policy"]
+        self.compact = self.name == "slora" and cfg["v31"].get("version") == "v4"
         self.operator = {"slora": _SLoRA, "parsp": _PaRSP}[self.name](cfg)
 
     def on_segment_start(self, *, segment, model, lora):
@@ -294,10 +295,14 @@ class _SubspaceBaseline:
                     rows.append(op.observe(modules, lora, model, bp, bt))
                     steps.append(op.step(modules, lora))
                 else:
-                    loss, stats = model.compute_supervised_loss(bp, bt)
+                    options = {"compact_ce_min_length": 1024} if self.compact else {}
+                    loss, stats = model.compute_supervised_loss(bp, bt, **options)
                     loss.backward()
                     rows.append(stats)
                     steps.append(lora.step_adapter())
+        extra = op.finish(modules, lora)
+        if self.compact:
+            extra["slora_compact_ce_batches"] = sum(int(r["compact_ce"]) for r in rows)
         return summarize_sft_metrics(
             batches=len(steps), batch_accs=[r.get("train_batch_acc", 0.0) for r in rows],
             batch_losses=[r["train_loss"] for r in rows],
@@ -305,7 +310,7 @@ class _SubspaceBaseline:
             grad_norms=[s["grad_norm"] for s in steps], lr_values=[s["lr"] for s in steps],
             total_tokens=sum(r.get("num_total_tokens", 0) for r in rows),
             supervised_tokens=sum(r.get("num_supervised_tokens", 0) for r in rows),
-            extra=op.finish(modules, lora),
+            extra=extra,
         )
 
 

@@ -64,7 +64,7 @@ def register_plan(base, stage1, main, source=run_v4.ROOT):
     return plan, streams
 
 
-def register_group(main, group, streams, weight, source=run_v4.ROOT):
+def register_group(main, group, streams, weight, source=run_v4.ROOT, clora_source=None):
     root = main / group
     for child in ("runs", "checkpoints", "logs", "caches"):
         (root / child).mkdir(parents=True, exist_ok=True)
@@ -74,8 +74,10 @@ def register_group(main, group, streams, weight, source=run_v4.ROOT):
     manifest = run_v4.register_configs(root, specs, model_files(backbone),
                                        configs(group, specs, weight), source=source)
     if group == "baselines" and source != run_v4.ROOT:
-        manifest = clora_amendment(root, manifest, engine.git_head(source), engine.git_head(run_v4.ROOT))
-    return manifest, data, model, source
+        manifest = clora_amendment(root, manifest, engine.git_head(source), engine.git_head(clora_source or run_v4.ROOT))
+        if clora_source:
+            manifest = slora_amendment(root, manifest, engine.git_head(source), engine.git_head(run_v4.ROOT))
+    return manifest, data, model, source, clora_source
 
 
 def clora_long_stream(entry):
@@ -104,8 +106,35 @@ def clora_amendment(root, manifest, original_sha, retry_sha):
     return path
 
 
+def slora_amendment(root, manifest, original_sha, retry_sha):
+    """Retain every completed cell, including the original successful SLoRA run."""
+    entries, statuses = read(manifest), read(root / "status.json")
+    candidates = [e for e in entries if e["method_id"] == "slora" and e["stream"] == "instrdialogpp"]
+    if len(candidates) != 3 or any(e["git_sha"] != original_sha for e in candidates):
+        raise ValueError("Unexpected SLoRA registration")
+    targets, failures = [], []
+    for e in candidates:
+        rid = e["run_id"]
+        state = statuses[rid]
+        if any(a["git_sha"] == original_sha and a.get("oom") for a in state["attempts"]):
+            failures.append(rid)
+        if state["status"] == "completed" and state["attempts"][-1]["git_sha"] == original_sha:
+            continue
+        targets.append(rid)
+    if not failures or not set(failures).issubset(targets):
+        raise ValueError("Requires an unresolved original SLoRA OOM or its registered retry")
+    revised = [dict(e, git_sha=retry_sha) if e["run_id"] in targets else e for e in entries]
+    path = root / "manifest.slora.json"
+    run_v4.freeze(root / "slora_amendment.json", dict(
+        original_sha=original_sha, retry_sha=retry_sha, original_manifest=digest(entries),
+        revised_manifest=digest(revised), original_oom_runs=failures, run_ids=targets,
+        change="Remaining SLoRA InstrDialog++ runs. Use the same masked FP32 CE as the CLoRA recovery."))
+    run_v4.freeze(path, revised)
+    return path
+
+
 def run_group(main, group, registration, approval):
-    manifest, data, model, source = registration
+    manifest, data, model, source, clora_source = registration
     root = main / group
     args = argparse.Namespace(manifest=manifest, stage="2", run_id=None, resume=True)
     entries = read(manifest)
@@ -119,7 +148,13 @@ def run_group(main, group, registration, approval):
     with (root / "queue.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         def source_for(entry):
-            return run_v4.ROOT if clora_long_stream(entry) else source
+            if clora_long_stream(entry):
+                return clora_source or run_v4.ROOT
+            if clora_source and entry["method_id"] == "slora" and entry["stream"] == "instrdialogpp":
+                applied = read(root / "slora_amendment.json")
+                if entry["run_id"] in applied["run_ids"]:
+                    return run_v4.ROOT
+            return source
 
         engine.execute(root, data, model, args, before_run=guard, source_for=source_for)
         statuses = read(root / "status.json")
@@ -145,12 +180,21 @@ def run(args, base, stage1, main):
     if engine.git_dirty(run_v4.ROOT):
         raise RuntimeError("Use a clean revision for registration and execution")
     source = run_v4.ROOT
+    clora_source = args.slora_recovery.resolve() if args.slora_recovery else None
+    if clora_source:
+        if (not clora_source.is_relative_to(base) or engine.git_dirty(clora_source)
+                or engine.git_head(clora_source) != read(main / "baselines/clora_amendment.json")["retry_sha"]):
+            raise ValueError("Expected the clean registered CLoRA checkout")
+        changed = subprocess.check_output(["git", "-C", str(run_v4.ROOT), "diff", "--name-only",
+            engine.git_head(clora_source), "HEAD", "--", "core", "baselines", "methods"], text=True)
+        if changed.splitlines() != ["baselines/v4_subspace.py"]:
+            raise ValueError("Unexpected changes in the SLoRA recovery")
     if args.clora_recovery:
         source = args.clora_recovery.resolve()
         if (source == run_v4.ROOT or not source.is_relative_to(base) or engine.git_dirty(source)
                 or engine.git_head(source) != read(main / "plan.json")["git_sha"]):
             raise ValueError("Expected original clean registered source")
-        changed = subprocess.check_output(["git", "-C", str(run_v4.ROOT), "diff", "--name-only",
+        changed = subprocess.check_output(["git", "-C", str(clora_source or run_v4.ROOT), "diff", "--name-only",
             engine.git_head(source), "HEAD", "--", "core", "baselines", "methods"], text=True)
         if set(changed.splitlines()) != {"core/models/base_model.py", "baselines/clora/method.py"}:
             raise ValueError("Unexpected training code changes")
@@ -186,7 +230,7 @@ def run(args, base, stage1, main):
         raise ValueError("Calibration report changed")
     approved = review_weight(review, args.selected_lambda, args.approve_calibration)
     run_v4.freeze(main / "lambda_decision.json", approved)
-    jobs = {g: register_group(main, g, streams, args.selected_lambda, source) for g in FOLLOWUP}
+    jobs = {g: register_group(main, g, streams, args.selected_lambda, source, clora_source) for g in FOLLOWUP}
     for group in FOLLOWUP:
         run_group(main, group, jobs[group], approved)
         report(stage1, main)
@@ -205,7 +249,10 @@ def parse_args(argv=None):
     parser.add_argument("--approve-calibration")
     parser.add_argument("--selected-lambda", type=float, choices=WEIGHTS)
     parser.add_argument("--clora-recovery", type=Path, metavar="ORIGINAL_CHECKOUT")
+    parser.add_argument("--slora-recovery", type=Path, metavar="CLORA_CHECKOUT")
     args = parser.parse_args(argv)
+    if args.slora_recovery and not args.clora_recovery:
+        parser.error("SLoRA recovery is based on the preceding CLoRA amendment")
     if args.clora_recovery and not args.followup:
         parser.error("CLoRA recovery requires the approved follow-up mode")
     if args.calibrate != bool(args.approve_summary):

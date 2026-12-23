@@ -49,3 +49,22 @@ class RecoveryTest(unittest.TestCase):
         self.status["clora_instrdialogpp_42"].update(status="completed", attempts=[dict(git_sha="original")])
         with self.assertRaises(ValueError):
             self.amend()
+
+    def test_slora_retains_completed_seed_and_original_clora_amendment(self):
+        from scripts.run_acl_main import slora_amendment
+        entries = self.entries + [dict(method_id="slora", stream="instrdialogpp", run_id=f"slora_{i}",
+                                       seed=i, git_sha="original") for i in (456, 789, 42)]
+        self.manifest.write_text(json.dumps(entries))
+        self.status.update(slora_456=dict(status="completed", attempts=[dict(git_sha="original")]),
+                           slora_789=dict(status="failed", attempts=[dict(oom=True, git_sha="original")]),
+                           slora_42=dict(status="planned", attempts=[]))
+        first = self.amend()
+        manifest = self.root / "manifest.clora.json"
+        second = slora_amendment(self.root, manifest, "original", "second")
+        self.assertEqual(read(manifest), first)
+        self.assertEqual(read(second)[:-2], first[:-2])
+        self.assertEqual([e["git_sha"] for e in read(second)[-2:]], ["second", "second"])
+        self.status["slora_789"]["attempts"].append(dict(git_sha="second"))
+        self.status["slora_789"]["status"] = "completed"
+        (self.root / "status.json").write_text(json.dumps(self.status))
+        self.assertEqual(second, slora_amendment(self.root, manifest, "original", "second"))

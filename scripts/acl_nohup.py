@@ -67,7 +67,7 @@ def progress(root, groups):
     return completed, live
 
 
-def supervise(root, checkout, *, original=None):
+def supervise(root, checkout, *, original=None, clora_source=None):
     plan = read(root / "plan.json")
     groups = {name: plan["groups"][name] for name in GROUPS}
     total = sum(groups.values())
@@ -79,6 +79,9 @@ def supervise(root, checkout, *, original=None):
     if original is not None:
         command.extend(["--clora-recovery", str(original)])
         expected = read(root / "baselines/clora_amendment.json")["retry_sha"]
+    if clora_source is not None:
+        command.extend(["--slora-recovery", str(clora_source)])
+        expected = read(root / "baselines/slora_amendment.json")["retry_sha"]
     log = root.parents[1] / "logs/acl_main_followup.log"
     last = None
     child = None
@@ -161,7 +164,10 @@ def main():
             return supervise(root, checkout)
         if len(sys.argv) == 3 and sys.argv[1] == "--clora-recovery":
             return supervise(root, checkout, original=Path(sys.argv[2]).resolve())
-        raise ValueError("Expected no arguments or --clora-recovery ORIGINAL_CHECKOUT")
+        if len(sys.argv) == 5 and sys.argv[1::2] == ["--clora-recovery", "--slora-recovery"]:
+            return supervise(root, checkout, original=Path(sys.argv[2]).resolve(),
+                             clora_source=Path(sys.argv[4]).resolve())
+        raise ValueError("Expected optional ordered recovery flags and original checkout paths")
 
 
 if __name__ == "__main__":

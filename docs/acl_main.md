@@ -103,3 +103,9 @@ InstrDialog++ 的首个 CLoRA 运行在任务 27（从 0 开始）生成长文�
 原注册文件保持不变。恢复操作根据真实 OOM 记录生成独立的 `baselines/manifest.clora.json` 与 `baselines/clora_amendment.json`。仅更新上述三个运行的执行提交，其他运行从原始提交启动。执行日志逐次写入实际代码版本、配置摘要和 `clora_compact_ce_batches`。耗时表按成功运行计，失败尝试消耗单独记录。
 
 需要恢复这次已登记的队列时，先在修复版本中调用 `scripts.run_acl_main.clora_amendment` 固定原清单摘要、补跑清单和执行版本。在修复版的干净签出中向已批准的 `--followup` 命令或 `scripts/acl_nohup.py` 追加 `--clora-recovery "$ORIGINAL_CHECKOUT"`。该参数指向原训练提交的干净签出。
+
+## SLoRA 长文本显存修复
+
+SLoRA 在 InstrDialog++ 的种子 789 于同一任务、同一损失位置显存不足。保留该流已完成的种子 456。剩余两个种子采用上述相同的 FP32 交叉熵计算，记录 `slora_compact_ce_batches`。除该计算的内存布局外，所有训练参数和更新步骤相同。报告时间与显存时应披露该流的三个种子包含两种交叉熵实现。
+
+`manifest.slora.json` 与 `slora_amendment.json` 保留上一版清单及变更范围。若恢复这批运行，在新签出中按顺序提供 `--clora-recovery "$ORIGINAL_CHECKOUT" --slora-recovery "$CLORA_CHECKOUT"`。两处路径分别指向已登记的原始和 CLoRA 修复签出。所有完成的尝试、原始配置、提交编号与失败记录均保留。
