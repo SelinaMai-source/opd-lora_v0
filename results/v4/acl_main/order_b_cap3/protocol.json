@@ -1,0 +1,93 @@
+{
+  "purpose": "Failure Analysis only; not part of the ACL Main tables",
+  "reference_git_sha": "main",
+  "code": "cap3",
+  "inputs": "9230d7f20fb5896c7749ac8f7b0299e5343a21a84469e6b8a08aaf80064cd7d2",
+  "reference_manifest": "c15d379800d4ab39dabc3cef55f145cd2b2f99dafcff3b73b5c4dd2ec40ee6df",
+  "step5_manifest": "ba5f7d3d6417c3c4edeb879f042e1ee6d1f5626c2ef42875cdb38c0235442aab",
+  "main_tables": "28cb8222eca248996d96355110cf1d4aca80b997851461302f10e2293d37cd60",
+  "controls": [
+    "sddr_replay",
+    "sddr_ce"
+  ],
+  "seeds": [
+    456,
+    789,
+    42
+  ],
+  "task_order_seed": 2027,
+  "max_per_source": 3,
+  "effective_cap_by_stage_idx": [
+    0,
+    11,
+    6,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "selector_tau": 0.1,
+  "epsilon": 0.25,
+  "lambda_opsd": 0.2,
+  "estimand": "Paired change with a replay cap at fixed tau. No temperature intervention.",
+  "replay_positions": 407,
+  "training_updates": 1059,
+  "cap_mode": "Keep first picks per source, reroute overflow only within the same stage",
+  "primary": "seen_avg_score",
+  "secondary": [
+    "historical_accuracy",
+    "learning_accuracy",
+    "bwt"
+  ],
+  "sampler_tests": {
+    "456": {
+      "original_draws_reproduced": 407,
+      "excess_draws_reallocated_with_reference_scores": 95,
+      "original_excess_stages_from_index_4": 27,
+      "first_cap_binding_stage_idx": 3
+    },
+    "789": {
+      "original_draws_reproduced": 407,
+      "excess_draws_reallocated_with_reference_scores": 87,
+      "original_excess_stages_from_index_4": 28,
+      "first_cap_binding_stage_idx": 3
+    },
+    "42": {
+      "original_draws_reproduced": 407,
+      "excess_draws_reallocated_with_reference_scores": 72,
+      "original_excess_stages_from_index_4": 25,
+      "first_cap_binding_stage_idx": 3
+    }
+  }
+}

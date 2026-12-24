@@ -1,0 +1,1501 @@
+{
+  "baselines": {
+    "registration": "18acc001528f46a6a78a5d48f9440c7b53856dfcca24f0b671e149d08950a0db",
+    "runs": {
+      "v4_baselines_sft_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "990c8ce24e0874e59cdbc629c357bb5675ba44d56efe0826dda945962e3c8e86",
+        "final_metrics_sha256": "1c8b0f5975385c33f1ba383d6225f7adfd71bf2f0555174b02fef53ceaf5e291",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.752
+          }
+        ]
+      },
+      "v4_baselines_sft_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "a3b99358bee2636874d96cc0efa27138f4a5b32becd68b72b679bc49e59e855f",
+        "final_metrics_sha256": "e7f8455df76c4e22b4cbb0c17170a25d100dd54fef90fe2162a6444feae4b524",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 18.393
+          }
+        ]
+      },
+      "v4_baselines_r_opsd_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "31d2db1c7f1329ce25e8ff927ebbfa0e99d5db03787e7bc55cc705203388bad6",
+        "final_metrics_sha256": "26d7f8b1a143596d5bbeb2591380ae7255b95b8d1ea1c06a81d949542a875b25",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 23.824
+          }
+        ]
+      },
+      "v4_baselines_r_opsd_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "677cb453ba410c32780e6a7cfa2df6f09eca1b429c90c65277edf122c9a73256",
+        "final_metrics_sha256": "10cea220d417292f135def8e078ade56d1645be1bfe550ef0d1da1422d3e3d60",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 50.342
+          }
+        ]
+      },
+      "v4_baselines_sdft_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "b404bab68f79adf87b08ae9e3219b3e59f019b73617cfc8304e10cbe0ccd075f",
+        "final_metrics_sha256": "4ba7a96dca9f38265196d05949983a5a84cd98e69cf612e1c44cd72f0a6a8059",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.227
+          }
+        ]
+      },
+      "v4_baselines_sdft_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "4fde6bfa5b79df3e077832476edf4e8ea15c69788817208eca06d66ac0411d7d",
+        "final_metrics_sha256": "9007f6fe817c723e0b491806bd8e502e1771b77f52291a88898eca5e194adc0f",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.936
+          }
+        ]
+      },
+      "v4_baselines_kpig_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "99493e2f5778e97241ce19d6cc89a9515acfd1955f1f2c49219ae42054e42eb7",
+        "final_metrics_sha256": "2c7432112b6e4582fedd5220159b58076a12b2158b204ec1d018b2954cb70de6",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 14.46
+          }
+        ]
+      },
+      "v4_baselines_kpig_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "f59a0c9399132f98f578ca53174d561cc563a2e61ec2811a475f718d393987bb",
+        "final_metrics_sha256": "6e3f6dac55519168c8fc9a190a086b272faff96e9a7dc1022de52552c1663133",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 32.014
+          }
+        ]
+      },
+      "v4_baselines_forever_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "e14679136a6f5a56e27559b84c178d921a09bb4881dbb49dd75aa48fe4874f86",
+        "final_metrics_sha256": "9a5e03740d2d110db2d55254f1e5b82828420924cad8147ad5c50203b4eb5eff",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.516
+          }
+        ]
+      },
+      "v4_baselines_forever_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "27677c8ddabe7d7d14d68e6957e7a981af553b6d1a49ee65fb40be989263c831",
+        "final_metrics_sha256": "8735e1e09145fd9565486025bbfb9790217b2a33c0ab16dd2c7977094b6085d1",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 18.085
+          }
+        ]
+      },
+      "v4_baselines_sers_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "60b0471958e97d1087ebbdeec44a25562c53099e05d27aa88cf3c6d631b94eac",
+        "final_metrics_sha256": "b225c8b1a3c61ca33f99834e2f37d3e974ffc12a8ed5d6276e1acfa1ef19d595",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 21.23
+          }
+        ]
+      },
+      "v4_baselines_sers_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "b750587b390442b47ba6a5465eb4a61c2e3d887e622ab458311e182fc84ae212",
+        "final_metrics_sha256": "0338f503f8faab9ad0548b5b67501e316fe84ee347485e453725c46fbcc40e15",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 40.777
+          }
+        ]
+      },
+      "v4_baselines_clora_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "6478ab7abc9d773b61016abc7bc8a5dd1641f007c5d79feb8310951fedf37894",
+        "final_metrics_sha256": "626103d9841fa3710d6d8fa4a8402a8ec133d53b6b74716418876303cf16de21",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.602
+          }
+        ]
+      },
+      "v4_baselines_clora_instrdialogpp_seed456": {
+        "git_sha": "compact-clora",
+        "config_sha256": "087060a1f5cff1856354abbd8ca4b6f3b3c7f977115b87e94072b4e0e8c03569",
+        "final_metrics_sha256": "d3cd03e6d0401fab4f8270d3ae3de8d91a3b99b0f213d871f380a5a30f731f1c",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": true,
+            "minutes": 8.919
+          },
+          {
+            "revision": "compact-clora",
+            "oom": false,
+            "minutes": 18.307
+          }
+        ]
+      },
+      "v4_baselines_slora_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "3476319bff37df77f03312bb7111fd4cb8ab0335db5f6e371a7c39b60d6a7083",
+        "final_metrics_sha256": "c602232170e732852ed0aff70c3b32c6e123dbaf6ad1daaa46aa45efa3fc0184",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.117
+          }
+        ]
+      },
+      "v4_baselines_slora_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "9865c76bd10a9e1f7e6d5260f8d6c092d40ec6b0c95421919e9eef845b8eb782",
+        "final_metrics_sha256": "f348786a9b7b1027f1b777aacc762ccd3605041e86ef233bb68c715bbc9d2672",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 18.122
+          }
+        ]
+      },
+      "v4_baselines_sft_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "fcf747ab456acf9bfa8d79c0664e273c53630ab91bab59005767d86a871e6d87",
+        "final_metrics_sha256": "25369967d4fd0eb10b60cb4fe85f4afb43801f9787ce375bf9d68a975e3b9056",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.249
+          }
+        ]
+      },
+      "v4_baselines_sft_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "43eecd0ff7789493df2b6722b0f442488ef35ba34a7b0444e33d04faf8a1a860",
+        "final_metrics_sha256": "c53f15af328ad639ce0ac5d449e1446434713c19a0247cce07005e6defce0dff",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.438
+          }
+        ]
+      },
+      "v4_baselines_r_opsd_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "97a3dc471f54f1ba7d7caed3a0bc07eda09e285d017bcb28fbe6521f4d4d864c",
+        "final_metrics_sha256": "6c4bf319d258b427794fa0febb985ca22ac18d7f6f41225686ab6b759ba83601",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 23.213
+          }
+        ]
+      },
+      "v4_baselines_r_opsd_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "dc9233695153952d7b6cd2f46e8f4baa649d2d66b5861a0750b3942727892989",
+        "final_metrics_sha256": "55b764c654097eb26bab1f9e06c85f272cab57873d4b5664263c45a33bd47869",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 49.343
+          }
+        ]
+      },
+      "v4_baselines_sdft_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "b590f0cb019bafa4bd45d01b6f43e6242a9141ac3770b5fa9337d93772cbb42b",
+        "final_metrics_sha256": "d98fe33c512aa809e7e49691221c7332067f814e4fa5bd6de85d9d32146a95d4",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.083
+          }
+        ]
+      },
+      "v4_baselines_sdft_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "18ed3cf1ca1be008458146952408b2314a3a038a1ec03840226629bf14024179",
+        "final_metrics_sha256": "98ae9ccdc936c9b86161a6ace75933113954e2ea5c6a7adb780bcf31453b3323",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 32.63
+          }
+        ]
+      },
+      "v4_baselines_kpig_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "508b70f44d2178426ce05d7ea70fe78642cd445848dad65095a7986916599b49",
+        "final_metrics_sha256": "d6e9e01d4c7f2fa26359bece066da8f306fc0f25840faf0d28b6599373e24d8a",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 14.627
+          }
+        ]
+      },
+      "v4_baselines_kpig_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "8932935fda9ca23c9ea9f0d44e28a3a32bc38cd5ec634a0f89874cc346bf9f66",
+        "final_metrics_sha256": "8f9835972611c18ca0178924f88997cb4ce9566a064f368352f0b7ebcbdb0ed5",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 31.888
+          }
+        ]
+      },
+      "v4_baselines_forever_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "2b5c821324d3073c0580fdb7769c1a595ab4eb708c818875306462a6c9fd979d",
+        "final_metrics_sha256": "186bc2e95b286f4baf8ad5ff9a0223ae44b201d796f0ae1942834b2138ed29bb",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.447
+          }
+        ]
+      },
+      "v4_baselines_forever_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "6171a81e5818395cb6238288df8e678ec55c2b481a536fe5863d605d382c0df5",
+        "final_metrics_sha256": "27e3a18d80913ca43d68d532f441e92a9ad824bcab40240fa0b2703028db3227",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.924
+          }
+        ]
+      },
+      "v4_baselines_sers_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "0ae299c3523328f880abfda72a4de5737397bf4cfde267492ede1788e97a6b61",
+        "final_metrics_sha256": "3514406fea02b6a5533490d81c4bf6afd1e13c1fb569809cf24f36aaa1c10a3b",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 21.21
+          }
+        ]
+      },
+      "v4_baselines_sers_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "918b7a2690f01462bf91b5349f1eae915036ca7b3196c63e69ca5a2e6bd3ce4a",
+        "final_metrics_sha256": "ccf2706553451213478a9f9765ec4545da3c177cd08117257d366c28eb55387b",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 42.607
+          }
+        ]
+      },
+      "v4_baselines_clora_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "54ae69e0060c996b66e727ec92d9dfb6fac88b20cff0bbefac990f1a82baec07",
+        "final_metrics_sha256": "7d92d709a2bd6847fbaacf4e59f66bf0799ab15ffbc0f240e991781c1ff7b300",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.685
+          }
+        ]
+      },
+      "v4_baselines_clora_instrdialogpp_seed789": {
+        "git_sha": "compact-clora",
+        "config_sha256": "623924031235107f43fe914ecbd4fb45ee2a2360c52c6bd11e2945b2fad9bead",
+        "final_metrics_sha256": "49b52c1657153256f155249ff68c462c56dda80b208b15fb894422d4b5dfba41",
+        "attempts": [
+          {
+            "revision": "compact-clora",
+            "oom": false,
+            "minutes": 18.167
+          }
+        ]
+      },
+      "v4_baselines_slora_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "67017c9e3aa60b383cb9ec944d855d93299f00eb52c967c00f13bc62004cad16",
+        "final_metrics_sha256": "5de91c74a42bee2b86ffaeddb938e2e5ba56d9443758214bf3ee7d5d0daabe16",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.204
+          }
+        ]
+      },
+      "v4_baselines_slora_instrdialogpp_seed789": {
+        "git_sha": "compact-slora",
+        "config_sha256": "739cf01f2cc4253eb2cfed36819409e870009c524f49cc3bcecbf8e6e393d851",
+        "final_metrics_sha256": "67e2f1a6d610b99084b46dd33d1559226b7ca125a793ddf7166446fca05ff078",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": true,
+            "minutes": 8.676
+          },
+          {
+            "revision": "compact-slora",
+            "oom": false,
+            "minutes": 18.679
+          }
+        ]
+      },
+      "v4_baselines_sft_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "b9229f75dd2f17230077ab7baf5fd6a7458adf6b8d11814472c4294c080c0c7d",
+        "final_metrics_sha256": "6bb9a2858249a3aafd50891bccf8025f5bff21dbe46ddc60ecfe9566b0e3775d",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.235
+          }
+        ]
+      },
+      "v4_baselines_sft_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "96084aedb4d167267905e38838b2581ea6c38216eb07016b93ac7376fd03dbe5",
+        "final_metrics_sha256": "8147fb106955ad329f2dd00b1ba130d189f41eed8d390dfda2dedd5f3c61393f",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.906
+          }
+        ]
+      },
+      "v4_baselines_r_opsd_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "9a53fc863b6ed4657c133e207ac505bcb1435860781e922c2ecef30afbb582e7",
+        "final_metrics_sha256": "e6e2004e6ff8758d542100bc33b872969454ccacd7c99f0dc39caeaf45e71cd7",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 23.618
+          }
+        ]
+      },
+      "v4_baselines_r_opsd_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "cfaf43bccec583595cfceb0183ef1e6e509b94505836349852e9fe7ff7fd03ab",
+        "final_metrics_sha256": "4ee76e66edf6344e0d0b8e860d170b2de85fcdc892e30f28770a0f0e7cfcd9c3",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 50.324
+          }
+        ]
+      },
+      "v4_baselines_sdft_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "2b796f775ba24799415d0915bd3746c8a1d8e2663d26090845bfebc1aab9fff9",
+        "final_metrics_sha256": "bc17e67fae63e2ea7736160149bd88f636870bba1c91e2c592d345385806c02f",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.444
+          }
+        ]
+      },
+      "v4_baselines_sdft_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "ac3ee1b51547aeaaf4bfab9ad6ddab37cf5ba3f6b4ae178c623617777e54e9e9",
+        "final_metrics_sha256": "f116412730bbe2bdf771f231c21a6497d51c1b428ee7ea11fb6e2f38e08472de",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 31.424
+          }
+        ]
+      },
+      "v4_baselines_kpig_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "64d4c41ae1cb97c2e3469afdccd6e637fc5a66498484f693e871857d8def59a1",
+        "final_metrics_sha256": "44ad8e7afc78d4b46d9eea79d4f9428963efea48f7d8d5efcac410825564ce7b",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 14.867
+          }
+        ]
+      },
+      "v4_baselines_kpig_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "1f2e723cd6cf8bfe37e1a345a0f9ae7e502da1b425986751a6a56381968717c1",
+        "final_metrics_sha256": "742d93491a6f4260b7718cc68f37563348c63beb85185cd2d7f2cf1eb522fc2c",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 33.249
+          }
+        ]
+      },
+      "v4_baselines_forever_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "da62e5061267a47ef6c9d9f912e1a8a50c689304c2cc3b0d0cd81a6a6776a5dc",
+        "final_metrics_sha256": "dd33bc3bf6d882da17646f8a5d53f4e643f3aa96783fb45c7c3e379428ddebab",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.499
+          }
+        ]
+      },
+      "v4_baselines_forever_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "153da342089dbdda179cc7b75a7e929d07ee3022ea7b87a3db2b623121d43ec5",
+        "final_metrics_sha256": "a6473a5b1973a89f95dcd3f412cc43fe08bd4608fd9b2d48a7b062a3d724ef09",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 18.184
+          }
+        ]
+      },
+      "v4_baselines_sers_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "adceb48767c44770ba544f248a50874cbc63d9c9d5bf3470c96d42102e0e1932",
+        "final_metrics_sha256": "7ced0ea397fd72bbdf398b70b6064dd77a2444efff68d4c537d2b1964a7471ea",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 21.819
+          }
+        ]
+      },
+      "v4_baselines_sers_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "0c434bb9d3fd01f7cf48932f8c15ee92ebda7e8f180a4089c52839533aca8a77",
+        "final_metrics_sha256": "810bccb304c1f5aa9cfbde19af8140d226eb73b530655a217dd5d4b16af467f0",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 44.015
+          }
+        ]
+      },
+      "v4_baselines_clora_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "68d970d24239f9ec272cde386677d7b30c3d9b2fd067d4beb37b116d38927d5a",
+        "final_metrics_sha256": "d1a6da87cff7aa53d8e0a6865ec3f67e2c87d96a67bab440e3d4fc5a46847d71",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.782
+          }
+        ]
+      },
+      "v4_baselines_clora_instrdialogpp_seed42": {
+        "git_sha": "compact-clora",
+        "config_sha256": "149c60717ea930a027568bc1e6e2ed7c8a99946f99c02755aeaef012613ba5be",
+        "final_metrics_sha256": "efbf170bd935e5bb78dc10f864d45b9faefcb8d36a4fb7ce27f00dbd57c79df1",
+        "attempts": [
+          {
+            "revision": "compact-clora",
+            "oom": false,
+            "minutes": 18.839
+          }
+        ]
+      },
+      "v4_baselines_slora_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "b0b8625d74c01c13426687803359d154385fde914ed81c90ca57fffffe3b927a",
+        "final_metrics_sha256": "1167f9c8b112ea4f346bea0a1122e14f6615a7e03ad928c9a2de97987ef937cf",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.314
+          }
+        ]
+      },
+      "v4_baselines_slora_instrdialogpp_seed42": {
+        "git_sha": "compact-slora",
+        "config_sha256": "a629e42d592772216e6034bcc58c44bbae33202359a3344e9ca285c49cd60fb3",
+        "final_metrics_sha256": "1fea291441e229bd63ca373abb3c910ec69a8b5c0825e91d3a5bec0d4ce7f709",
+        "attempts": [
+          {
+            "revision": "compact-slora",
+            "oom": false,
+            "minutes": 18.375
+          }
+        ]
+      }
+    }
+  },
+  "extra_seeds": {
+    "registration": "6434712ffebc7ae69804bf0432556c325d8ef805ca35ec29af8058f487d06587",
+    "runs": {
+      "v4_extra_seeds_r_ce_instrdialog_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "3a6fc50e6efc06500d5d294be96d169ce0c9148ec7d6515e80f14d788b1cf427",
+        "final_metrics_sha256": "4b1e25e649fb85de16469bc16a708f9057890c7871555b0e04190cdce944e0ea",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.481
+          }
+        ]
+      },
+      "v4_extra_seeds_r_ce_instrdialogpp_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "03555e865d0bf5ae245d1138c8f86b8472d3b6b7ff002221aa6b60a3f2ac34ed",
+        "final_metrics_sha256": "e2757eaa814014a56ed55a73f6465bf18455866305430d7bd59e42be3324fced",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 29.165
+          }
+        ]
+      },
+      "v4_extra_seeds_u_ce_instrdialog_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "80220eed36969094386d71e7c1245816b78f7f5376b0060048e9396bbd53bdd6",
+        "final_metrics_sha256": "49d080fae0c62371dbc1e881114856758c457900221643646779cea632ce5679",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.633
+          }
+        ]
+      },
+      "v4_extra_seeds_u_ce_instrdialogpp_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "27bb5604959395df289ae417f81eaa0ab5da2cd260fae65a38eb883705434255",
+        "final_metrics_sha256": "a25e3c2171ddf981dfe5d2c9be1bc4f43e5f667e5bab9e4c8c52ef6f6766afba",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.39
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_ce_instrdialog_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "ecbe9e38d82150413d4f67582bdebe9a347374f5401de7dd1beaa2e22d0c33b7",
+        "final_metrics_sha256": "59316badcc9a1b9ee021df1dd40b6d53cd7e451d54f3f60729441b125d7e6c70",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.599
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_ce_instrdialogpp_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "f37fac127dae545ba932f58192fa841734df5d863dd92157579e7dd8bcd4c1bf",
+        "final_metrics_sha256": "48f6c806be6cd1da418aa5fb17426472025cc572adab85c5db55843db0869342",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 29.117
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_vanilla_instrdialog_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "cd099df0cf03f648f5e3f8e4731a47af69354f46b707d2cc5f38582bdc9523bd",
+        "final_metrics_sha256": "97a233dc79bf728307fd0e6d02f3c300b417844b1405cc5d5fa2e87797ed164b",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 23.688
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_vanilla_instrdialogpp_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "49e69f863bc2f75543bef8ae7aaa1c1d71706b562ff726781b892d3db21c0849",
+        "final_metrics_sha256": "e471e9c14425a4ed21e4844fcb8ee82124f6fb668cdd35ac6a35556105a63fc6",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 50.263
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_replay_instrdialog_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "391ff99cc919f271d37291801dc1d6a774cb8225b9680f3f81bc1362b9660a22",
+        "final_metrics_sha256": "ada83054cef8482220033d6262fbde0c36d996e6a2b56b413decbe3248d04e06",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 13.138
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_replay_instrdialogpp_seed2024": {
+        "git_sha": "main",
+        "config_sha256": "f9299505359f884a0cc58618968c0381184f9a99e74763da2dcfc825e86b81c3",
+        "final_metrics_sha256": "2a13151569a1b100a23b2a67fd8cb47c06b745fb075eb665e491637017ac9118",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.846
+          }
+        ]
+      },
+      "v4_extra_seeds_r_ce_instrdialog_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "f5c5b39cbe13142648e47bd23559cc5f88708e9a38ced53ed018a5854f537965",
+        "final_metrics_sha256": "19564962bfe2fd7f14962337fb19e76704d309b84b67f38e0a11ee43af516729",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.974
+          }
+        ]
+      },
+      "v4_extra_seeds_r_ce_instrdialogpp_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "1cff7ec098f2f4122a666e6ee6860a2f1c034515b1462549385cd450328ba4ef",
+        "final_metrics_sha256": "afa18cac23b465b4fc0c797743fa332ccde3e7ffbd2d831fedafaec89a12085d",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.695
+          }
+        ]
+      },
+      "v4_extra_seeds_u_ce_instrdialog_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "05e0ca8dbde5c60c202f6ef018cd7d13f81c685bbe30b6f758eee863807a5670",
+        "final_metrics_sha256": "0245606abd63274b62695bf5240aebdae6ce97f1fac9349876718f1cbac2345e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 12.05
+          }
+        ]
+      },
+      "v4_extra_seeds_u_ce_instrdialogpp_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "bb2409ad6b190e18aaaf70cb4da44522a9bfb6ec3be64156fda14d36551aae3d",
+        "final_metrics_sha256": "ada41de758ddd69de7956c682325f84321eb59673df0799764a010ceae48f614",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.287
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_ce_instrdialog_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "c208802885bbe84208196ec18fdc44fcf9bb802efc803d83cd273cf674593674",
+        "final_metrics_sha256": "84a2ef35455522caab9ff1a42185058468e7523f611fc616ca91b17aad28df45",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.946
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_ce_instrdialogpp_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "8ed21fe256432bd5ae18b750e68cea6d1bd66f6bdd851e9a51dc3cb5ea59f4e7",
+        "final_metrics_sha256": "baf8fb0ab4539adc08eeca30170333302d24c1b916fffe69afba2919a895f619",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.341
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_vanilla_instrdialog_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "b6586144e796cd54414fef496f2ae77a202b4caa33a24e5f4b6b6d7fc7ac02ea",
+        "final_metrics_sha256": "5d2cf70b6a8a94a591713dd2ee92a52ebcca484762451a14cd84168eb5922a56",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 23.362
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_vanilla_instrdialogpp_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "11b8c0bd70a141a28bd78ab709bc2d7860a8d038aef5f2f8e61d56fc22055288",
+        "final_metrics_sha256": "e06378e2632152e1a17b2fc5d9549737237868bd1494ed7f8ae972527442c6fa",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 48.876
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_replay_instrdialog_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "fede57c10912676c836c6b6e1446751031f34c8d94a37446b784305ebb6d2dc8",
+        "final_metrics_sha256": "2620ef0b589cb147c7fb87292e087bd129c96d6598cf8a2132b927bedc6d6bb1",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 12.9
+          }
+        ]
+      },
+      "v4_extra_seeds_sddr_replay_instrdialogpp_seed2025": {
+        "git_sha": "main",
+        "config_sha256": "54094a9801da3846e94ef29dcb55787e1d30530b81cb48f5f6c58898e8db9fd5",
+        "final_metrics_sha256": "11da5f1b71033aeab281bc2eb95410d29c27ae077dc0928acd0ee6689b5fa1c1",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.356
+          }
+        ]
+      }
+    }
+  },
+  "qwen": {
+    "registration": "891433f99bc891fd50f8df11823ca2e8b6c6a1c0552819ce8f569211a9d4ee6d",
+    "runs": {
+      "v4_qwen_r_ce_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "c1beea0e3c454b7b0715dd93b13c46b88248680cbd73979225dd46d4df007341",
+        "final_metrics_sha256": "af7883c9266e432583d1bdc38cbed5d78cc4680eb0ee4ba2ee8e161643ea9403",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.506
+          }
+        ]
+      },
+      "v4_qwen_r_ce_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "80e8b3380b137910d6761607be84da722cad3100d39a313a1d67a1ccff53d320",
+        "final_metrics_sha256": "e0d925089a4568913c2a2ffc16189a213e4d6ea74c96f833771da77d9c1e8001",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 27.41
+          }
+        ]
+      },
+      "v4_qwen_sddr_ce_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "0f0d0e699eb23f93063d600deae1a1d856dc2554d2349d36395401c1fe1ac1e3",
+        "final_metrics_sha256": "a19278e115f6ace8ec216cde46c2e9ddc274e2db28fdc884955a830b9361ffc2",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.361
+          }
+        ]
+      },
+      "v4_qwen_sddr_ce_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "018cd4e4c9462237b8d99467798004f8bcefb401e9acfcac374afbc175e1c240",
+        "final_metrics_sha256": "5a4c23b84c02eefd3509bb4ff1292b59860997f0c8b1dd8a4dc7c5517a9d637e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 26.533
+          }
+        ]
+      },
+      "v4_qwen_forever_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "0fd7c6a3d4cd645f5e2f0891927b61366b76e7ec560f743de89b5b8f737a129e",
+        "final_metrics_sha256": "9c9c4ee6e5fce28a8a856331ea53699ccbd050c30bdf850f1f17f5d5a9586dda",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.243
+          }
+        ]
+      },
+      "v4_qwen_forever_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "e16d07d0497b5def62ebba63e78ccd0d9f910bf8e9ff2f5f39ac68f0eab62589",
+        "final_metrics_sha256": "c67906de9f6f33f51a0b884185c12d4f3b7de1f701e3749888ddd6791f7d8c7e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.202
+          }
+        ]
+      },
+      "v4_qwen_sddr_replay_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "493ecfa3bc9d6aff23f9a1f4fb2b53708eaf33b0deadb8e02d545aed8294ba8b",
+        "final_metrics_sha256": "ddb5be5dfa6099fc96a317796170e9d29af9734514c8d7d16f53032522661100",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 12.761
+          }
+        ]
+      },
+      "v4_qwen_sddr_replay_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "101bd00a922cca2c09594ce90193826a5ceb4b2a99b7a75eab102c94536304d1",
+        "final_metrics_sha256": "3efcd30c3b0727227180f4997e48321ccd6364a1527ef05bdfe9fd1559c7b4f6",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 29.085
+          }
+        ]
+      },
+      "v4_qwen_r_ce_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "7757f52085af1e7b6c3e2b8ae14f08a77503f5d3c8026e283e953c033cdada5d",
+        "final_metrics_sha256": "7a8f20f52ca191620d312f709e06a46583aac348ca0de07297e850529b5a0379",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.0
+          }
+        ]
+      },
+      "v4_qwen_r_ce_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "379adca5f1f1ace57ddb6c0eda0d2a90310d4b8689a699339da71bbdb009c334",
+        "final_metrics_sha256": "05f4d1f51f9b75abeeff8b063d88757542f6c5b619ce7ea1da07a650f720e323",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 26.389
+          }
+        ]
+      },
+      "v4_qwen_sddr_ce_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "0f3cb31da0686307ba45e2995e1b3ad04965b522d0458a913e82cd0f2ee8fea1",
+        "final_metrics_sha256": "71d9742d993b4c3ad5dabb9202f1378d5aa555c5ed3cf72dc590de7d84a06503",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.382
+          }
+        ]
+      },
+      "v4_qwen_sddr_ce_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "b7116ef159ce7229d6569a56a20a23f46209be35fa4a022a153957c257552c64",
+        "final_metrics_sha256": "5bc98109083586292516061feb30cd21217e9bef851ae0964069a5bc95f23c2d",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 25.85
+          }
+        ]
+      },
+      "v4_qwen_forever_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "1aee9df1419a4e41a478a48fbcd723d6a13534c9e7dda9797ff7ba4cc20c03e9",
+        "final_metrics_sha256": "0c58d65986623ffc0322d7773248dc5a24417b0883466515457e024e22f7416d",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.344
+          }
+        ]
+      },
+      "v4_qwen_forever_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "50c7ff4202d353f8382c8e1e75c6568f0f17e6e45157d7ac8eb5ed1f71e56a61",
+        "final_metrics_sha256": "be7c23a425ddb611d21bf7dbe6a718e587082770a460e65dd4ff20b48a7d0002",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.24
+          }
+        ]
+      },
+      "v4_qwen_sddr_replay_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "447d52c27aedc854d68ec6c3334e21154d939a67bc64d0b36b8d8f5cc01cbcca",
+        "final_metrics_sha256": "5261668c04bcea7b63791d98f7fea95a18ec79183bbb543e1902b47378b9bd59",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 12.262
+          }
+        ]
+      },
+      "v4_qwen_sddr_replay_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "9729817545556a77bb940c60eab0799b373c9745f59f6be8bec89e727cbbda5f",
+        "final_metrics_sha256": "6e21b39d406903035daecbef567e7760ddf20ae821030b291e9550b327cd848c",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.328
+          }
+        ]
+      },
+      "v4_qwen_r_ce_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "fb625b8ccb2e766c8fdcf02d27851feabb207766ff4dfa0da2ff87099dd061bc",
+        "final_metrics_sha256": "1a10155e7c0dbfc2fa36b64edea16c915b7e02d1b4515a1bd4b4a0ad4e85726e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.114
+          }
+        ]
+      },
+      "v4_qwen_r_ce_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "4c86d7d6b053aaef8a0b30fc9cdd50833a7a2fd5db0ea9a3c32c1e5b5a374979",
+        "final_metrics_sha256": "dd4211f322ca6d95819f0894f78b5d25472f3154d39c5d1da583ca63414451c6",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 26.132
+          }
+        ]
+      },
+      "v4_qwen_sddr_ce_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "0c95ef5fff67dbcac0713e15cb208dc9141bb4ab310f8b2be90436f32c525632",
+        "final_metrics_sha256": "2c16f9b0788389ad1d641d1969945f148ced2c649ea3a31c807f9f8a3aa7659f",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 10.927
+          }
+        ]
+      },
+      "v4_qwen_sddr_ce_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "195bbf1de87070f55458501a093bb72f9ea3e2c09f6be1a8dd2d8f0e6def127d",
+        "final_metrics_sha256": "52058ce3cd361507c87b02c4e3282c3876b51315c3dee7a889e682945ef88e28",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 26.037
+          }
+        ]
+      },
+      "v4_qwen_forever_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "57684603edbc4a305b7b24e9342b732603fdf7d873460856bffd47a1572744f1",
+        "final_metrics_sha256": "d489bf94bdb339ec6933459e04e22753a5778d7a91af08cd9d493d7caf68a7bc",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.046
+          }
+        ]
+      },
+      "v4_qwen_forever_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "80fcf5ecf81a7464b73ab4d76355525365fbcf33a7cc939dc623c2ab83eb4aac",
+        "final_metrics_sha256": "8e96e43db9051ac366e28cee2516e1bb2910922ec9331db47e03ec242a2db35c",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 15.526
+          }
+        ]
+      },
+      "v4_qwen_sddr_replay_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "30ebb7f1998801ce789f711cde41398747df468944dd80afd6cf3124aa03cb8f",
+        "final_metrics_sha256": "159c9573d0a682a08eebcebe071ce9f632d18bc197cbf05e9d0d33f3777cd129",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.716
+          }
+        ]
+      },
+      "v4_qwen_sddr_replay_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "c2a0870b893f7ce1bc50d3326f668a94f6144e337628b2b1df6daa9237d83b31",
+        "final_metrics_sha256": "2e5ceda15093dfd65ed6c9efbd4ea04730d81cf6a3b476988039b728282af963",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 27.139
+          }
+        ]
+      }
+    }
+  },
+  "shuffled": {
+    "registration": "c15d379800d4ab39dabc3cef55f145cd2b2f99dafcff3b73b5c4dd2ec40ee6df",
+    "runs": {
+      "v4_shuffled_r_ce_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "34491df4609f1e5e171b02b517659aa4fa1093282a68f2adb0ae85c3caf1f987",
+        "final_metrics_sha256": "4fb11bfca58d4d70b54e1260a9f68e8efdfb222d3b1de0a664a944479a840ea0",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.686
+          }
+        ]
+      },
+      "v4_shuffled_r_ce_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "d385e4a68919fa2026c543e082afbdf93fc9ec49fe8c0814339fd20da013e8d6",
+        "final_metrics_sha256": "a5860b3e5e957e338db731f629e83965b1e4e590458997e67a7ddabe1a6370cd",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 29.539
+          }
+        ]
+      },
+      "v4_shuffled_sddr_ce_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "ca2ab7c94bdc9babb2b90feeff74f4eef4507cd81fc69a17ba98ffe3041dd175",
+        "final_metrics_sha256": "52c2736d7753e7a59d2f320297211aae2b0129bf02e4876736997d6dcb95dc8e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.744
+          }
+        ]
+      },
+      "v4_shuffled_sddr_ce_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "ca6455ab1c9e6af3c884f38403a40025abb3401f6c03d0d4b22782e726518122",
+        "final_metrics_sha256": "3f9f01682904dcfcdc2c449e4d82e32fe5d20269e9540c759554ad43d800840f",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.973
+          }
+        ]
+      },
+      "v4_shuffled_forever_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "e236931d080748f566a9e219b68009bd2e54efbd264c7caeda088e11ed959f04",
+        "final_metrics_sha256": "e079f2199566f8faceba0f9ff04350ebab95ddbcfa499005fa038799f36c391d",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.566
+          }
+        ]
+      },
+      "v4_shuffled_forever_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "f1b3f04330acb88ed112d2fbbfd823a511ab20b07fe93ff16fe1d86d2b63b93b",
+        "final_metrics_sha256": "4d9d0906d9ee09a1ffd171690f2201d5167090d6a94041e25bb12c8f904007e2",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.84
+          }
+        ]
+      },
+      "v4_shuffled_sddr_replay_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "6475318b8fa1259082e23d79d146df2ee92b1069a5c0e9675323586458b7a288",
+        "final_metrics_sha256": "0a3be229704425b60bdcdcbd33321ea2a1540e722143fed536476d98ff7fe68c",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 12.399
+          }
+        ]
+      },
+      "v4_shuffled_sddr_replay_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "657d561149e50a1900ebc65d06458f5bbfecfd00595a342562f6b5974aee4ebe",
+        "final_metrics_sha256": "0ba685e48b2337d9d54ef5693397898373bda62d4c0c51081717a717a4b9735e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.899
+          }
+        ]
+      },
+      "v4_shuffled_r_ce_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "ac965fdb536960d4a08e0c5aea1c632c97643d5209bab1ef90c4e926ec6abdbd",
+        "final_metrics_sha256": "a1b45d8e9ae382b9b1a8a1ee4cc03ceb6b237c68ce9b518fa20bc2dd2aa858a3",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.523
+          }
+        ]
+      },
+      "v4_shuffled_r_ce_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "69260197d4df4d3a90574cde9a4df6853b4f37f826573dc146c5a829e877199e",
+        "final_metrics_sha256": "dd5ac3b6699022caeb4b662bcb7f652a609055c2977478cf225c63ade8795e09",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 29.165
+          }
+        ]
+      },
+      "v4_shuffled_sddr_ce_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "6573f5ee00b847ba62820992a4667731644f40b05601f78de9e7cac349d7f04e",
+        "final_metrics_sha256": "2458b5bd3c579a98fcd8a738601352e1621e4f32aa5398c69b8366290ca3c5c3",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.279
+          }
+        ]
+      },
+      "v4_shuffled_sddr_ce_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "28d28c3d74b8f19db3075032a92fed5908d9a55f3efc5e06e04c8ad696c5c4b2",
+        "final_metrics_sha256": "3f7f519acb83269f741cfafb18cb1be9ea27a09208c527a5e2d061aab2804dee",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.819
+          }
+        ]
+      },
+      "v4_shuffled_forever_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "5cc3a502760cfeafacb5696fedddbbbf591fe489683c99937a555ee456cdc4ee",
+        "final_metrics_sha256": "8f2d78fa54c7043decfcfdfdf14a680a0b22b5b279af96819f034e46cd019bfc",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.672
+          }
+        ]
+      },
+      "v4_shuffled_forever_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "cb2ec3abf0d4ef2ddb06ae9df3be17c5da3e2281261d1b09e9c4c3d43e89f0ab",
+        "final_metrics_sha256": "48a164eb634b8f97218b5d5910f167f0df69516fba1f08fe7fce00d2217648da",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.515
+          }
+        ]
+      },
+      "v4_shuffled_sddr_replay_instrdialog_seed789": {
+        "git_sha": "main",
+        "config_sha256": "5d3b1b28579cebe749166fe4d2f64d9a75cb03e013e0afea1b2d5e5009fbb1d5",
+        "final_metrics_sha256": "1168d9dc9e04168baf00e5eeaa39f4f203809365be9209dece94a4cf042cfb4c",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.895
+          }
+        ]
+      },
+      "v4_shuffled_sddr_replay_instrdialogpp_seed789": {
+        "git_sha": "main",
+        "config_sha256": "124cf7a61159dca16c5a65e3ae0059e76035423542b17f38dec8b4418df51695",
+        "final_metrics_sha256": "8a81f8953feb87d25eccc2da2e9a60a314feca810284baa35a04fdf97c6190c4",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.129
+          }
+        ]
+      },
+      "v4_shuffled_r_ce_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "6da409d7751685c2f6beee1d4849f66448d4c022e7a47ae6eae28f62c5a15139",
+        "final_metrics_sha256": "614266c2d15c9d829bccc42f5b7f23d934733388b8743205a71d9e40e2c98cd6",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.353
+          }
+        ]
+      },
+      "v4_shuffled_r_ce_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "b7f76fc9158d4ccc1ae80b1f743aafaef0b1d2504b43c69b378fb4b6646e08bb",
+        "final_metrics_sha256": "4db1725ac1b7caf64d54981f5ff5558507294b8d8f90a3f5f6ba36649f6029b5",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.283
+          }
+        ]
+      },
+      "v4_shuffled_sddr_ce_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "23aab181324bc472e49500f3d3c5c6ba25a6b8e13d5bf15af560ecf3b8004329",
+        "final_metrics_sha256": "5dd68a9c60a9509db2132cf09d22d1dfdeb5eb34a330f9f7ee4730d13c309982",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 10.944
+          }
+        ]
+      },
+      "v4_shuffled_sddr_ce_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "d8a442b8fed3966a9fe2de165243b1556aba90a6c9c906a821b156d24fa0271d",
+        "final_metrics_sha256": "11b7862a1b3f43dec4069a5af38ee7fa4e293c47e657635c800433aaac748006",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 28.459
+          }
+        ]
+      },
+      "v4_shuffled_forever_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "3cc37a9de395630b0f59a4274a1678a2d7158c1f7be66befa311b41212a2be1b",
+        "final_metrics_sha256": "b9b24ec3c3a29cb3bf9bad9845a54c772a61afac2048ad7e2219198fc3816c28",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 8.249
+          }
+        ]
+      },
+      "v4_shuffled_forever_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "ca4b0203291d7505590b6adb10c9bc36ae5b1fb4c1c7d8a8fc77ea2442f1280d",
+        "final_metrics_sha256": "a3068a686c4c2ecf3452bc0b7ccec85d020639bdd7c1c534df2fcd277c48527e",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 17.32
+          }
+        ]
+      },
+      "v4_shuffled_sddr_replay_instrdialog_seed42": {
+        "git_sha": "main",
+        "config_sha256": "8e1a17ef074c6d4ffca8de89abec76a97e247d9fd1bea2b320c661ad415dff3b",
+        "final_metrics_sha256": "78ac402060edc7a0b82d209bff05cab189480230777d5388da4bd384516ec93b",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 11.977
+          }
+        ]
+      },
+      "v4_shuffled_sddr_replay_instrdialogpp_seed42": {
+        "git_sha": "main",
+        "config_sha256": "39e39b08d66f24814a322baeed6300d1c507d93dc42bd64f77e540efc936f5ff",
+        "final_metrics_sha256": "f67c26e44256d62e4b4283fa84cf505b66a9907ab30e663ae9c2f0a9590677e2",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 33.828
+          }
+        ]
+      }
+    }
+  },
+  "diagnostics": {
+    "registration": "ba5f7d3d6417c3c4edeb879f042e1ee6d1f5626c2ef42875cdb38c0235442aab",
+    "runs": {
+      "v4_diagnostics_r_opsd_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "c488047f1e7167eae112515755e05a134d0abcefb4d03890b8066c6e5f86305e",
+        "final_metrics_sha256": "14a0c06f0e1602097b7a17883b2351e09ae97b9be0e9b116c629278b8a5ddc11",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 23.227
+          }
+        ]
+      },
+      "v4_diagnostics_r_opsd_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "c4488f978805f3b6f9f8b5d869486be3aefb372c4883c83d6938a8a37164f5c9",
+        "final_metrics_sha256": "997dcdcf21207b9cb6e48d09bb5abf40933ff76e54400bedf9ff61bb55854722",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 50.388
+          }
+        ]
+      },
+      "v4_diagnostics_sddr_vanilla_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "6889265d71028f99d10295f1d540f83e3d48fe8a8c7fb69f715bea4778003202",
+        "final_metrics_sha256": "038f8e0f356394f762963aeb03a32a1102aeefc00ba536f0e98292c47837df32",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 22.701
+          }
+        ]
+      },
+      "v4_diagnostics_sddr_vanilla_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "b9a5933227e4c2784cb4617f020d21ef3d2a4c978520eee32b2c8bba5f5a6701",
+        "final_metrics_sha256": "b2b398679dac7094abac36b3b318d3a3a45a5802341ed4ab88372e741a50e42b",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 48.431
+          }
+        ]
+      },
+      "v4_diagnostics_sddr_replay_instrdialog_seed456": {
+        "git_sha": "main",
+        "config_sha256": "2d3f954e02924a4346d19b9726921c70b01362d379e6f7b148651b38a4c61225",
+        "final_metrics_sha256": "393760a024ba4da0b1f6e58fb7a06df05875515aa99777588a67bf880996d0d9",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 12.761
+          }
+        ]
+      },
+      "v4_diagnostics_sddr_replay_instrdialogpp_seed456": {
+        "git_sha": "main",
+        "config_sha256": "ad114094bba92619264c9a1b16d195e92268b42df47948bba9922394f32d9055",
+        "final_metrics_sha256": "51fc18a8b416a4d820a370c66ef20b0136d41783db00c3d241fb11bbc1c3e339",
+        "attempts": [
+          {
+            "revision": "main",
+            "oom": false,
+            "minutes": 30.193
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+Method & Acc & Hist & Learn & BWT & Time (s) & Rollouts \\
+\hline
+\multicolumn{7}{l}{\textbf{InstrDialog}} \\
+\hline
+\texttt{r\_ce} & $0.3709\pm0.0318$ & $0.3863\pm0.0333$ & $0.4116\pm0.0084$ & $-0.0430\pm0.0283$ & $402.6\pm4.4$ & $0.0\pm0.0$ \\
+\texttt{sddr\_ce} & $0.3677\pm0.0078$ & $0.3833\pm0.0087$ & $0.4060\pm0.0132$ & $-0.0404\pm0.0147$ & $396.5\pm3.2$ & $0.0\pm0.0$ \\
+\texttt{forever} & $0.3274\pm0.0222$ & $0.3415\pm0.0236$ & $0.3863\pm0.0243$ & $-0.0622\pm0.0212$ & $231.1\pm4.0$ & $0.0\pm0.0$ \\
+\texttt{sddr\_replay} & $0.3835\pm0.0140$ & $0.4000\pm0.0158$ & $0.4011\pm0.0100$ & $-0.0185\pm0.0254$ & $447.7\pm8.9$ & $84.3\pm10.4$ \\
+\hline
+\multicolumn{7}{l}{\textbf{InstrDialog++}} \\
+\hline
+\texttt{r\_ce} & $0.3315\pm0.0230$ & $0.3274\pm0.0236$ & $0.4526\pm0.0085$ & $-0.1244\pm0.0208$ & $1242.4\pm6.8$ & $0.0\pm0.0$ \\
+\texttt{sddr\_ce} & $0.4205\pm0.0182$ & $0.4188\pm0.0187$ & $0.4550\pm0.0082$ & $-0.0354\pm0.0233$ & $1190.4\pm13.0$ & $0.0\pm0.0$ \\
+\texttt{forever} & $0.3873\pm0.0236$ & $0.3848\pm0.0242$ & $0.4327\pm0.0062$ & $-0.0467\pm0.0262$ & $513.2\pm3.6$ & $0.0\pm0.0$ \\
+\texttt{sddr\_replay} & $0.3341\pm0.0482$ & $0.3302\pm0.0495$ & $0.4468\pm0.0022$ & $-0.1157\pm0.0490$ & $1366.1\pm77.7$ & $211.0\pm17.1$ \\
+\hline
+\end{tabular}%
+}
+\caption{Llama, order B, three seeds. Mean $\pm$ sample standard deviation. Accuracy metrics are fractions.}
+\label{tab:shuffled}
+\end{table*}

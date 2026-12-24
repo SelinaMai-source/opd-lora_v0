@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+Method & Acc & Hist & Learn & BWT & Time (s) & Rollouts \\
+\hline
+\multicolumn{7}{l}{\textbf{InstrDialog}} \\
+\hline
+\texttt{r\_ce} & $0.3919\pm0.0026$ & $0.4137\pm0.0028$ & $0.4032\pm0.0084$ & $-0.0119\pm0.0114$ & $408.1\pm8.7$ & $0.0\pm0.0$ \\
+\texttt{sddr\_ce} & $0.3979\pm0.0114$ & $0.4196\pm0.0114$ & $0.4060\pm0.0096$ & $-0.0085\pm0.0023$ & $408.4\pm11.6$ & $0.0\pm0.0$ \\
+\texttt{forever} & $0.3789\pm0.0042$ & $0.3996\pm0.0045$ & $0.3961\pm0.0084$ & $-0.0181\pm0.0133$ & $216.9\pm2.4$ & $0.0\pm0.0$ \\
+\texttt{sddr\_replay} & $0.4042\pm0.0048$ & $0.4267\pm0.0051$ & $0.4119\pm0.0085$ & $-0.0081\pm0.0061$ & $468.5\pm20.8$ & $88.0\pm9.8$ \\
+\hline
+\multicolumn{7}{l}{\textbf{InstrDialog++}} \\
+\hline
+\texttt{r\_ce} & $0.4590\pm0.0128$ & $0.4714\pm0.0131$ & $0.4670\pm0.0079$ & $-0.0082\pm0.0195$ & $1066.1\pm27.4$ & $0.0\pm0.0$ \\
+\texttt{sddr\_ce} & $0.4572\pm0.0173$ & $0.4696\pm0.0178$ & $0.4686\pm0.0050$ & $-0.0116\pm0.0226$ & $1050.3\pm17.1$ & $0.0\pm0.0$ \\
+\texttt{forever} & $0.2964\pm0.2559$ & $0.3037\pm0.2623$ & $0.4268\pm0.0816$ & $-0.1339\pm0.1795$ & $485.9\pm12.2$ & $0.0\pm0.0$ \\
+\texttt{sddr\_replay} & $0.4651\pm0.0092$ & $0.4776\pm0.0094$ & $0.4673\pm0.0014$ & $-0.0023\pm0.0082$ & $1173.8\pm37.1$ & $187.7\pm13.6$ \\
+\hline
+\end{tabular}%
+}
+\caption{Qwen, order A, three seeds. Mean $\pm$ sample standard deviation. Accuracy metrics are fractions.}
+\label{tab:qwen}
+\end{table*}

@@ -1,0 +1,19 @@
+{
+  "complete": true,
+  "eligible": [
+    "sddr_replay"
+  ],
+  "checks": {
+    "sddr_replay": {
+      "runs": 6,
+      "below_threshold": []
+    },
+    "sddr_current_replay": {
+      "runs": 6,
+      "below_threshold": []
+    }
+  },
+  "minimum_survival": 0.3,
+  "requires_manual_approval": true,
+  "summary_digest": "e715dc93a7348e8bfe2476375e9e692dfd5a880dc496de0426623e01c9741460"
+}

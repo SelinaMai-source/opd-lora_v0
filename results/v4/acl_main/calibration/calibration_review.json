@@ -1,0 +1,69 @@
+{
+  "selection": "final_train_monitor_task_macro_equal_seed_equal_stream",
+  "tie_break": "lower_lambda",
+  "uses_evaluation_for_ranking": false,
+  "adaptive_training_monitors": true,
+  "requires_manual_approval": true,
+  "stage1_decision": "cc3d53f562efa088352824ecb76d798582d2badb3fdd6cf38e89a229849cec38",
+  "calibration_summaries": {
+    "calib050": "4976586a9e673b40e9137b22c86e16e04dc0fbf2b5b68b627aac179a4ac42b19",
+    "calib100": "69ac193056fd25684b702e6fa8b3b08962bc312f64d550cd81af014c312e9e4a"
+  },
+  "monitor_splits": {
+    "instrdialog/456": "cfbafb19ccd67583e78359297753e901bf95dc34e2084fa769aa66fb6e81b0f4",
+    "instrdialogpp/456": "013071c86bfb08cfe425f46754b6f1978a3b72de1fb01402f586851a88a1f6d5",
+    "instrdialog/789": "cfbafb19ccd67583e78359297753e901bf95dc34e2084fa769aa66fb6e81b0f4",
+    "instrdialogpp/789": "013071c86bfb08cfe425f46754b6f1978a3b72de1fb01402f586851a88a1f6d5",
+    "instrdialog/42": "cfbafb19ccd67583e78359297753e901bf95dc34e2084fa769aa66fb6e81b0f4",
+    "instrdialogpp/42": "013071c86bfb08cfe425f46754b6f1978a3b72de1fb01402f586851a88a1f6d5"
+  },
+  "candidates": {
+    "0.2": {
+      "by_seed": {
+        "instrdialog/456": 0.4105263157894737,
+        "instrdialogpp/456": 0.45263157894736844,
+        "instrdialog/789": 0.35789473684210527,
+        "instrdialogpp/789": 0.4473684210526316,
+        "instrdialog/42": 0.4105263157894737,
+        "instrdialogpp/42": 0.4631578947368421
+      },
+      "by_stream": {
+        "instrdialog": 0.3929824561403509,
+        "instrdialogpp": 0.4543859649122807
+      },
+      "mean": 0.4236842105263158
+    },
+    "0.5": {
+      "by_seed": {
+        "instrdialog/456": 0.37894736842105264,
+        "instrdialogpp/456": 0.4842105263157895,
+        "instrdialog/789": 0.3263157894736842,
+        "instrdialogpp/789": 0.4631578947368421,
+        "instrdialog/42": 0.3894736842105263,
+        "instrdialogpp/42": 0.4736842105263158
+      },
+      "by_stream": {
+        "instrdialog": 0.3649122807017544,
+        "instrdialogpp": 0.4736842105263158
+      },
+      "mean": 0.4192982456140351
+    },
+    "1.0": {
+      "by_seed": {
+        "instrdialog/456": 0.37894736842105264,
+        "instrdialogpp/456": 0.45789473684210524,
+        "instrdialog/789": 0.4105263157894737,
+        "instrdialogpp/789": 0.46842105263157896,
+        "instrdialog/42": 0.3263157894736842,
+        "instrdialogpp/42": 0.49473684210526314
+      },
+      "by_stream": {
+        "instrdialog": 0.3719298245614035,
+        "instrdialogpp": 0.47368421052631576
+      },
+      "mean": 0.42280701754385963
+    }
+  },
+  "recommended_lambda": 0.2,
+  "review_digest": "826076c13fd11188f7ba70fb7bafd6e7a82f77e8739d21cf9adc54c6a2c50089"
+}

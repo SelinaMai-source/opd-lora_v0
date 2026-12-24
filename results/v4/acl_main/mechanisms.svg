@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 850" width="1232" height="850" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Gradient conflict and replay divergence</title>
+<desc id="desc">Negative CE and OPSD cosine fractions on joint batches and replay JSD medians with 10th to 90th percentiles on scored presentations, separated by stream.</desc>
+<rect width="1232" height="850" fill="white"/>
+<text x="34" y="45" fill="#142c43" font-size="29" font-weight="700" text-anchor="start">Gradient conflict and replay divergence</text>
+<text x="34" y="75" fill="#142c43" font-size="17" font-weight="400" text-anchor="start">Llama 3.1 8B Instruct   ·   Order A   ·   Seed 456   ·   Replay-only λ = 0.2</text>
+<text x="34" y="126" fill="#142c43" font-size="21" font-weight="700" text-anchor="start">A    Negative gradient cosine</text>
+<text x="686" y="126" fill="#142c43" font-size="21" font-weight="700" text-anchor="start">B    Replay JSD (nats per token)</text>
+<text x="34" y="157" fill="#445d71" font-size="16" font-weight="400" text-anchor="start">CE and weighted OPSD gradients</text>
+<circle cx="692" cy="152" r="5.5" fill="#007568"/>
+<text x="706" y="157" fill="#142c43" font-size="16" font-weight="400" text-anchor="start">Compatible</text>
+<path d="M842 145l7 7 -7 7 -7 -7Z" fill="#aa460c"/>
+<text x="856" y="157" fill="#142c43" font-size="16" font-weight="400" text-anchor="start">Incompatible</text>
+<rect x="22" y="182" width="1188" height="34" fill="#eef3f7"/>
+<text x="34" y="205" fill="#142c43" font-size="19" font-weight="700" text-anchor="start">InstrDialog</text>
+<text x="624" y="205" fill="#142c43" font-size="15" font-weight="700" text-anchor="end">Batches</text>
+<text x="1102" y="205" fill="#142c43" font-size="15" font-weight="700" text-anchor="end">Median</text>
+<text x="1192" y="205" fill="#142c43" font-size="15" font-weight="700" text-anchor="end">Scored</text>
+<text x="236" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0%</text>
+<path d="M236 217v218" stroke="#d8e2ea"/>
+<text x="686" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.00</text>
+<path d="M686 217v218" stroke="#d8e2ea"/>
+<text x="296" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">25%</text>
+<path d="M296 217v218" stroke="#d8e2ea"/>
+<text x="761" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.11</text>
+<path d="M761 217v218" stroke="#d8e2ea"/>
+<text x="356" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">50%</text>
+<path d="M356 217v218" stroke="#d8e2ea"/>
+<text x="836" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.22</text>
+<path d="M836 217v218" stroke="#d8e2ea"/>
+<text x="416" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">75%</text>
+<path d="M416 217v218" stroke="#d8e2ea"/>
+<text x="911" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.33</text>
+<path d="M911 217v218" stroke="#d8e2ea"/>
+<text x="476" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">100%</text>
+<path d="M476 217v218" stroke="#d8e2ea"/>
+<text x="986" y="205" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.44</text>
+<path d="M986 217v218" stroke="#d8e2ea"/>
+<g id="instrdialog-r_opsd">
+<text x="34" y="262" fill="#142c43" font-size="18" font-weight="700" text-anchor="start">R + OPSD</text>
+<rect x="236" y="248" width="45.54" height="16" fill="#395e94"/>
+<text x="551" y="262" fill="#142c43" font-size="17" font-weight="700" text-anchor="end">19.0%</text>
+<text x="624" y="262" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">527</text>
+<g data-source="compatible_replay" data-n="60">
+<path d="M700.18 241H846.39M700.18 237v8M846.39 237v8" stroke="#007568" stroke-width="2"/>
+<circle cx="783.91" cy="241" r="5.5" fill="#007568"/>
+<text x="1102" y="246" fill="#007568" font-size="16" font-weight="700" text-anchor="end">0.1436</text>
+<text x="1192" y="246" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">60</text>
+</g>
+<g data-source="incompatible_replay" data-n="138">
+<path d="M707.86 271H871.33M707.86 267v8M871.33 267v8" stroke="#aa460c" stroke-width="2"/>
+<path d="M789.84 264l7 7 -7 7 -7 -7Z" fill="#aa460c"/>
+<text x="1102" y="276" fill="#aa460c" font-size="16" font-weight="700" text-anchor="end">0.1523</text>
+<text x="1192" y="276" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">138</text>
+</g>
+</g>
+<g id="instrdialog-sddr_vanilla">
+<text x="34" y="335" fill="#142c43" font-size="18" font-weight="700" text-anchor="start">SDDR + vanilla</text>
+<rect x="236" y="321" width="35.52" height="16" fill="#395e94"/>
+<text x="551" y="335" fill="#142c43" font-size="17" font-weight="700" text-anchor="end">14.8%</text>
+<text x="624" y="335" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">527</text>
+<g data-source="compatible_replay" data-n="91">
+<path d="M693.1 314H846.06M693.1 310v8M846.06 310v8" stroke="#007568" stroke-width="2"/>
+<circle cx="759.76" cy="314" r="5.5" fill="#007568"/>
+<text x="1102" y="319" fill="#007568" font-size="16" font-weight="700" text-anchor="end">0.1082</text>
+<text x="1192" y="319" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">91</text>
+</g>
+<g data-source="incompatible_replay" data-n="107">
+<path d="M694.63 344H840.67M694.63 340v8M840.67 340v8" stroke="#aa460c" stroke-width="2"/>
+<path d="M742.39 337l7 7 -7 7 -7 -7Z" fill="#aa460c"/>
+<text x="1102" y="349" fill="#aa460c" font-size="16" font-weight="700" text-anchor="end">0.0827</text>
+<text x="1192" y="349" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">107</text>
+</g>
+</g>
+<g id="instrdialog-sddr_replay">
+<text x="34" y="408" fill="#142c43" font-size="18" font-weight="700" text-anchor="start">SDDR + gated</text>
+<rect x="236" y="394" width="61.18" height="16" fill="#395e94"/>
+<text x="551" y="408" fill="#142c43" font-size="17" font-weight="700" text-anchor="end">25.5%</text>
+<text x="624" y="408" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">51</text>
+<g data-source="compatible_replay" data-n="52">
+<path d="M692.54 387H832.68M692.54 383v8M832.68 383v8" stroke="#007568" stroke-width="2"/>
+<circle cx="747.47" cy="387" r="5.5" fill="#007568"/>
+<text x="1102" y="392" fill="#007568" font-size="16" font-weight="700" text-anchor="end">0.0902</text>
+<text x="1192" y="392" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">52</text>
+</g>
+<g data-source="incompatible_replay" data-n="0">
+<text x="1102" y="422" fill="#445d71" font-size="15" font-weight="400" text-anchor="end">Unobserved</text>
+<text x="1192" y="422" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">0</text>
+</g>
+</g>
+<rect x="22" y="466" width="1188" height="34" fill="#eef3f7"/>
+<text x="34" y="489" fill="#142c43" font-size="19" font-weight="700" text-anchor="start">InstrDialog++</text>
+<text x="624" y="489" fill="#142c43" font-size="15" font-weight="700" text-anchor="end">Batches</text>
+<text x="1102" y="489" fill="#142c43" font-size="15" font-weight="700" text-anchor="end">Median</text>
+<text x="1192" y="489" fill="#142c43" font-size="15" font-weight="700" text-anchor="end">Scored</text>
+<text x="236" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0%</text>
+<path d="M236 501v218" stroke="#d8e2ea"/>
+<text x="686" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.00</text>
+<path d="M686 501v218" stroke="#d8e2ea"/>
+<text x="296" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">25%</text>
+<path d="M296 501v218" stroke="#d8e2ea"/>
+<text x="761" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.11</text>
+<path d="M761 501v218" stroke="#d8e2ea"/>
+<text x="356" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">50%</text>
+<path d="M356 501v218" stroke="#d8e2ea"/>
+<text x="836" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.22</text>
+<path d="M836 501v218" stroke="#d8e2ea"/>
+<text x="416" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">75%</text>
+<path d="M416 501v218" stroke="#d8e2ea"/>
+<text x="911" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.33</text>
+<path d="M911 501v218" stroke="#d8e2ea"/>
+<text x="476" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">100%</text>
+<path d="M476 501v218" stroke="#d8e2ea"/>
+<text x="986" y="489" fill="#445d71" font-size="14" font-weight="400" text-anchor="middle">0.44</text>
+<path d="M986 501v218" stroke="#d8e2ea"/>
+<g id="instrdialogpp-r_opsd">
+<text x="34" y="546" fill="#142c43" font-size="18" font-weight="700" text-anchor="start">R + OPSD</text>
+<rect x="236" y="532" width="49.58" height="16" fill="#395e94"/>
+<text x="551" y="546" fill="#142c43" font-size="17" font-weight="700" text-anchor="end">20.7%</text>
+<text x="624" y="546" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">1,036</text>
+<g data-source="compatible_replay" data-n="128">
+<path d="M690.96 525H940.33M690.96 521v8M940.33 521v8" stroke="#007568" stroke-width="2"/>
+<circle cx="747.41" cy="525" r="5.5" fill="#007568"/>
+<text x="1102" y="530" fill="#007568" font-size="16" font-weight="700" text-anchor="end">0.0901</text>
+<text x="1192" y="530" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">128</text>
+</g>
+<g data-source="incompatible_replay" data-n="277">
+<path d="M691.81 555H923.2M691.81 551v8M923.2 551v8" stroke="#aa460c" stroke-width="2"/>
+<path d="M757.33 548l7 7 -7 7 -7 -7Z" fill="#aa460c"/>
+<text x="1102" y="560" fill="#aa460c" font-size="16" font-weight="700" text-anchor="end">0.1046</text>
+<text x="1192" y="560" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">277</text>
+</g>
+</g>
+<g id="instrdialogpp-sddr_vanilla">
+<text x="34" y="619" fill="#142c43" font-size="18" font-weight="700" text-anchor="start">SDDR + vanilla</text>
+<rect x="236" y="605" width="51.66" height="16" fill="#395e94"/>
+<text x="551" y="619" fill="#142c43" font-size="17" font-weight="700" text-anchor="end">21.5%</text>
+<text x="624" y="619" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">1,036</text>
+<g data-source="compatible_replay" data-n="196">
+<path d="M689.7 598H985.55M689.7 594v8M985.55 594v8" stroke="#007568" stroke-width="2"/>
+<circle cx="776.71" cy="598" r="5.5" fill="#007568"/>
+<text x="1102" y="603" fill="#007568" font-size="16" font-weight="700" text-anchor="end">0.1330</text>
+<text x="1192" y="603" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">196</text>
+</g>
+<g data-source="incompatible_replay" data-n="211">
+<path d="M689.64 628H921.17M689.64 624v8M921.17 624v8" stroke="#aa460c" stroke-width="2"/>
+<path d="M719.58 621l7 7 -7 7 -7 -7Z" fill="#aa460c"/>
+<text x="1102" y="633" fill="#aa460c" font-size="16" font-weight="700" text-anchor="end">0.0493</text>
+<text x="1192" y="633" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">211</text>
+</g>
+</g>
+<g id="instrdialogpp-sddr_replay">
+<text x="34" y="692" fill="#142c43" font-size="18" font-weight="700" text-anchor="start">SDDR + gated</text>
+<rect x="236" y="678" width="82.06" height="16" fill="#395e94"/>
+<text x="551" y="692" fill="#142c43" font-size="17" font-weight="700" text-anchor="end">34.2%</text>
+<text x="624" y="692" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">155</text>
+<g data-source="compatible_replay" data-n="163">
+<path d="M689.87 671H927.56M689.87 667v8M927.56 667v8" stroke="#007568" stroke-width="2"/>
+<circle cx="765.63" cy="671" r="5.5" fill="#007568"/>
+<text x="1102" y="676" fill="#007568" font-size="16" font-weight="700" text-anchor="end">0.1168</text>
+<text x="1192" y="676" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">163</text>
+</g>
+<g data-source="incompatible_replay" data-n="0">
+<text x="1102" y="706" fill="#445d71" font-size="15" font-weight="400" text-anchor="end">Unobserved</text>
+<text x="1192" y="706" fill="#142c43" font-size="16" font-weight="400" text-anchor="end">0</text>
+</g>
+</g>
+<path d="M34 744H1194" stroke="#a5b6c3"/>
+<text x="34" y="773" fill="#142c43" font-size="16" font-weight="400" text-anchor="start">A    Bars show the share of joint batches with cosine below zero. Both gradient norms must be nonzero.</text>
+<text x="34" y="800" fill="#142c43" font-size="16" font-weight="400" text-anchor="start">B    Points show medians and lines span the 10th to 90th percentiles of per-presentation mean token JSD.</text>
+<text x="34" y="827" fill="#142c43" font-size="16" font-weight="400" text-anchor="start">Only scored replay enters B. Gating changes the observed samples and batches, so comparisons are descriptive.</text>
+</svg>

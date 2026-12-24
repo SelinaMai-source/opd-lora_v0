@@ -1,0 +1,7 @@
+# Install the CUDA build of PyTorch first as described in README.md.
+-r requirements.lock
+# SERS clustering
+scikit-learn==1.7.2
+scipy==1.15.3
+joblib==1.5.2
+threadpoolctl==3.6.0

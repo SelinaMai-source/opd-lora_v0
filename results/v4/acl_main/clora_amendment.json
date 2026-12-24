@@ -1,0 +1,15 @@
+{
+  "original_sha": "main",
+  "retry_sha": "compact-clora",
+  "original_manifest": "c818aec6be4284bec3cc27b565b5ad41884ac87f1d15da9b7fd8e2ad78055866",
+  "revised_manifest": "e990f0b596089b144c06caf65e3de4dd53cc38e5ee265fcf7e0783854b4121da",
+  "original_oom_runs": [
+    "v4_baselines_clora_instrdialogpp_seed456"
+  ],
+  "run_ids": [
+    "v4_baselines_clora_instrdialogpp_seed456",
+    "v4_baselines_clora_instrdialogpp_seed789",
+    "v4_baselines_clora_instrdialogpp_seed42"
+  ],
+  "change": "CLoRA InstrDialog++ only. Compute long-batch CE on non-ignored labels in FP32."
+}

@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+Method & Acc & Hist & Learn & BWT & Time (s) & Rollouts \\
+\hline
+\multicolumn{7}{l}{\textbf{InstrDialog}} \\
+\hline
+\texttt{r\_ce} & $0.3309\pm0.0289$ & $0.3487\pm0.0304$ & $0.3857\pm0.0142$ & $-0.0578\pm0.0310$ & $425.7\pm7.1$ & $0.0\pm0.0$ \\
+\texttt{u\_ce} & $0.3665\pm0.0224$ & $0.3867\pm0.0237$ & $0.3949\pm0.0136$ & $-0.0300\pm0.0193$ & $419.9\pm9.8$ & $0.0\pm0.0$ \\
+\texttt{sddr\_ce} & $0.3699\pm0.0086$ & $0.3898\pm0.0099$ & $0.3853\pm0.0057$ & $-0.0162\pm0.0130$ & $420.0\pm11.8$ & $0.0\pm0.0$ \\
+\texttt{sddr\_vanilla} & $0.3840\pm0.0184$ & $0.4053\pm0.0194$ & $0.3964\pm0.0101$ & $-0.0131\pm0.0216$ & $1132.6\pm69.3$ & $1053.0\pm0.0$ \\
+\texttt{sddr\_replay} & $0.3834\pm0.0193$ & $0.4040\pm0.0196$ & $0.3928\pm0.0158$ & $-0.0100\pm0.0144$ & $487.2\pm14.8$ & $85.2\pm11.9$ \\
+\hline
+\multicolumn{7}{l}{\textbf{InstrDialog++}} \\
+\hline
+\texttt{r\_ce} & $0.4180\pm0.0162$ & $0.4279\pm0.0158$ & $0.4510\pm0.0110$ & $-0.0339\pm0.0118$ & $1150.7\pm32.4$ & $0.0\pm0.0$ \\
+\texttt{u\_ce} & $0.4289\pm0.0131$ & $0.4389\pm0.0137$ & $0.4590\pm0.0104$ & $-0.0309\pm0.0081$ & $1139.7\pm37.9$ & $0.0\pm0.0$ \\
+\texttt{sddr\_ce} & $0.4326\pm0.0165$ & $0.4418\pm0.0163$ & $0.4563\pm0.0105$ & $-0.0243\pm0.0183$ & $1128.1\pm33.6$ & $0.0\pm0.0$ \\
+\texttt{sddr\_vanilla} & $0.4266\pm0.0094$ & $0.4366\pm0.0084$ & $0.4610\pm0.0072$ & $-0.0353\pm0.0132$ & $2389.3\pm122.5$ & $2050.0\pm0.7$ \\
+\texttt{sddr\_replay} & $0.4370\pm0.0195$ & $0.4476\pm0.0195$ & $0.4562\pm0.0065$ & $-0.0197\pm0.0170$ & $1262.0\pm22.2$ & $209.8\pm13.2$ \\
+\hline
+\end{tabular}%
+}
+\caption{Llama, order A, five seeds. Mean $\pm$ sample standard deviation. Accuracy metrics are fractions.}
+\label{tab:core}
+\end{table*}
