@@ -221,3 +221,13 @@ instrdialogpp 的 SERS 另有 836.0 ± 0.0 次贪心标注生成。
 
 - instrdialog　sft → slora → u_ce → sddr_replay → sddr_vanilla
 - instrdialogpp　sft → forever
+
+## 图 3 · 机制诊断 · seed 456
+
+梯度按非零范数批次汇总。JSD 与熵按有效样本汇总，缺少观测时留空。
+
+| 方法 / 任务流 / 种子 | 有效 / 采样 | 批次 | 梯度余弦 | 负值比例 | 来源 | 有效 / 呈现 | JSD | 教师熵 | 学生熵 |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| r_opsd/instrdialog/456 | 1053/1053 | 527 | 0.2529 | 0.1898 | current | 855/855 | 0.1483 | 0.8691 | 1.2294 |
+| r_opsd/instrdialog/456 | 1053/1053 | 527 | 0.2529 | 0.1898 | compatible_replay | 60/60 | 0.1455 | 0.8223 | 1.1976 |
+| r_opsd/instrdialog/456 | 1053/1053 | 527 | 0.2529 | 0.1898 | incompatible_replay | 138/138 | 0.1547 | 1.1566 | 1.4126 |

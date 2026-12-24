@@ -1772,5 +1772,25 @@
         ]
       }
     }
+  },
+  "diagnostics": {
+    "registration": "ba5f7d3d6417c3c4edeb879f042e1ee6d1f5626c2ef42875cdb38c0235442aab",
+    "runs": {
+      "v4_diagnostics_r_opsd_instrdialog_seed456": {
+        "git_sha": "fb04bfea33b47e59510ecf7b9faf2d19a6e17917",
+        "config_sha256": "c488047f1e7167eae112515755e05a134d0abcefb4d03890b8066c6e5f86305e",
+        "end_time": "2026-12-24T06:50:31.984018+00:00",
+        "final_metrics_sha256": "14a0c06f0e1602097b7a17883b2351e09ae97b9be0e9b116c629278b8a5ddc11",
+        "attempts": [
+          {
+            "revision": "fb04bfea33b47e59510ecf7b9faf2d19a6e17917",
+            "start": "2026-12-24T06:27:18.391685+00:00",
+            "end": "2026-12-24T06:50:31.984018+00:00",
+            "oom": false,
+            "minutes": 23.227
+          }
+        ]
+      }
+    }
   }
 }
