@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import math
 import random
 from typing import Any, Dict, List, Optional, Sequence
@@ -19,6 +20,63 @@ from core.train_labels import build_supervised_labels
 # CNN/DM-scale sequences already fill ~47GiB after one forward; skip the extra
 # OPSD student/teacher forwards (same cutoff as neg_opsd). Keep CE only.
 _LONG_SEQ_SKIP_OPSD = 1024
+
+
+def _stream_seed(context, stream, index):
+    # The address is stable on resume and identical across methods.
+    key = f"controlled_v6|{context['seed']}|{context['stage']}|{stream}|{index}"
+    return int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big")
+
+
+def _controlled_call(context, stream, index, device, fn, *args, **kwargs):
+    """Scope randomness to one forward. Checkpointed backward reuses its forward RNG."""
+    if context is None:
+        return fn(*args, **kwargs)
+    import numpy as np
+    import torch
+
+    seed = _stream_seed(context, stream, index)
+    device = torch.device(device)
+    devices = [device] if device.type == "cuda" else []
+    python_state, numpy_state = random.getstate(), np.random.get_state()
+    with torch.random.fork_rng(devices=devices):
+        try:
+            random.seed(seed)
+            np.random.seed(seed % (2**32))
+            torch.random.default_generator.manual_seed(seed)
+            if devices:
+                with torch.cuda.device(device):
+                    torch.cuda.manual_seed(seed)
+            return fn(*args, **kwargs)
+        finally:
+            random.setstate(python_state)
+            np.random.set_state(numpy_state)
+
+
+def _prepare_v6(context, train_examples, eligibility, model, tokenizer, max_len, metrics):
+    """Encode once before any draws so representatives compete across the entire stage."""
+    from methods.rrd import choose_rollouts
+
+    encoded, indices, lengths = [], [], []
+    for i, ex in enumerate(train_examples):
+        golds = _example_golds(ex)
+        idx = random.Random(_stream_seed(context, "reference", i)).randrange(len(golds))
+        enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, golds[idx], max_len)
+        if not _has_supervised(enc.labels):
+            raise ValueError(f"controlled_v6 requires a supervised CE target at position {i}")
+        indices.append(idx)
+        lengths.append(len(enc.full_ids))
+        encoded.append((golds, golds[idx], enc))
+    eligible = [ok and n < _LONG_SEQ_SKIP_OPSD for ok, n in zip(eligibility, lengths, strict=True)]
+    selected, decisions = choose_rollouts(context, eligible)
+    if len(selected) != len(encoded) or any(type(v) is not bool or (v and not eligible[i])
+                                            for i, v in enumerate(selected)):
+        raise ValueError("Invalid controlled_v6 rollout mask")
+    metrics.update(v6_lengths=lengths, v6_reference_indices=indices, v6_eligible=eligible,
+                   v6_decisions=decisions, v6_selected=selected, v6_effective=[False] * len(encoded),
+                   v6_rollout_tokens=[0] * len(encoded), teacher_calls=0,
+                   opsd_skipped_selection=sum(eligible) - sum(selected))
+    return encoded
 
 
 class CeOpsdMethod:
@@ -142,6 +200,13 @@ class CeOpsdMethod:
                 raise ValueError("Diagnostics require one pass of labelled on-policy JSD presentations")
             diagnostics = Diagnostics(sources)
 
+        context = getattr(self, "v6_context", None)
+        if context is not None:
+            if (epochs != 1 or eligibility is None or self.student_tokens != "on_policy"
+                    or (context["method"] == "C") != (self.lambda_opsd == 0)):
+                raise ValueError("Expected one controlled_v6 replay pass with the registered CE/OPSD mode")
+            encoded = _prepare_v6(context, train_examples, eligibility, model, tokenizer, max_len, metrics)
+
         batch_idx = 0
         supervised_examples = 0
         supervised_tokens = 0
@@ -149,11 +214,14 @@ class CeOpsdMethod:
             for j, batch in enumerate(_batch_examples(train_examples, batch_size)):
                 ce_rows: List[Dict[str, Any]] = []
                 for i, ex in enumerate(batch, start=j * max(1, int(batch_size))):
-                    golds = _example_golds(ex)
-                    # External adapters already drew this CE label with their local RNG.
-                    # Preserve all references for the OPSD teacher.
-                    ce_gold = ex.output if use_picked_gold else random.choice(golds)
-                    enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, ce_gold, max_len)
+                    if context is not None:
+                        golds, ce_gold, enc = encoded[i]
+                    else:
+                        golds = _example_golds(ex)
+                        # External adapters already drew this CE label with their local RNG.
+                        # Preserve all references for the OPSD teacher.
+                        ce_gold = ex.output if use_picked_gold else random.choice(golds)
+                        enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, ce_gold, max_len)
                     if not _has_supervised(enc.labels):
                         continue
                     if "v31" in self.cfg:
@@ -180,6 +248,8 @@ class CeOpsdMethod:
                     in_scope = apply_example_gates(opsd_rows, [r["opsd_eligible"] for r in opsd_rows])
                     skipped_scope += len(opsd_rows) - len(in_scope)
                     opsd_rows = in_scope
+                if context is not None:
+                    opsd_rows = [r for r in opsd_rows if metrics["v6_selected"][r["presentation_index"]]]
                 if apply_opsd and any(row["long"] for row in ce_rows):
                     torch.cuda.empty_cache()
 
@@ -197,7 +267,8 @@ class CeOpsdMethod:
                             format_for_infer(tokenizer, row["ex"].instruction, row["ex"].input)
                             for row in opsd_rows
                         ]
-                        rollouts = model.sample_rollouts(
+                        rollouts = _controlled_call(
+                            context, "rollout", j, device, model.sample_rollouts,
                             student_prompts,
                             max_new_tokens=max_new,
                             temperature=self.rollout_temperature,
@@ -209,6 +280,8 @@ class CeOpsdMethod:
                         sampled_tokens += sum(map(len, rollouts))
                         gates = []
                         for row, ro in zip(opsd_rows, rollouts):
+                            if context is not None:
+                                metrics["v6_rollout_tokens"][row["presentation_index"]] = len(ro)
                             pred = tokenizer.decode(ro, skip_special_tokens=True) if ro else ""
                             if self.gate_scope == "all":
                                 row["teacher_gold"] = _pick_nearest_gold(pred, row["golds"])
@@ -232,7 +305,9 @@ class CeOpsdMethod:
                 s_labels_list = [row["enc"].labels for row in ce_rows]
                 s_ids, s_mask = pad_right(s_ids_list, pad_id=pad_id, device=device)
                 s_labels = pad_right_labels(s_labels_list, device=device)
-                student_logits = model.forward_logits(s_ids, s_mask)
+                student_logits = _controlled_call(
+                    context, "ce_dropout", j, device, model.forward_logits, s_ids, s_mask,
+                )
                 ce = causal_lm_ce(student_logits, s_labels)
 
                 opsd_loss = None
@@ -243,7 +318,8 @@ class CeOpsdMethod:
                     teacher_protos = [
                         self._teacher_prototypes_for(row["ex"]) for row in opsd_rows
                     ]
-                    step = run_opsd_step(
+                    step = _controlled_call(
+                        context, "opsd", j, device, run_opsd_step,
                         model=model,
                         lora=lora,
                         b_pairs=b_pairs,
@@ -262,6 +338,11 @@ class CeOpsdMethod:
                         diagnostics=diagnostics is not None,
                     )
                     if not step.get("skipped"):
+                        if context is not None:
+                            # run_opsd_step makes one batched teacher forward over nonempty continuations.
+                            metrics["teacher_calls"] += 1
+                            for row, ro in zip(opsd_rows, rollouts, strict=True):
+                                metrics["v6_effective"][row["presentation_index"]] = bool(ro)
                         if diagnostics is not None:
                             diagnostics.observe(batch_idx, step.pop("diagnostic_rows"), opsd_rows)
                         opsd_loss = step["loss_tensor"]
@@ -350,6 +431,11 @@ class CeOpsdMethod:
                 opsd_effective_tokens=rollout_token_total,
                 rollout_mean_tokens=sampled_tokens / max(1, sampled_count),
             )
+        if context is not None:
+            if (sum(metrics["v6_selected"]) != sampled_count
+                    or sum(metrics["v6_rollout_tokens"]) != sampled_tokens
+                    or sum(metrics["v6_effective"]) != rollout_count):
+                raise RuntimeError("Mismatch between controlled_v6 decisions and measured OPSD usage")
         if diagnostics is not None:
             metrics.update(diagnostics.result(rollout_count))
         return metrics

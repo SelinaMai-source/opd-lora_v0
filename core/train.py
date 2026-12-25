@@ -510,6 +510,10 @@ def run_baseline(
         target_segment_idx = int(debug_tools.get("single_segment_index", 0))
         stream_segments = [stream.stream[target_segment_idx]]
         logger.log(f"Single-segment mode enabled: segment_index={target_segment_idx}")
+    controlled_v6 = cfg.get("controlled_v6", False)
+    if controlled_v6:
+        from core.v6_timing import finish_phase
+
     checkpoint = output_cfg.get("v31_checkpoint")
     v4 = cfg.get("v31", {}).get("version") == "v4"
     save_compressed_predictions = v4 or cfg.get("v31", {}).get("version") == "v3.2"
@@ -596,7 +600,14 @@ def run_baseline(
             )
 
         if checkpoint or v4:
+            if controlled_v6:
+                # Include any work after the monitor in the training peak.
+                train_metrics["training_peak_gpu_bytes"] = max(train_metrics["training_peak_gpu_bytes"], finish_phase())
             train_metrics["training_seconds"] = time.monotonic() - train_started
+            if controlled_v6:
+                train_metrics["training_exclusive_seconds"] = (
+                    train_metrics["training_seconds"] - train_metrics["monitor_seconds"]
+                )
             train_metrics["optimizer"] = [
                 {k: v for k, v in group.items() if k != "params"}
                 for group in lora._optimizer.param_groups
@@ -654,8 +665,16 @@ def run_baseline(
             eval_metrics["task_aware_score_mean"] = eval_metrics["extra"]["task_aware_score_mean"]
             eval_metrics["extra"]["metric_libraries"] = dict(_NLG_METRIC_LIBS)
             eval_metrics["extra"]["requested_max_new_tokens"] = eval_max_new_tokens
+            if controlled_v6:
+                eval_metrics["evaluation_peak_gpu_bytes"] = finish_phase()
             eval_metrics["evaluation_seconds"] = time.monotonic() - evaluation_started
-            eval_metrics["peak_gpu_bytes"] = torch.cuda.max_memory_allocated() if torch.cuda.is_available() else 0
+            if controlled_v6:
+                eval_metrics["peak_gpu_bytes"] = max(
+                    train_metrics["training_peak_gpu_bytes"], train_metrics["monitor_peak_gpu_bytes"],
+                    eval_metrics["evaluation_peak_gpu_bytes"],
+                )
+            else:
+                eval_metrics["peak_gpu_bytes"] = torch.cuda.max_memory_allocated() if torch.cuda.is_available() else 0
         last_eval_metrics = eval_metrics
         if hasattr(method, "on_eval_end"):
             method.on_eval_end(eval_metrics)
@@ -755,8 +774,8 @@ def run_baseline(
 
     # Optional: persist the final adapter weights (e.g. SFT adapters later reused by OPSD runs).
     final_adapter_dir = ""
-    if bool(output_cfg.get("save_final_adapter", False)):
-        final_adapter_dir = str(Path(run_paths.run_dir) / "final_adapter")
+    if controlled_v6 or bool(output_cfg.get("save_final_adapter", False)):
+        final_adapter_dir = str(Path(run_paths.run_dir) / ("adapter" if controlled_v6 else "final_adapter"))
         lora.save_adapter_checkpoint(final_adapter_dir)
         logger.log(f"Saved final adapter: {final_adapter_dir}")
 
@@ -1118,6 +1137,10 @@ def _build_baseline_method(baseline_name: str, cfg: Dict[str, Any]) -> Any:
             from baselines.v4_external import build_external
 
             return build_external(cfg)
+        if cfg.get("controlled_v6", False):
+            from methods.rrd import ControlledReplay
+
+            return ControlledReplay(cfg)
         from methods.v4_replay import V4Replay
 
         return V4Replay(cfg)

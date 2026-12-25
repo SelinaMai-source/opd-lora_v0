@@ -16,6 +16,7 @@ from core.utils import save_jsonl
 METHOD_STATE = (
     "_memories", "_holdouts", "_holdout_best", "_forgetting_by_segment", "ema_shadow",
     "_inscl_task_instructions", "_inscl_embeddings", "_inscl_tags", "phrase_vectors",
+    "_v6_monitor_rows", "_v6_original_ids",
 )
 
 
@@ -59,7 +60,16 @@ def resume_stage(path, *, lora, method, new_run_dir, config_id):
                     shutil.copy2(debug, new / "eval_debug" / debug.name)
         save_jsonl(str(new / "metrics.jsonl"), state["rows"])
         logs = old / "replay_log.jsonl"
-        if logs.exists():
+        if "_v6_monitor_rows" in state["method"]:
+            # The old append-only log can end in a torn line for the interrupted
+            # stage. Only committed stage files are authoritative on resumption.
+            replay = []
+            for row in state["rows"]:
+                sid = row["segment_id"]
+                metrics = json.loads((new / f"segment_{sid:03d}" / "train_metrics.json").read_text())
+                replay.append(dict(metrics["replay_log"], segment_id=sid))
+            save_jsonl(str(new / logs.name), replay)
+        elif logs.exists():
             restored = {r["segment_id"] for r in state["rows"]}
             replay = [json.loads(line) for line in logs.read_text().splitlines()]
             save_jsonl(str(new / logs.name), [r for r in replay if r["segment_id"] in restored])

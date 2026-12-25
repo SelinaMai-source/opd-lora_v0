@@ -254,7 +254,12 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         self._memories.append(mem)
         self._current_memory = None
         if self.monitor == MONITOR_TRAIN_HOLDOUT:
-            self._refresh_holdout_forgetting(model)
+            if self.cfg.get("controlled_v6"):
+                from core.v6_timing import monitor
+                with monitor(metrics):
+                    self._refresh_holdout_forgetting(model)
+            else:
+                self._refresh_holdout_forgetting(model)
         self._live_metrics = metrics
         metrics["replay_strategy"] = self.strategy
         metrics["transfer_slot"] = self.transfer_slot

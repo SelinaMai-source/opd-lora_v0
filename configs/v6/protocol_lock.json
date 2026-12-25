@@ -1,0 +1,42 @@
+{
+  "base": "a252beeabc566dc3ce16a1a54ee25ec110f88d5e",
+  "protocol": "controlled_v6",
+  "citb": "bf50533b5bced4c388691ecc75e26773da96b3fd",
+  "order_seed": 2027,
+  "stream": "instrdialogpp",
+  "backbone": "Meta-Llama-3.1-8B-Instruct",
+  "monitor_seed": 456,
+  "fit": 45,
+  "monitor": 5,
+  "memory": 10,
+  "tasks": 38,
+  "presentations": 2117,
+  "replay": 407,
+  "updates": 1059,
+  "eval": "diagonal_final",
+  "data_sha256": "c2398d812e01596bb22e945eb65b179b37d418eacd4e150b0276c6adae124ca5",
+  "model_sha256": "3f63542c186c27f80ddc0a95f37a2fc26a64034a61a587539f959969224b3312",
+  "lambda_opsd": 0.2,
+  "beta": 0.5,
+  "epsilon": 0.25,
+  "max_tokens": 64,
+  "treatment_temperature": 0.5,
+  "max_encoded_exclusive": 1024,
+  "gate": "strict",
+  "first_observation": "initialize peak separately in each state",
+  "rng": "controlled_v6",
+  "methods": [
+    "C",
+    "D",
+    "S",
+    "M",
+    "Mplus"
+  ],
+  "seeds": [
+    456,
+    42,
+    789
+  ],
+  "matrix_digest": "1fadd49770698fe4b9d8f7f6a5d7364497350c21d41b95c5ac5e6d7f3481404c",
+  "stopping_rule": "Stop after these 15 runs. Human review required."
+}
