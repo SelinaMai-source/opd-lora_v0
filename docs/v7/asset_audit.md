@@ -1,0 +1,9 @@
+# Assets before v7 training
+
+The independent worktree starts at the verified v6 final commit `15d69cb3b178a5d1a51f5643704ff5b52fceb308`. The v6 training commit is `7c0229d0381f64eb88ba5cae0d4c78c5ec2b7212`. The v5 reference is `a252beeabc566dc3ce16a1a54ee25ec110f88d5e` and main was `a6dc1e6b43662af9d8e99e2188b1d3944664e83b`. Only v7 is a publication target.
+
+The v6 controller has finished. The 15 runs have 570 stages, 15,885 updates, private predictions, logs, configurations, checkpoints and 15 final adapters. Rebuilding with scripts.v6.report from private records reproduced the entire public phase1 directory byte for byte. Historical checks also passed for 170 runs and 4,845 task records, and for the separate Cap3 comparison. See [historical opportunities](../../results/v7/audit/historical_audit.md) for the coverage audit and its limits. Historical scores never feed the online planner.
+
+The existing offline asset cache supplied Meta-Llama-3.1-8B-Instruct and CITB InstrDialog++ Order B. The input verifier checked the locked file hashes. The dataset revision, input digests and order seed are in [the lock](../../configs/v7/protocol_lock.json). No historical adapter is an initialization. Logs, data, checkpoints, model weights, adapters, generated text and local paths remain private.
+
+Preflight used one idle NVIDIA RTX 4090 D with 24,564 MiB, about 77 GiB of free workspace storage, Python 3.10.20, PyTorch 2.8.0 with CUDA 12.8, Transformers 4.48.3 and PEFT 0.20.0. All 106 tests passed. The separate GPU fixture used the actual model with a constructed replay state and 56 presentations per arm. C+ made zero rollout, teacher or JS calls. Joint generated twice, scored one student prefix and one reference prefix, and made two teacher calls. Peak allocated memory was 16,386,028,544 bytes. These fixtures are excluded from all outcomes.

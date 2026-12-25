@@ -167,6 +167,8 @@ def score_holdout_map(
     *,
     normalization_cfg: Optional[Dict[str, Any]] = None,
     max_new_tokens: int = 64,
+    probe_scores: Optional[Dict[int, Dict[str, float]]] = None,
+    source_shapes: Optional[Dict[int, str]] = None,
 ) -> List[Tuple[int, float]]:
     """Accuracy of each segment's train holdout. Does not take an eval split.
 
@@ -198,6 +200,11 @@ def score_holdout_map(
             segment_id=int(sid),
             normalization_cfg=cfg,
         )
+        if probe_scores is not None:
+            from methods.v7_monitor import observations
+            if source_shapes is None:
+                raise ValueError("Probes require training-reference shapes")
+            probe_scores[sid] = observations(sid, examples, _rows, source_shapes[sid])
         accs.append((int(sid), float(acc)))
     return accs
 

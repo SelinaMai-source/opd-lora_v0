@@ -113,6 +113,7 @@ def run_opsd_step(
     teacher_prototypes: Optional[List[Optional[Sequence[Mapping[str, Any]]]]] = None,
     teacher_prompts: Optional[List[str]] = None,
     diagnostics: bool = False,
+    v7_trace: bool = False,
 ) -> Dict[str, Any]:
     """
     One OPSD optimizer step (rollout + dual forward + divergence + backward + step).
@@ -236,6 +237,7 @@ def run_opsd_step(
             "loss": float(loss.detach().item()),
             "loss_tensor": loss,
             **({"diagnostic_rows": diagnostic_rows} if diagnostics else {}),
+            **({"v7_teacher_lengths": list(map(len, teacher_ids_list))} if v7_trace else {}),
             "rollout_token_total": int(rollout_token_total),
             "rollout_count": int(rollout_count),
         }

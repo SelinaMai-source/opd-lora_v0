@@ -1,0 +1,4 @@
+run_id,code,method,seed,source,lambda_opsd,conditional,config_sha256
+v7_Random-Swap_456,Random-Swap,Random-Swap,456,v4_shuffled_sddr_replay_instrdialogpp_seed456,0.2,True,5f72ed6a022389bbed2bc25e31318d0e2fc534e35133a5ffac10428788ce57b0
+v7_Random-Swap_42,Random-Swap,Random-Swap,42,v4_shuffled_sddr_replay_instrdialogpp_seed42,0.2,True,81e2ec1ebff400d67c9c6eb4b9dd4a724ada766bbd8d5b3504e774686cd76b32
+v7_Random-Swap_789,Random-Swap,Random-Swap,789,v4_shuffled_sddr_replay_instrdialogpp_seed789,0.2,True,10f44c0e69ae1223388a7c60a5dbaef59f996826cdbc28bf49e8edf6e635ba31

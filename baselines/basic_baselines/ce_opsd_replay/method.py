@@ -254,12 +254,14 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         self._memories.append(mem)
         self._current_memory = None
         if self.monitor == MONITOR_TRAIN_HOLDOUT:
-            if self.cfg.get("controlled_v6"):
+            if self.cfg.get("controlled_v6") or self.cfg.get("controlled_v7"):
                 from core.v6_timing import monitor
                 with monitor(metrics):
                     self._refresh_holdout_forgetting(model)
             else:
                 self._refresh_holdout_forgetting(model)
+        if self.cfg.get("controlled_v7"):
+            metrics["v7_probes"] = {sid: r["latest"] for sid, r in self._v7_monitor.items()}
         self._live_metrics = metrics
         metrics["replay_strategy"] = self.strategy
         metrics["transfer_slot"] = self.transfer_slot
@@ -833,12 +835,22 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         norm = self.cfg.get("eval_normalization") if isinstance(self.cfg.get("eval_normalization"), dict) else {}
         model_cfg = self.cfg.get("model") if isinstance(self.cfg.get("model"), dict) else {}
         max_new = int(model_cfg.get("gen_max_new_tokens", 64))
+        options = {}
+        if self.cfg.get("controlled_v7"):
+            if any(len(samples) != self.holdout_n for samples in self._holdouts.values()):
+                raise ValueError("Incorrect training probe count")
+            options = dict(source_shapes={m.segment_id: m.task_score_type for m in self._memories},
+                           probe_scores={})
         per_seg = score_holdout_map(
             model,
             self._holdouts,
             normalization_cfg=norm,
             max_new_tokens=max_new,
+            **options,
         )
+        if options:
+            from methods.v7_monitor import advance
+            advance(self._v7_monitor, options["probe_scores"])
         rows, mean_f, best = forgetting_from_accuracies(per_seg, self._holdout_best)
         self._holdout_best = best
         self._forgetting_by_segment = {int(row["segment_id"]): float(row["forgetting"]) for row in rows}

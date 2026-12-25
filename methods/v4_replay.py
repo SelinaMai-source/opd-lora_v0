@@ -57,7 +57,11 @@ class V4Replay(V31Replay):
         if self.task_cap is not None:
             if type(self.task_cap) is not int or self.task_cap < 1:
                 raise ValueError("sddr_task_cap must be a positive integer")
-            if (self.strategy != "sddr" or protocol.get("method_id") != "sddr_replay"
+            if cfg.get("controlled_v7"):
+                if (self.strategy != "sddr" or self.gate_scope != "open_replay"
+                        or protocol["policy"] != "fixed_sddr"):
+                    raise ValueError("Expected v7 capped SDDR")
+            elif (self.strategy != "sddr" or protocol.get("method_id") != "sddr_replay"
                     or self.gate_scope != "compat_replay" or self.lambda_opsd <= 0):
                 raise ValueError("The task cap is restricted to SDDR Replay-only")
         self.tau = float(replay.get("sddr_tau", 0.1))

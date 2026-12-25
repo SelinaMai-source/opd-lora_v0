@@ -79,6 +79,61 @@ def _prepare_v6(context, train_examples, eligibility, model, tokenizer, max_len,
     return encoded
 
 
+def reference_index_v7(context, index, ex):
+    """Reproduce v6 reference draws at the destination position, including swaps."""
+    return random.Random(_stream_seed(context, "reference", index)).randrange(len(_example_golds(ex)))
+
+
+def encoding_digest(enc):
+    """Hash the CE ids, unpadded attention mask and labels at a position."""
+    from methods.v31_replay import identity_hash
+    return identity_hash([enc.full_ids, [1] * len(enc.full_ids), enc.labels])
+
+
+def _invalid_v7(ce_gold, enc):
+    if not ce_gold.strip():
+        return "empty_reference"
+    if not _has_supervised(enc.labels[1:]):
+        return "no_ce_target"
+    if len(enc.full_ids) >= _LONG_SEQ_SKIP_OPSD:
+        return "length_limit"
+    return ""
+
+
+def encode_v7(context, index, ex, model, tokenizer, max_len):
+    """Shared by prospective replay planning and actual post-swap CE training."""
+    golds = _example_golds(ex)
+    idx = reference_index_v7(context, index, ex)
+    enc = _encode_supervised(model, tokenizer, ex.instruction, ex.input, golds[idx], max_len)
+    return golds, golds[idx], enc, idx, not _invalid_v7(golds[idx], enc)
+
+
+def _prepare_v7(context, train_examples, eligibility, model, tokenizer, max_len, metrics):
+    from methods.v31_replay import identity_hash
+
+    # Recompute after replacement. Never reuse stale labels, ids or attention masks.
+    selected = list(context["selected"])
+    encoded, indices, reasons, identities = [], [], [], []
+    for i, (ex, src, expected, chosen) in enumerate(zip(
+            train_examples, context["sources"], eligibility, selected, strict=True)):
+        golds, target, enc, idx, allowed = encode_v7(context, i, ex, model, tokenizer, max_len)
+        if expected != (src is not None and allowed) or type(chosen) is not bool or (chosen and not expected):
+            raise ValueError(f"Stale controlled_v7 eligibility or selection at position {i}")
+        indices.append(idx)
+        encoded.append((golds, target, enc))
+        reasons.append(_invalid_v7(target, enc))
+        identities.append(identity_hash([ex.instruction, ex.input, ex.outputs]))
+    if sum(selected) > 2 or (context["method"] == "C+" and any(selected)):
+        raise ValueError("Invalid controlled_v7 distillation budget")
+    metrics.update(v7_lengths=[len(enc.full_ids) for _, _, enc in encoded],
+                   v7_reference_indices=indices, v7_invalid_reasons=reasons,
+                   v7_sample_sha256=identities, v7_encoding_sha256=[encoding_digest(x[2]) for x in encoded],
+                   v7_eligible=list(eligibility), v7_selected=selected, v7_effective=[False]*len(encoded),
+                   v7_rollout_tokens=[0]*len(encoded), v7_prefixes=[], teacher_calls=0,
+                   opsd_skipped_selection=sum(eligibility)-sum(selected))
+    return encoded
+
+
 class CeOpsdMethod:
     """
     Same-step CE + on-policy OPSD: L = L_CE + λ L_OPSD.
@@ -122,7 +177,10 @@ class CeOpsdMethod:
         if type(self.short_answer_max_words) is not int or self.short_answer_max_words < 0:
             raise ValueError("Expected non-negative integer opsd.short_answer_max_words")
         self._opsd_eligible: Optional[List[bool]] = None
-        if self.gate_scope not in {"all", "compat_replay", "current_compat_replay"}:
+        scopes = {"all", "compat_replay", "current_compat_replay"}
+        if self.cfg.get("controlled_v7"):
+            scopes.add("open_replay")
+        if self.gate_scope not in scopes:
             raise ValueError("Unknown opsd.gate_scope")
         if self.gate_scope != "all" and self.student_tokens != "on_policy":
             raise ValueError("Gated OPSD requires on-policy rollouts")
@@ -200,8 +258,17 @@ class CeOpsdMethod:
                 raise ValueError("Diagnostics require one pass of labelled on-policy JSD presentations")
             diagnostics = Diagnostics(sources)
 
-        context = getattr(self, "v6_context", None)
-        if context is not None:
+        v7 = self.cfg.get("controlled_v7", False)
+        context = getattr(self, "v7_context" if v7 else "v6_context", None)
+        if v7:
+            from methods import v7_prefix
+
+            if (not context or epochs != 1 or eligibility is None or self.student_tokens != "on_policy"
+                    or self.lambda_opsd != (0. if context["method"] == "C+" else .2)
+                    or self.divergence != "jsd" or self.beta != .5 or not 0 < max_new <= 64):
+                raise ValueError("Invalid controlled_v7 training context")
+            encoded = _prepare_v7(context, train_examples, eligibility, model, tokenizer, max_len, metrics)
+        elif context is not None:
             if (epochs != 1 or eligibility is None or self.student_tokens != "on_policy"
                     or (context["method"] == "C") != (self.lambda_opsd == 0)):
                 raise ValueError("Expected one controlled_v6 replay pass with the registered CE/OPSD mode")
@@ -249,7 +316,8 @@ class CeOpsdMethod:
                     skipped_scope += len(opsd_rows) - len(in_scope)
                     opsd_rows = in_scope
                 if context is not None:
-                    opsd_rows = [r for r in opsd_rows if metrics["v6_selected"][r["presentation_index"]]]
+                    selected = metrics["v7_selected" if v7 else "v6_selected"]
+                    opsd_rows = [r for r in opsd_rows if selected[r["presentation_index"]]]
                 if apply_opsd and any(row["long"] for row in ce_rows):
                     torch.cuda.empty_cache()
 
@@ -278,25 +346,29 @@ class CeOpsdMethod:
                             raise ValueError("Expected one rollout per eligible presentation")
                         sampled_count += len(rollouts)
                         sampled_tokens += sum(map(len, rollouts))
-                        gates = []
-                        for row, ro in zip(opsd_rows, rollouts):
-                            if context is not None:
-                                metrics["v6_rollout_tokens"][row["presentation_index"]] = len(ro)
-                            pred = tokenizer.decode(ro, skip_special_tokens=True) if ro else ""
-                            if self.gate_scope == "all":
-                                row["teacher_gold"] = _pick_nearest_gold(pred, row["golds"])
-                            else:
-                                gold, f1 = _nearest_gold_with_f1(pred, row["golds"])
-                                row["teacher_gold"] = gold
-                                gates.append(rollout_gate(
-                                    pred, gold, f1, self.max_length_ratio,
-                                    require_positive_f1=self.require_positive_f1,
-                                    short_answer_max_words=self.short_answer_max_words,
-                                ))
-                        if gates:
-                            skipped_quality += len(gates) - sum(gates)
-                            opsd_rows = apply_example_gates(opsd_rows, gates)
-                            rollouts = apply_example_gates(rollouts, gates)
+                        if v7:
+                            opsd_rows, rollouts = v7_prefix.select_prefixes(
+                                opsd_rows, rollouts, tokenizer, max_new, _nearest_gold_with_f1, metrics)
+                        else:
+                            gates = []
+                            for row, ro in zip(opsd_rows, rollouts):
+                                if context is not None:
+                                    metrics["v6_rollout_tokens"][row["presentation_index"]] = len(ro)
+                                pred = tokenizer.decode(ro, skip_special_tokens=True) if ro else ""
+                                if self.gate_scope == "all":
+                                    row["teacher_gold"] = _pick_nearest_gold(pred, row["golds"])
+                                else:
+                                    gold, f1 = _nearest_gold_with_f1(pred, row["golds"])
+                                    row["teacher_gold"] = gold
+                                    gates.append(rollout_gate(
+                                        pred, gold, f1, self.max_length_ratio,
+                                        require_positive_f1=self.require_positive_f1,
+                                        short_answer_max_words=self.short_answer_max_words,
+                                    ))
+                            if gates:
+                                skipped_quality += len(gates) - sum(gates)
+                                opsd_rows = apply_example_gates(opsd_rows, gates)
+                                rollouts = apply_example_gates(rollouts, gates)
 
                 if hasattr(model, "model") and hasattr(model.model, "train"):
                     model.model.train()
@@ -336,9 +408,12 @@ class CeOpsdMethod:
                         do_step=False,
                         teacher_prototypes=teacher_protos,
                         diagnostics=diagnostics is not None,
+                        **({"v7_trace": True} if v7 else {}),
                     )
                     if not step.get("skipped"):
-                        if context is not None:
+                        if v7:
+                            v7_prefix.record_forward(metrics, opsd_rows, rollouts, step)
+                        elif context is not None:
                             # run_opsd_step makes one batched teacher forward over nonempty continuations.
                             metrics["teacher_calls"] += 1
                             for row, ro in zip(opsd_rows, rollouts, strict=True):
@@ -431,7 +506,9 @@ class CeOpsdMethod:
                 opsd_effective_tokens=rollout_token_total,
                 rollout_mean_tokens=sampled_tokens / max(1, sampled_count),
             )
-        if context is not None:
+        if v7:
+            v7_prefix.summarize(metrics)
+        elif context is not None:
             if (sum(metrics["v6_selected"]) != sampled_count
                     or sum(metrics["v6_rollout_tokens"]) != sampled_tokens
                     or sum(metrics["v6_effective"]) != rollout_count):
