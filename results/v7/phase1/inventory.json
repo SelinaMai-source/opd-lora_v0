@@ -1,0 +1,61 @@
+{
+  "training_sha": "01ee8bbf79edeee4c318f42dbf2cf9e23809545f",
+  "completed": 12,
+  "decision": "RED",
+  "status": "manual_review",
+  "auto_continue": false,
+  "per_file_manifest_sha256": "b31805cf18a6b5457857ab9621fb13f2709f818c8bbdbc666fc0153f09df04a5",
+  "files": 1568,
+  "total_bytes": 17537823896,
+  "categories": {
+    "adapter": {
+      "files": 12,
+      "bytes": 327361824
+    },
+    "benchmark": {
+      "files": 2,
+      "bytes": 9368351
+    },
+    "checkpoint_with_optimizer": {
+      "files": 12,
+      "bytes": 1001310916
+    },
+    "configuration": {
+      "files": 36,
+      "bytes": 86174
+    },
+    "logs": {
+      "files": 49,
+      "bytes": 58726458
+    },
+    "model": {
+      "files": 11,
+      "bytes": 16069722717
+    },
+    "other": {
+      "files": 75,
+      "bytes": 544052
+    },
+    "predictions": {
+      "files": 456,
+      "bytes": 39429561
+    },
+    "preflight": {
+      "files": 3,
+      "bytes": 8619
+    },
+    "stage_metrics": {
+      "files": 912,
+      "bytes": 31265224
+    }
+  },
+  "checks": [
+    "input_hashes",
+    "config_identity",
+    "logged_exchange_and_prefix_assignment",
+    "adapter_hash",
+    "checkpoint_state",
+    "finite_adam_moments",
+    "terminal_queue"
+  ]
+}

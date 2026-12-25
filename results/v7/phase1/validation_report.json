@@ -1,0 +1,170 @@
+{
+  "completed": 12,
+  "git_sha": "01ee8bbf79edeee4c318f42dbf2cf9e23809545f",
+  "counts": {
+    "stages": 456,
+    "presentations": 25404,
+    "replay_slots": 4884,
+    "updates": 12708,
+    "final_predictions": 22680
+  },
+  "verified_cells": [
+    {
+      "run_id": "v7_Cplus_456",
+      "adapter_sha256": "e4f7d315eadf292ce5bc1466a7ae8eb2da26b4b54db88ae231c8197784d4169e",
+      "config_sha256": "aaba3d0508ca271f675de55e442ad2f497a23f5b3e40a7b146086106fc04df30",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 0,
+      "effective_js": 0
+    },
+    {
+      "run_id": "v7_Cplus_42",
+      "adapter_sha256": "f74512161f4e6dcae4782e33d8ebe0dc0f732deffa752a3789103d71815fe8aa",
+      "config_sha256": "449e21cc621bdf8e2c6baa4735e4961d1f2e7bce078d44c3025fdf0e76284080",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 0,
+      "effective_js": 0
+    },
+    {
+      "run_id": "v7_Cplus_789",
+      "adapter_sha256": "6849cbbd76d404e6b5acb6a9295db3abcc2c3d8dd585f260e8f0e1ba69f9a1aa",
+      "config_sha256": "23a49abaa95e90f1cb7a0dfb5e97f00e946846f5636086ec82b901f8c4568afc",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 0,
+      "effective_js": 0
+    },
+    {
+      "run_id": "v7_Local_456",
+      "adapter_sha256": "3884e161411604ca02debb76b69102c3ace93d9cc85d1463e7664c63ba989cf7",
+      "config_sha256": "a4bb9d81e186e6a713dc6e1e94d8e9d74e7ef255f0dc2a58b0ea8abe1a29acb9",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_Local_42",
+      "adapter_sha256": "413a2c38b058f37a9e5dc0b7ef2e4693d7bfc39bbd00e8d56487bc237aa1677e",
+      "config_sha256": "7ab2d0550c73cd54bc686f524031d8d6b03494a6601444fc06679bbfa68b3abe",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_Local_789",
+      "adapter_sha256": "d19060ea740f8b6215e9d6641a2f04e5e6f3b94813f1f89969af7ad2c9cb753e",
+      "config_sha256": "6474cdf57421baf3b1abfacc87cba84768952c645d7569a4fe98b7f537006825",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_CE-Swap_456",
+      "adapter_sha256": "a3722212d0e7cb2ffe04081c3a2b755d87d38d7600328674896603f335d538dc",
+      "config_sha256": "3b51758a613661406098824917e743c941a99a02b582cca7bdf26a5811712f47",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_CE-Swap_42",
+      "adapter_sha256": "5aa208080cfda8f236eb3af9762c227a93bf3541b15b214e0523e6a3207a9327",
+      "config_sha256": "4639caf2963eb1583cf48dee5616333e5c4c462886cb39e6df8f13211880201c",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_CE-Swap_789",
+      "adapter_sha256": "70911806fdceb35e0379f142c5d3a17934cab18d2fae87c95b6066f8a26a2f19",
+      "config_sha256": "d87700b473b60e2bdc99e354af510683419f9f7a0d1fc26d2d80b6dfadca996c",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_Joint_456",
+      "adapter_sha256": "c2a8d284a72eb2d3d202633f701a3e8de92a5b23f3abedb26796cd90cb1ff904",
+      "config_sha256": "fde9912be19f481054c2cbc8f6f96cb8b6edbcdb94d5acde0afd63bf57f0c7c2",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_Joint_42",
+      "adapter_sha256": "3dd95669726ecda44f42146053152061b376e16b29c04ca55564c4038ec56836",
+      "config_sha256": "8eed724d140450b1de7d00e4c36e6f84507cf526fe73cf8f8b5c7d070f863ea4",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    },
+    {
+      "run_id": "v7_Joint_789",
+      "adapter_sha256": "18029b9f17a9f32d9a5f2b3e968423c761d4173337cb218a4a46a1b325bf23f9",
+      "config_sha256": "10bd3be8630694315a1e3b4aab1e753ca04ad38273bf04c3e127e6499ae258fb",
+      "stages": 38,
+      "presentations": 2117,
+      "replay_slots": 407,
+      "updates": 1059,
+      "final_predictions": 1890,
+      "rollouts": 73,
+      "effective_js": 73
+    }
+  ],
+  "checks": [
+    "raw_prediction_indices",
+    "strict_counts",
+    "diagonal_final",
+    "holdout_exclusion",
+    "source_hashes",
+    "post_exchange_encodings",
+    "distillation_assignment",
+    "prefix_counts",
+    "adapter_sha256",
+    "fixed_budget"
+  ],
+  "max_rollouts": 73
+}

@@ -1,3 +1,15 @@
+# Joint Replay and Distillation under fixed budgets
+
+**v7 Phase 1 finished with a RED decision.** The 12 registered core runs used Llama 3.1 8B Instruct on InstrDialog++ Order B. C+ led final accuracy in all three seeds. Joint raised the constrained priority objective, but fell short of both primary controls on mean final accuracy and severe forgetting. The experimental schedule ended at manual review. The conditional Random-Swap training runs were never triggered.
+
+[Final review](docs/v7/final_review.md) · [Per-seed results](results/v7/phase1/report.md) · [Mechanism diagnostics](results/v7/phase1/mechanisms.md) · [v6 comparison](results/v7/phase1/v6_vs_v7.md) · [Preregistration](docs/v7/preregistration.md) · [Reproduction](docs/v7/reproduction.md)
+
+![Joint and its controls on paired accuracy and Tail4 forgetting](results/v7/phase1/figures/paired_seeds.svg)
+
+Run `python -B -m scripts.v7.verify_results` from the repository root to check the public tables. The [training revision](https://github.com/SelinaMai-source/opd-lora_v0/commit/01ee8bbf79edeee4c318f42dbf2cf9e23809545f) precedes this release. Raw predictions, checkpoints, weights and logs remain private. A [digest of the private archive manifest](results/v7/phase1/inventory.json) accompanies the results.
+
+---
+
 # Replay selection and on-policy self-distillation in continual instruction tuning
 
 **Anonymous research artifact** &nbsp; · &nbsp; [Results](results/v4/acl_main/README.md) &nbsp; · &nbsp; [Experimental protocol](docs/protocol.md) &nbsp; · &nbsp; [Data and models](docs/resources.md) &nbsp; · &nbsp; [Failure analysis](results/v4/acl_main/order_b_cap3/report.md)

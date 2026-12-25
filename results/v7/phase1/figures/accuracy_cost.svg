@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7.2in" height="3.41538in" viewBox="0 0 780 370" role="img" aria-labelledby="title desc">
+<title id="title">Final accuracy and training cost</title><desc id="desc">Large symbols show method means. Small symbols show individual runs. Training time includes monitoring.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#142839">
+<rect x="0.00" y="0.00" width="780.00" height="370.00" fill="white"/>
+<text x="14.00" y="26.00" text-anchor="start" font-size="20" font-weight="700" fill="#142839">Final accuracy and training cost</text>
+<text x="14.00" y="49.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Large symbols show method means. Small symbols show individual runs. Training time includes monitoring.</text>
+<text x="16.00" y="78.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Final accuracy (%)</text>
+<line x1="61.00" y1="94.00" x2="61.00" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="61.00" y="332.00" text-anchor="middle" font-size="13" font-weight="400" fill="#142839">20</text>
+<line x1="144.75" y1="94.00" x2="144.75" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="144.75" y="332.00" text-anchor="middle" font-size="13" font-weight="400" fill="#142839">21</text>
+<line x1="228.50" y1="94.00" x2="228.50" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="228.50" y="332.00" text-anchor="middle" font-size="13" font-weight="400" fill="#142839">22</text>
+<line x1="312.25" y1="94.00" x2="312.25" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="312.25" y="332.00" text-anchor="middle" font-size="13" font-weight="400" fill="#142839">23</text>
+<line x1="396.00" y1="94.00" x2="396.00" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="396.00" y="332.00" text-anchor="middle" font-size="13" font-weight="400" fill="#142839">24</text>
+<line x1="61.00" y1="313.00" x2="396.00" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="50.00" y="317.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">30</text>
+<line x1="61.00" y1="258.25" x2="396.00" y2="258.25" stroke="#d4dfe6" stroke-width="1"/>
+<text x="50.00" y="262.25" text-anchor="end" font-size="13" font-weight="400" fill="#142839">35</text>
+<line x1="61.00" y1="203.50" x2="396.00" y2="203.50" stroke="#d4dfe6" stroke-width="1"/>
+<text x="50.00" y="207.50" text-anchor="end" font-size="13" font-weight="400" fill="#142839">40</text>
+<line x1="61.00" y1="148.75" x2="396.00" y2="148.75" stroke="#d4dfe6" stroke-width="1"/>
+<text x="50.00" y="152.75" text-anchor="end" font-size="13" font-weight="400" fill="#142839">45</text>
+<line x1="61.00" y1="94.00" x2="396.00" y2="94.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="50.00" y="98.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">50</text>
+<text x="229.00" y="357.00" text-anchor="middle" font-size="14" font-weight="700" fill="#142839">Training time (min)</text>
+<circle cx="157.87" cy="163.46" r="4" fill="#40566b" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>C+, seed 456 · 21.16 min · 43.66%</title></circle>
+<circle cx="104.04" cy="158.59" r="4" fill="#40566b" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>C+, seed 42 · 20.51 min · 44.10%</title></circle>
+<circle cx="122.86" cy="164.96" r="4" fill="#40566b" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>C+, seed 789 · 20.74 min · 43.52%</title></circle>
+<polygon points="156.18,278.34 163.38,278.34 163.38,285.54 156.18,285.54" fill="#1461a2" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Local, seed 456 · 21.18 min · 32.84%</title></polygon>
+<polygon points="270.02,160.75 277.22,160.75 277.22,167.95 270.02,167.95" fill="#1461a2" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Local, seed 42 · 22.54 min · 43.58%</title></polygon>
+<polygon points="214.13,190.54 221.33,190.54 221.33,197.74 214.13,197.74" fill="#1461a2" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Local, seed 789 · 21.87 min · 40.85%</title></polygon>
+<polygon points="195.56,172.17 200.16,180.77 190.96,180.77" fill="#007964" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>CE-Swap, seed 456 · 21.61 min · 42.40%</title></polygon>
+<polygon points="286.09,190.52 290.69,199.12 281.49,199.12" fill="#007964" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>CE-Swap, seed 42 · 22.69 min · 40.73%</title></polygon>
+<polygon points="203.56,199.77 208.16,208.37 198.96,208.37" fill="#007964" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>CE-Swap, seed 789 · 21.70 min · 39.88%</title></polygon>
+<polygon points="162.46,203.87 167.46,208.87 162.46,213.87 157.46,208.87" fill="#b63f08" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Joint, seed 456 · 21.21 min · 39.51%</title></polygon>
+<polygon points="308.38,283.00 313.38,288.00 308.38,293.00 303.38,288.00" fill="#b63f08" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Joint, seed 42 · 22.95 min · 32.28%</title></polygon>
+<polygon points="228.52,176.46 233.52,181.46 228.52,186.46 223.52,181.46" fill="#b63f08" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Joint, seed 789 · 22.00 min · 42.01%</title></polygon>
+<text x="429.00" y="78.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Three-seed means</text>
+<text x="429.00" y="109.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Method</text>
+<text x="610.00" y="109.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">Acc (%)</text>
+<text x="680.00" y="109.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">Min</text>
+<text x="763.00" y="109.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">Rollouts</text>
+<line x1="427.00" y1="118.00" x2="765.00" y2="118.00" stroke="#40566b" stroke-width="1"/>
+<circle cx="128.26" cy="162.34" r="8.5" fill="#40566b" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>C+ mean · 20.80 min · 43.76%</title></circle>
+<circle cx="436.00" cy="136.00" r="6.0" fill="#40566b" stroke="white" stroke-width="1.1" stroke-linejoin="round"></circle>
+<text x="450.00" y="140.00" text-anchor="start" font-size="13" font-weight="400" fill="#142839">C+</text>
+<text x="610.00" y="140.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">43.76</text>
+<text x="680.00" y="140.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">20.80</text>
+<text x="763.00" y="140.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">0.0</text>
+<line x1="427.00" y1="154.00" x2="765.00" y2="154.00" stroke="#d4dfe6" stroke-width="1"/>
+<polygon points="209.39,205.83 224.69,205.83 224.69,221.13 209.39,221.13" fill="#1461a2" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Local mean · 21.86 min · 39.09%</title></polygon>
+<polygon points="430.60,168.60 441.40,168.60 441.40,179.40 430.60,179.40" fill="#1461a2" stroke="white" stroke-width="1.1" stroke-linejoin="round"></polygon>
+<text x="450.00" y="178.00" text-anchor="start" font-size="13" font-weight="400" fill="#142839">Local</text>
+<text x="610.00" y="178.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">39.09</text>
+<text x="680.00" y="178.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">21.86</text>
+<text x="763.00" y="178.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">73.0</text>
+<line x1="427.00" y1="192.00" x2="765.00" y2="192.00" stroke="#d4dfe6" stroke-width="1"/>
+<polygon points="228.40,181.86 238.18,200.14 218.63,200.14" fill="#007964" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>CE-Swap mean · 22.00 min · 41.01%</title></polygon>
+<polygon points="436.00,204.50 442.90,217.40 429.10,217.40" fill="#007964" stroke="white" stroke-width="1.1" stroke-linejoin="round"></polygon>
+<text x="450.00" y="216.00" text-anchor="start" font-size="13" font-weight="400" fill="#142839">CE-Swap</text>
+<text x="610.00" y="216.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">41.01</text>
+<text x="680.00" y="216.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">22.00</text>
+<text x="763.00" y="216.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">73.0</text>
+<line x1="427.00" y1="230.00" x2="765.00" y2="230.00" stroke="#d4dfe6" stroke-width="1"/>
+<polygon points="233.12,215.48 243.75,226.11 233.12,236.73 222.50,226.11" fill="#b63f08" stroke="white" stroke-width="1.1" stroke-linejoin="round"><title>Joint mean · 22.06 min · 37.94%</title></polygon>
+<polygon points="436.00,242.50 443.50,250.00 436.00,257.50 428.50,250.00" fill="#b63f08" stroke="white" stroke-width="1.1" stroke-linejoin="round"></polygon>
+<text x="450.00" y="254.00" text-anchor="start" font-size="13" font-weight="400" fill="#142839">Joint</text>
+<text x="610.00" y="254.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">37.94</text>
+<text x="680.00" y="254.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">22.06</text>
+<text x="763.00" y="254.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">73.0</text>
+<line x1="427.00" y1="268.00" x2="765.00" y2="268.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="429.00" y="333.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Rollouts count sampled continuations per run.</text>
+<text x="429.00" y="353.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Accuracy is the macro mean over 38 tasks.</text>
+</g></svg>

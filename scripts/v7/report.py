@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import re
@@ -56,6 +57,11 @@ def _manifest():
             check(row["run_id"] not in cells, "duplicate registration")
             cells[row["run_id"]] = row["config_sha256"]
     check(set(cells) == {run_id(m, s) for m in METHODS for s in SEEDS}, "incorrect matrix")
+    configs = read(REPO/"configs/v7/registered_configs.json")
+    check(set(configs) == set(cells), "incomplete portable configurations")
+    for rid, cfg in configs.items():
+        portable = json.dumps(cfg, sort_keys=True, allow_nan=False).encode()
+        check(hashlib.sha256(portable).hexdigest() == cells[rid], rid+" configuration hash")
     return cells
 
 
@@ -476,7 +482,7 @@ def _report(runs, summary):
              "单张 RTX 4090 D，Llama 3.1 8B Instruct，InstrDialog++ 顺序 B。"
              "每次独立冷启动，使用 38 个任务、2,117 次呈现、407 次回放和 1,059 次优化更新。", "",
              "[环境与资产](../../../docs/v7/asset_audit.md) · [训练协议](../../../docs/v7/preregistration.md) · "
-             "[配置锁](../../../configs/v7/protocol_lock.json) · [两版对照](v6_vs_v7.md)", "",
+             "[完整配置](../../../configs/v7/registered_configs.json) · [复现与环境](../../../docs/v7/reproduction.md) · [两版对照](v6_vs_v7.md)", "",
              "## 逐种子结果", "",
              "Acc、Hist、Learn 按任务宏平均，Token F1 和 ROUGE-L 按终局样本平均。"
              "分数以百分数表示，BWT 和各遗忘量以百分点表示。前三十七个历史任务分别计算学习时到终局的正向降幅，"
@@ -537,11 +543,14 @@ def _report(runs, summary):
 
 def concentration(tasks, events):
     """Descriptive influence in the complete paired cells, never a substitute estimate."""
-    scores = defaultdict(dict)
-    names = {}
+    scores, counts = defaultdict(dict), defaultdict(dict)
+    sizes, names = {}, {}
     for r in tasks:
         i = int(r["task_index"])
-        scores[r["method"], int(r["seed"])][i] = float(r["Acc"])
+        key = r["method"], int(r["seed"])
+        scores[key][i] = float(r["Acc"])
+        counts[key][i] = int(r["final_strict_correct"])
+        check(sizes.setdefault(i, int(r["n_eval"])) == int(r["n_eval"]), "unpaired task totals")
         names[i] = r["task"].split("_")[0]
     rows = []
     for m in (*PRIMARY, "C+", OPTION):
@@ -549,12 +558,16 @@ def concentration(tasks, events):
             continue
         delta = [[100*(scores["Joint", s][i]-scores[m, s][i]) for i in range(38)] for s in SEEDS]
         task_means = [fmean(v) for v in zip(*delta)]
+        # All cells evaluate the same rows within each task. Count signed
+        # differences exactly so a cancellation cannot turn a tie into a win.
+        wins = sum(sum(counts["Joint", s][i] - counts[m, s][i] for s in SEEDS) > 0
+                   for i in range(38))
         biggest = max(range(38), key=task_means.__getitem__)
         by_seed = list(map(fmean, delta))
         rows.append(dict(comparator=m, delta_acc_pp=fmean(by_seed), delta_without_42_pp=fmean([by_seed[0], by_seed[2]]),
                          highest_task=names[biggest], largest_task_contribution_pp=task_means[biggest]/38,
                          delta_without_top_task_pp=fmean(task_means[:biggest]+task_means[biggest+1:]),
-                         positive_tasks=sum(v > 0 for v in task_means)))
+                         positive_tasks=wins))
     gold = [e for e in events if e["mode"] == "gold"]
     result = dict(by_comparator=rows, fallback_events=len(gold),
                   gold_js_token_share=_rate(sum(e["js_tokens"] for e in gold),
@@ -587,7 +600,7 @@ def _extra(summary):
                   f'参考额外位置共 {info["extra_gold_positions"]} 个，学生额外位置共 {info["extra_student_positions"]} 个。'
                   '这些量描述 token 负担。未单独计时两种路径，无法估计回退本身造成的净时延。', ""]
     if summary["core_complete"]:
-        lines += ["[冻结状态与恢复诊断](mechanisms.md) · [结论边界与后续建议](../../../docs/v7/final_review.md)", ""]
+        lines += ["[冻结状态与恢复诊断](mechanisms.md) · [结论、图表与后续建议](../../../docs/v7/final_review.md)", ""]
     return "\n".join(lines)
 
 

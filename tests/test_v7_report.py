@@ -73,6 +73,15 @@ def _run_evidence(root):
 
 
 class V7ReportTests(unittest.TestCase):
+    def test_task_wins_ignore_rounding_residual(self):
+        rows = []
+        for seed, change in zip(r.SEEDS, (15, -23, 8)):
+            for i in range(38):
+                for method, count in (("Local", 25), ("Joint", 25 + (change if i == 13 else int(i == 0)))):
+                    rows.append(dict(seed=seed, task_index=i, task=str(i), method=method,
+                                     n_eval=50, final_strict_correct=count, Acc=count/50))
+        self.assertEqual(r.concentration(rows, [])["by_comparator"][0]["positive_tasks"], 1)
+
     def test_private_reproduction_and_corruption(self):
         with tempfile.TemporaryDirectory() as path:
             root = Path(path)

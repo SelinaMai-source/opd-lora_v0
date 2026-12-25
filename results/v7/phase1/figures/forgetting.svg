@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7.2in" height="3.24923in" viewBox="0 0 780 352" role="img" aria-labelledby="title desc">
+<title id="title">Forgetting across historical tasks</title><desc id="desc">The accuracy drop from learning to the final stage is clipped at zero for each task. Lower is better.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#142839">
+<rect x="0.00" y="0.00" width="780.00" height="352.00" fill="white"/>
+<text x="14.00" y="26.00" text-anchor="start" font-size="20" font-weight="700" fill="#142839">Forgetting across historical tasks</text>
+<text x="14.00" y="49.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">The accuracy drop from learning to the final stage is clipped at zero for each task. Lower is better.</text>
+<text x="16.00" y="123.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">C+</text>
+<line x1="14.00" y1="141.00" x2="764.00" y2="141.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="16.00" y="170.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Local</text>
+<line x1="14.00" y1="188.00" x2="764.00" y2="188.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="16.00" y="217.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">CE-Swap</text>
+<line x1="14.00" y1="235.00" x2="764.00" y2="235.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="16.00" y="264.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Joint</text>
+<line x1="14.00" y1="282.00" x2="764.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="142.00" y="80.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Mean of all 37 drops</text>
+<text x="440.00" y="80.00" text-anchor="end" font-size="12" font-weight="400" fill="#40566b">Mean ± SD</text>
+<line x1="142.00" y1="94.00" x2="142.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="142.00" y="303.00" text-anchor="middle" font-size="13" font-weight="400" fill="#40566b">0</text>
+<line x1="234.00" y1="94.00" x2="234.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="234.00" y="303.00" text-anchor="middle" font-size="13" font-weight="400" fill="#40566b">5</text>
+<line x1="326.00" y1="94.00" x2="326.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="326.00" y="303.00" text-anchor="middle" font-size="13" font-weight="400" fill="#40566b">10</text>
+<rect x="142.00" y="110.00" width="77.67" height="16.00" fill="#40566b"/>
+<text x="440.00" y="123.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">4.22 ± 0.45</text>
+<rect x="142.00" y="157.00" width="149.42" height="16.00" fill="#1461a2"/>
+<text x="440.00" y="170.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">8.12 ± 5.06</text>
+<rect x="142.00" y="204.00" width="105.25" height="16.00" fill="#007964"/>
+<text x="440.00" y="217.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">5.72 ± 1.63</text>
+<rect x="142.00" y="251.00" width="176.61" height="16.00" fill="#b63f08"/>
+<text x="440.00" y="264.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">9.60 ± 4.67</text>
+<text x="466.00" y="80.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Tail4 · four largest drops</text>
+<text x="764.00" y="80.00" text-anchor="end" font-size="12" font-weight="400" fill="#40566b">Mean ± SD</text>
+<line x1="466.00" y1="94.00" x2="466.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="466.00" y="303.00" text-anchor="middle" font-size="13" font-weight="400" fill="#40566b">0</text>
+<line x1="558.00" y1="94.00" x2="558.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="558.00" y="303.00" text-anchor="middle" font-size="13" font-weight="400" fill="#40566b">25</text>
+<line x1="650.00" y1="94.00" x2="650.00" y2="282.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="650.00" y="303.00" text-anchor="middle" font-size="13" font-weight="400" fill="#40566b">50</text>
+<rect x="466.00" y="110.00" width="84.03" height="16.00" fill="#40566b"/>
+<text x="764.00" y="123.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">22.83 ± 4.31</text>
+<rect x="466.00" y="157.00" width="132.20" height="16.00" fill="#1461a2"/>
+<text x="764.00" y="170.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">35.92 ± 22.56</text>
+<rect x="466.00" y="204.00" width="117.17" height="16.00" fill="#007964"/>
+<text x="764.00" y="217.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">31.84 ± 5.52</text>
+<rect x="466.00" y="251.00" width="162.66" height="16.00" fill="#b63f08"/>
+<text x="764.00" y="264.00" text-anchor="end" font-size="13" font-weight="400" fill="#142839">44.20 ± 18.77</text>
+<text x="14.00" y="336.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Both panels show percentage points on separate scales. SD is the sample standard deviation across seeds.</text>
+</g></svg>

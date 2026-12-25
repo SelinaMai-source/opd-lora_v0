@@ -1,0 +1,2027 @@
+{
+  "v7_CE-Swap_42": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "CE-Swap",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_CE-Swap_42",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 42,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "CE-Swap",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_CE-Swap_42",
+      "seed": 42,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "CE-Swap"
+  },
+  "v7_CE-Swap_456": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "CE-Swap",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_CE-Swap_456",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 456,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "CE-Swap",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_CE-Swap_456",
+      "seed": 456,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "CE-Swap"
+  },
+  "v7_CE-Swap_789": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "CE-Swap",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_CE-Swap_789",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 789,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "CE-Swap",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_CE-Swap_789",
+      "seed": 789,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "CE-Swap"
+  },
+  "v7_Cplus_42": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.0
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Cplus",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Cplus_42",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 42,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "C+",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.0,
+      "method_id": "sddr_ce",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Cplus_42",
+      "seed": 42,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "C+"
+  },
+  "v7_Cplus_456": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.0
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Cplus",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Cplus_456",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 456,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "C+",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.0,
+      "method_id": "sddr_ce",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Cplus_456",
+      "seed": 456,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "C+"
+  },
+  "v7_Cplus_789": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.0
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Cplus",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Cplus_789",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 789,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "C+",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.0,
+      "method_id": "sddr_ce",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Cplus_789",
+      "seed": 789,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "C+"
+  },
+  "v7_Joint_42": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Joint",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Joint_42",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 42,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Joint",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Joint_42",
+      "seed": 42,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Joint"
+  },
+  "v7_Joint_456": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Joint",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Joint_456",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 456,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Joint",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Joint_456",
+      "seed": 456,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Joint"
+  },
+  "v7_Joint_789": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Joint",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Joint_789",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 789,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Joint",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Joint_789",
+      "seed": 789,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Joint"
+  },
+  "v7_Local_42": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Local",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Local_42",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 42,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Local",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Local_42",
+      "seed": 42,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Local"
+  },
+  "v7_Local_456": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Local",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Local_456",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 456,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Local",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Local_456",
+      "seed": 456,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Local"
+  },
+  "v7_Local_789": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Local",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Local_789",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 789,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Local",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Local_789",
+      "seed": 789,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Local"
+  },
+  "v7_Random-Swap_42": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Random-Swap",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Random-Swap_42",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 42,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Random-Swap",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Random-Swap_42",
+      "seed": 42,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Random-Swap"
+  },
+  "v7_Random-Swap_456": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Random-Swap",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Random-Swap_456",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 456,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Random-Swap",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Random-Swap_456",
+      "seed": 456,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Random-Swap"
+  },
+  "v7_Random-Swap_789": {
+    "baseline_name": "ce_opsd_replay",
+    "ce_opsd": {
+      "lambda_opsd": 0.2
+    },
+    "controlled_v7": true,
+    "data": {
+      "max_eval_examples_per_segment": -1,
+      "max_segments": -1,
+      "max_train_examples_per_segment": -1,
+      "split": "default",
+      "stream_format": "citb_processed"
+    },
+    "eval": {
+      "debug_max_examples": 0,
+      "eval_batch_size": 8,
+      "examples_per_task": 50,
+      "schedule": "diagonal_final"
+    },
+    "eval_normalization": {
+      "enable_infer_token_audit": false,
+      "format_normalize": true
+    },
+    "experiment_name": "Random-Swap",
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "enabled": true,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "mode": "baseline",
+    "model": {
+      "backbone_name": "llama31-8b-instruct",
+      "device": "cuda",
+      "gen_max_new_tokens": 64,
+      "hf_model_name_or_path": "${OPD_MODEL_ROOT}",
+      "mask_all_special_tokens_in_labels": false,
+      "mask_eos_token_in_labels": false,
+      "max_seq_len": 2048,
+      "torch_dtype": "bfloat16"
+    },
+    "opsd": {
+      "beta": 0.5,
+      "divergence": "jsd",
+      "gate_scope": "open_replay",
+      "log_diagnostics": false,
+      "max_length_ratio": 4.0,
+      "require_positive_f1": true,
+      "rollout_max_new_tokens": 64,
+      "rollout_temperature": 0.5,
+      "rollout_top_p": 1.0,
+      "short_answer_max_words": 0,
+      "teacher_format_constraint": true
+    },
+    "output": {
+      "run_name": "v7_Random-Swap_789",
+      "save_every_segment": true,
+      "save_final_adapter": true,
+      "save_segment_adapters": false,
+      "tracking": {
+        "use_wandb": false
+      },
+      "write_logs": true,
+      "write_tables": true
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "processed_stream_dir": "${OPD_DATA_ROOT}/instrdialogpp",
+      "processed_stream_file": "citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "project_root": ".",
+      "results_dir": "${OPD_RUN_ROOT}"
+    },
+    "replay": {
+      "budget_policy": "unified",
+      "buffer_k": 10,
+      "coverage_dedup": false,
+      "forgotten_ratio": 0.1,
+      "holdout_n": 5,
+      "holdout_seed": 456,
+      "k": 10,
+      "monitor": "train_holdout",
+      "neighbor_ratio": 0.1,
+      "ratio_definition": "mixed_batch",
+      "replay_ratio": 0.2,
+      "sddr_epsilon": 0.25,
+      "sddr_task_cap": 3,
+      "sddr_tau": 0.2,
+      "strategy": "sddr",
+      "target_fraction": 0.2,
+      "transfer_slot": "neighbor"
+    },
+    "seed": 789,
+    "teacher_proto": {
+      "mode": "none"
+    },
+    "train": {
+      "batch_size": 2,
+      "epochs_per_segment": 1,
+      "grad_clip_norm": null,
+      "log_every": 50,
+      "lr": 0.0002,
+      "weight_decay": 0.01
+    },
+    "v31": {
+      "acl_main": true,
+      "backbone": "llama",
+      "comparison_group": "shared_backbone",
+      "condition": "Random-Swap",
+      "diagnostics": false,
+      "evaluation_protocol_id": "v4_citb_heldout_cap50_diagonal_final",
+      "experiment_group": "jrd_phase1",
+      "external": false,
+      "gate_profile": "strict",
+      "gradient_checkpointing": true,
+      "lambda_opsd": 0.2,
+      "method_id": "sddr_replay",
+      "monitor_seed": 456,
+      "order_seed": 2027,
+      "perturbation": 0.0,
+      "policy": "fixed_sddr",
+      "run_id": "v7_Random-Swap_789",
+      "seed": 789,
+      "stage": 2,
+      "status": "planned",
+      "stream": "instrdialogpp",
+      "target_rho": 0.2,
+      "training_protocol_id": "controlled_v7",
+      "version": "v4"
+    },
+    "v7_method": "Random-Swap"
+  }
+}

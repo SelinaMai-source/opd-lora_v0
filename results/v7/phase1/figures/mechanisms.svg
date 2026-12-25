@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7.2in" height="4.24615in" viewBox="0 0 780 460" role="img" aria-labelledby="title desc">
+<title id="title">How the second distillation target is assigned</title><desc id="desc">A and B are the top two eligible replay sources. R is a redundant slot. C is the best eligible outside source.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#142839">
+<rect x="0.00" y="0.00" width="780.00" height="460.00" fill="white"/>
+<text x="14.00" y="26.00" text-anchor="start" font-size="20" font-weight="700" fill="#142839">How the second distillation target is assigned</text>
+<text x="14.00" y="49.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">A and B are the top two eligible replay sources. R is a redundant slot. C is the best eligible outside source.</text>
+<text x="14.00" y="82.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Policy when a swap is available</text>
+<text x="332.00" y="82.00" text-anchor="middle" font-size="14" font-weight="700" fill="#142839">CE slots</text>
+<text x="460.00" y="82.00" text-anchor="middle" font-size="14" font-weight="700" fill="#142839">JS targets</text>
+<text x="544.00" y="82.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Action</text>
+<line x1="14.00" y1="93.00" x2="764.00" y2="93.00" stroke="#d4dfe6" stroke-width="1"/>
+<polygon points="19.60,107.60 30.40,107.60 30.40,118.40 19.60,118.40" fill="#1461a2" stroke="white" stroke-width="1.1" stroke-linejoin="round"></polygon>
+<text x="42.00" y="118.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Local</text>
+<rect x="285.00" y="100.00" width="26.00" height="26.00" fill="#1461a2"/>
+<text x="298.00" y="118.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">A</text>
+<rect x="319.00" y="100.00" width="26.00" height="26.00" fill="#007964"/>
+<text x="332.00" y="118.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">B</text>
+<rect x="353.00" y="100.00" width="26.00" height="26.00" fill="#40566b"/>
+<text x="366.00" y="118.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">R</text>
+<rect x="430.00" y="100.00" width="26.00" height="26.00" fill="#1461a2"/>
+<text x="443.00" y="118.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">A</text>
+<rect x="464.00" y="100.00" width="26.00" height="26.00" fill="#007964"/>
+<text x="477.00" y="118.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">B</text>
+<line x1="398.00" y1="103.00" x2="398.00" y2="123.00" stroke="#d4dfe6" stroke-width="1.5"/>
+<text x="544.00" y="118.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Keep the original slots</text>
+<line x1="14.00" y1="134.00" x2="764.00" y2="134.00" stroke="#d4dfe6" stroke-width="1"/>
+<polygon points="25.00,146.50 31.90,159.40 18.10,159.40" fill="#007964" stroke="white" stroke-width="1.1" stroke-linejoin="round"></polygon>
+<text x="42.00" y="159.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">CE-Swap</text>
+<rect x="285.00" y="141.00" width="26.00" height="26.00" fill="#1461a2"/>
+<text x="298.00" y="159.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">A</text>
+<rect x="319.00" y="141.00" width="26.00" height="26.00" fill="#007964"/>
+<text x="332.00" y="159.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">B</text>
+<rect x="353.00" y="141.00" width="26.00" height="26.00" fill="#b63f08"/>
+<text x="366.00" y="159.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">C</text>
+<rect x="430.00" y="141.00" width="26.00" height="26.00" fill="#1461a2"/>
+<text x="443.00" y="159.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">A</text>
+<rect x="464.00" y="141.00" width="26.00" height="26.00" fill="#007964"/>
+<text x="477.00" y="159.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">B</text>
+<line x1="398.00" y1="144.00" x2="398.00" y2="164.00" stroke="#d4dfe6" stroke-width="1.5"/>
+<text x="544.00" y="159.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Replace R with C for CE</text>
+<line x1="14.00" y1="175.00" x2="764.00" y2="175.00" stroke="#d4dfe6" stroke-width="1"/>
+<polygon points="25.00,187.50 32.50,195.00 25.00,202.50 17.50,195.00" fill="#b63f08" stroke="white" stroke-width="1.1" stroke-linejoin="round"></polygon>
+<text x="42.00" y="200.00" text-anchor="start" font-size="14" font-weight="700" fill="#142839">Joint</text>
+<rect x="285.00" y="182.00" width="26.00" height="26.00" fill="#1461a2"/>
+<text x="298.00" y="200.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">A</text>
+<rect x="319.00" y="182.00" width="26.00" height="26.00" fill="#007964"/>
+<text x="332.00" y="200.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">B</text>
+<rect x="353.00" y="182.00" width="26.00" height="26.00" fill="#b63f08"/>
+<text x="366.00" y="200.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">C</text>
+<rect x="430.00" y="182.00" width="26.00" height="26.00" fill="#1461a2"/>
+<text x="443.00" y="200.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">A</text>
+<rect x="464.00" y="182.00" width="26.00" height="26.00" fill="#b63f08"/>
+<text x="477.00" y="200.00" text-anchor="middle" font-size="14" font-weight="700" fill="white">C</text>
+<line x1="398.00" y1="185.00" x2="398.00" y2="205.00" stroke="#d4dfe6" stroke-width="1.5"/>
+<text x="544.00" y="200.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Also move JS from B to C</text>
+<line x1="14.00" y1="216.00" x2="764.00" y2="216.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="14.00" y="244.00" text-anchor="start" font-size="16" font-weight="700" fill="#142839">Observed events pooled over the three seeds</text>
+<text x="14.00" y="271.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Method</text>
+<text x="213.00" y="271.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">Swaps</text>
+<text x="328.00" y="271.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">JS on C</text>
+<text x="458.00" y="271.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">All JS</text>
+<text x="588.00" y="271.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">Gold JS</text>
+<text x="751.00" y="271.00" text-anchor="end" font-size="13" font-weight="400" fill="#40566b">Probe change (pp)</text>
+<line x1="14.00" y1="281.00" x2="764.00" y2="281.00" stroke="#40566b" stroke-width="1"/>
+<text x="14.00" y="303.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Local</text>
+<text x="213.00" y="303.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">0</text>
+<text x="328.00" y="303.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">0</text>
+<text x="458.00" y="303.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">219</text>
+<text x="588.00" y="303.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">58</text>
+<text x="751.00" y="303.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">—</text>
+<line x1="14.00" y1="313.00" x2="764.00" y2="313.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="14.00" y="336.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">CE-Swap</text>
+<text x="213.00" y="336.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">64</text>
+<text x="328.00" y="336.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">0</text>
+<text x="458.00" y="336.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">219</text>
+<text x="588.00" y="336.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">71</text>
+<text x="751.00" y="336.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">+0.78</text>
+<line x1="14.00" y1="346.00" x2="764.00" y2="346.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="14.00" y="369.00" text-anchor="start" font-size="14" font-weight="400" fill="#142839">Joint</text>
+<text x="213.00" y="369.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">65</text>
+<text x="328.00" y="369.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">65</text>
+<text x="458.00" y="369.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">219</text>
+<text x="588.00" y="369.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">70</text>
+<text x="751.00" y="369.00" text-anchor="end" font-size="14" font-weight="400" fill="#142839">+1.46</text>
+<line x1="14.00" y1="379.00" x2="764.00" y2="379.00" stroke="#d4dfe6" stroke-width="1"/>
+<text x="14.00" y="403.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">The diagram shows only the affected CE and JS slots. JS counts effective rows. Gold JS uses a reference prefix.</text>
+<text x="14.00" y="424.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Probe change averages the incoming source’s change over each swap stage. A dash indicates no swaps.</text>
+<text x="14.00" y="445.00" text-anchor="start" font-size="13" font-weight="400" fill="#40566b">Training trajectories can diverge, so changes on selected sources are descriptive.</text>
+</g></svg>
