@@ -32,9 +32,9 @@ v6f_llama_D_C_789,llama,D,C,789,2,v6-final,260b7cf3d0f4c6ef10aa750f617d8029c9143
 v6f_llama_D_Cplus_456,llama,D,C+,456,2,v6-final,870103d069a18168d0932f501ca718c6f0a351183d7ec03eabc22e4fd5b9c20c,1
 v6f_llama_D_Cplus_42,llama,D,C+,42,2,v6-final,b1043764caab0605cff5bb1498e8d3171530645fba621b780d8f2c7fc3612f0b,1
 v6f_llama_D_Cplus_789,llama,D,C+,789,2,v6-final,eba90a0363be44e387c0137434a21f65b9b2e89575ccc048dbe53d2e60e4fb5d,1
-v6f_llama_D_U3_456,llama,D,U3,456,2,v6-final,6d1f4e4f18dc2f1b4b9bab6c51e4d3d269b94b298a6f0b6b6d8638e4a800a882,0
-v6f_llama_D_U3_42,llama,D,U3,42,2,v6-final,1cdedb31901960517b7256159163b3cc090b22b0b59843dd01b583ae7c1bcfa1,0
-v6f_llama_D_U3_789,llama,D,U3,789,2,v6-final,5f52d5fca6b40f1fb19ef5302e60dd4e0bdf64bd318f9ee3a0e9fcb9c0dbb7a8,0
+v6f_llama_D_U3_456,llama,D,U3,456,2,v6-final,6d1f4e4f18dc2f1b4b9bab6c51e4d3d269b94b298a6f0b6b6d8638e4a800a882,1
+v6f_llama_D_U3_42,llama,D,U3,42,2,v6-final,1cdedb31901960517b7256159163b3cc090b22b0b59843dd01b583ae7c1bcfa1,1
+v6f_llama_D_U3_789,llama,D,U3,789,2,v6-final,5f52d5fca6b40f1fb19ef5302e60dd4e0bdf64bd318f9ee3a0e9fcb9c0dbb7a8,1
 v6f_llama_C_D_456,llama,C,D,456,3,v6-final,3a0312883019d95d2dbdd9967ce8a5e0c6d202d09e0bc8911fbfc772cc901716,0
 v6f_llama_C_D_42,llama,C,D,42,3,v6-final,3254304634e3ea2dcd15e61e3b2b78d022941d7586ef47fd5781dbfe9b12a51e,0
 v6f_llama_C_D_789,llama,C,D,789,3,v6-final,60b1833b8116dcea25a038bc41ef7289fd9a7c412cb03293c33b19a5d4a61b48,0
