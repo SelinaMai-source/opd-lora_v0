@@ -1,0 +1,52 @@
+{
+  "trained": 18,
+  "historical": 15,
+  "evaluated": 0,
+  "failures": 0,
+  "training_sha": "bb63b7168752abdd2d10a83c0e5d3e3144f78a61",
+  "queue_status": "running",
+  "auto_continue": true,
+  "phases": {
+    "training": 51,
+    "independent_eval": 153
+  },
+  "registered_new_totals": {
+    "stages": 684,
+    "updates": 19062,
+    "presentations": 38106,
+    "replays": 7326,
+    "final_predictions": 34020
+  },
+  "evaluation_predictions": 0,
+  "files": {
+    "compute_costs.csv": "6eb60ac00eb15a0f0a1c6dfb78a18a73cfdb807cbd89ad448ff28781ab66dba4",
+    "concentration_correlations.csv": "298af8dc84269c9f8da20514a0bafcb4b78ec26405dcd8d582566d3e965c12ee",
+    "concentration_diagnostics.csv": "b24ef404fc0a59f5936a035642b0296363a27a731b1d4063fd763c6e7b83f940",
+    "coverage.csv": "4e317e019a520cf650f263a0ca49bfb0d523088a3b3c1e5dcef090fbce3c52dc",
+    "failure_log.csv": "7177fedd1b5ee7ecec597a92f838dc99b8cde4980f8e259d9e7bef27df0cc10b",
+    "interaction_2x2.csv": "d31b7532701de75ef63ae8a0de9e910f0e8a163ac4ae7997683d822b672347b7",
+    "label_distribution.csv": "e48096d84d9027ac372bcc928d4bc312bae5174fc8ffec265280c57caa3bdd90",
+    "latex/compute.tex": "d76802845dba72666a48847c261d87b96eb6e26345ae73dfd4ef6abb65bf968a",
+    "latex/main.tex": "40d88abec59a5846239ce3719db0e1bdd5919587d4840385616546e507793144",
+    "latex/paired.tex": "c2c5419348aa48b698adb6c5f38daf2fff4920f6e6a231d5f4bf1b95e5b0601e",
+    "leave_one_out.csv": "1fa8dffb914483f3b4bf7e644ab530c642925b052c564a70f1fbee96ac098f88",
+    "leave_one_task_B.csv": "6ed9d9a122df3d8bc00cb051c08fe5f8bda3ea60b5f3e577c1db1a16809ab265",
+    "leave_one_task_BCD.csv": "9d92858516bfd5940a253bfc00d91b9333d70d7210666b74c5b8a963273998e2",
+    "leave_one_task_C.csv": "4ff52774fe1bcf3f6de05c655ddb4e0adff2645e6d26bfdff89f3e79c75c5cdb",
+    "leave_one_task_CD.csv": "d0b667e1851eb6c092e7e4bae3eebaefb9d5f28484db7a601f11cfd821b89ff8",
+    "leave_one_task_D.csv": "428e02d51e91af5074dc01adce4d841fbbe40eabbbcc769cf2a507872d99a9ec",
+    "mechanism_groups.csv": "e467d236698729cf89b3f33ccd948268207434541100764303ad1604b6f6798a",
+    "mechanism_runs.csv": "16235fcbe38462a75b3e7619477782f1831fc0456878d1a67deb926d598984a1",
+    "order_averaged_seeds.csv": "694d16eaf5bbfab7c2cd57ec6dcc9af3ef91e81666b97cfb16732017f4375531",
+    "overlap_audit.json": "0dab4a46dbaa554d8884e1be3f822006262665626546ea02673cb3ca910a21ea",
+    "paired_comparisons.csv": "a7c7839f5e02468f19be30fce65f6bfb563ed6f06513f7b508d37950b9fc5ee2",
+    "report.md": "397e414eb3b79e6d39cf25eb23888ddb392eb20644a3b466d7ed35d7dbf9048e",
+    "runs.csv": "8df487f13ac952753fe58020bd889e9dc451c62f51473c6d2e2e84492ce7e1ec",
+    "summary.csv": "db67fc3c3f0fbd3466823cb00d4e7669730262500984fec8b6c8c8cf4d0d5221",
+    "tail_sensitivity.csv": "3368336407a93cf313f6aff150404ff1e10cdc7459a49ff432cca3c53d5e8556",
+    "tasks.csv": "0a763534275cdf0b6013b037f31ffc9d10945f166af36e5c7cae9ba486dc78ac",
+    "tv_bound_audit.csv": "a72a1e2c6d593539d68606fd37bde7ecdf29f771a53f19c98e10f4a19dc662ec",
+    "tv_by_mixture.csv": "f286ab1929eefe0fcae3febe4bfc67a72590541f199c90aa2ff7d1b14b594b98",
+    "worst_order.csv": "f7c60d166368cf7a89df5f886f874a1b29af367167af7499ec250f165df6ad35"
+  }
+}

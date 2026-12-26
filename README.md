@@ -1,3 +1,11 @@
+# Controlled replay and distillation study
+
+[Latest measured results](results/v6_final/report.md) · [Coverage](results/v6_final/coverage.csv) · [Preregistration](docs/v6_final/preregistration.md) · [Reproduction](docs/v6_final/reproduction.md) · [Training commit](https://github.com/SelinaMai-source/opd-lora_v0/commit/bb63b7168752abdd2d10a83c0e5d3e3144f78a61)
+
+The v6-final branch tracks 51 registered training runs and three independent inference modes for 51 final adapters. It reuses the verified v6 Order B archive. The [current validation record](results/v6_final/validation.json) lists completed cells and artifact digests. [Sampling diagnostics](docs/v6_final/mechanisms.md), [paired statistics](docs/v6_final/statistics.md) and [fresh test construction](docs/v6_final/fresh.md) document the analysis. Original v4 results below remain available separately.
+
+---
+
 # Replay selection and on-policy self-distillation in continual instruction tuning
 
 **Anonymous research artifact** &nbsp; · &nbsp; [Results](results/v4/acl_main/README.md) &nbsp; · &nbsp; [Experimental protocol](docs/protocol.md) &nbsp; · &nbsp; [Data and models](docs/resources.md) &nbsp; · &nbsp; [Failure analysis](results/v4/acl_main/order_b_cap3/report.md)
