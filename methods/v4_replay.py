@@ -57,9 +57,13 @@ class V4Replay(V31Replay):
         if self.task_cap is not None:
             if type(self.task_cap) is not int or self.task_cap < 1:
                 raise ValueError("sddr_task_cap must be a positive integer")
-            if (self.strategy != "sddr" or protocol.get("method_id") != "sddr_replay"
-                    or self.gate_scope != "compat_replay" or self.lambda_opsd <= 0):
-                raise ValueError("The task cap is restricted to SDDR Replay-only")
+            final_ce = (cfg.get("controlled_v6") and cfg.get("v6_final")
+                        and cfg["v6_method"] in {"C+", "U3", "Cap-only"}
+                        and protocol.get("method_id") == "sddr_ce" and self.lambda_opsd == 0.)
+            if self.strategy != "sddr" or not (final_ce or (
+                    protocol.get("method_id") == "sddr_replay"
+                    and self.gate_scope == "compat_replay" and self.lambda_opsd > 0)):
+                raise ValueError("The task cap is restricted to SDDR Replay-only or registered v6-final CE")
         self.tau = float(replay.get("sddr_tau", 0.1))
         self.epsilon = float(replay.get("sddr_epsilon", 0.25))
         sddr_probabilities([], {}, set(), tau=self.tau, epsilon=self.epsilon)
@@ -106,14 +110,17 @@ class V4Replay(V31Replay):
         # Equal strings in different tasks must not swap source labels.
         return next((mem for mem in self._memories if any(e is ex for e in mem.examples)), None)
 
+    def _source_probabilities(self, ids, compatible):
+        return sddr_probabilities(ids, self._forgetting_by_segment, compatible,
+                                  tau=self.tau, epsilon=self.epsilon)
+
     def _select_sddr_replay(self, n, *, rng):
         pools = {mem.segment_id: list(mem.examples) for mem in self._memories if mem.examples}
         compatible = set(self._compatible_ids_by_segment())
         picks = []
         while pools and len(picks) < n:
             ids = list(pools)
-            probs = sddr_probabilities(ids, self._forgetting_by_segment, compatible,
-                                       tau=self.tau, epsilon=self.epsilon)
+            probs = self._source_probabilities(ids, compatible)
             sid = rng.choices(ids, weights=probs, k=1)[0]
             ex = pools[sid].pop(rng.randrange(len(pools[sid])))
             picks.append(ReplayPick(ex, "sddr", sid, ex.instruction, ex.input))
@@ -142,8 +149,7 @@ class V4Replay(V31Replay):
             ids = [sid for sid in remaining if remaining[sid] and used[sid] < limit]
             if not ids:
                 raise RuntimeError("Cannot reallocate the replay budget within the task cap")
-            probs = sddr_probabilities(ids, self._forgetting_by_segment, compatible,
-                                       tau=self.tau, epsilon=self.epsilon)
+            probs = self._source_probabilities(ids, compatible)
             sid = rng.choices(ids, weights=probs, k=1)[0]
             ex = remaining[sid].pop(rng.randrange(len(remaining[sid])))
             picks[i] = ReplayPick(ex, "sddr", sid, ex.instruction, ex.input)
@@ -187,8 +193,7 @@ class V4Replay(V31Replay):
         )
         if self.strategy == "sddr":
             ids = [m.segment_id for m in self._memories if m.examples]
-            probs = sddr_probabilities(ids, self._forgetting_by_segment, compatible,
-                                       tau=self.tau, epsilon=self.epsilon)
+            probs = self._source_probabilities(ids, compatible)
             self._last_replay_log.update(
                 selector_note="training-holdout degradation softmax plus compatible uniform",
                 allocator_n_related=0, allocator_n_degraded=0,

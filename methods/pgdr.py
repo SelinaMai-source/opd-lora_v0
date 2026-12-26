@@ -167,6 +167,7 @@ def score_holdout_map(
     *,
     normalization_cfg: Optional[Dict[str, Any]] = None,
     max_new_tokens: int = 64,
+    probes: Optional[Dict[str, Dict[str, int]]] = None,
 ) -> List[Tuple[int, float]]:
     """Accuracy of each segment's train holdout. Does not take an eval split.
 
@@ -198,6 +199,19 @@ def score_holdout_map(
             segment_id=int(sid),
             normalization_cfg=cfg,
         )
+        if probes is not None:
+            # Read results from the existing monitor pass, before test evaluation.
+            from methods.v31_replay import identity_hash
+
+            values = {}
+            for ex, row in zip(examples, _rows, strict=True):
+                if (ex.instruction, ex.input) != (row["instruction"], row["input_text"]):
+                    raise ValueError("Unexpected monitor order")
+                key = identity_hash([ex.instruction, ex.input, ex.outputs])
+                values[key] = int(row["strict_match"])
+            if len(values) != len(examples) or sum(values.values()) / len(values) != acc:
+                raise ValueError("Probe counts disagree with the v6 training monitor")
+            probes[str(sid)] = values
         accs.append((int(sid), float(acc)))
     return accs
 

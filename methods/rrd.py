@@ -7,7 +7,15 @@ from methods.v31_replay import identity_hash
 from methods.v4_replay import V4Replay, sddr_probabilities
 
 
-def stability(rows, counts, compatible, *, tau, epsilon):
+# tau, nominal cap and the v6 supervision path. U3 ignores tau and epsilon.
+FINAL_ARMS = {
+    "C": (.1, None, "C"), "D": (.1, None, "D"),
+    "C+": (.2, 3, "C"), "D+": (.2, 3, "D"),
+    "U3": (.2, 3, "C"), "Temp-only": (.2, None, "C"), "Cap-only": (.1, 3, "C"),
+}
+
+
+def stability(rows, counts, compatible, *, tau, epsilon, uniform=False):
     """Evaluate the full one-answer Hamming ball using Python binary64 floats.
 
     The latest task is observed for the first time. Its initial best is
@@ -28,6 +36,8 @@ def stability(rows, counts, compatible, *, tau, epsilon):
             raise ValueError("Stale or post-update monitor peak")
 
     def distribution(d):
+        if uniform:
+            return [1./len(ids)] * len(ids) if ids else []
         return sddr_probabilities(ids, d, compatible, tau=tau, epsilon=epsilon)
 
     p = distribution(drops)
@@ -85,11 +95,33 @@ class ControlledReplay(V4Replay):
         self._v6_monitor_rows = []
         self._v6_original_ids = {}
         self.code = cfg["v6_method"]
-        if (self.strategy != "sddr" or self.epsilon != .25
+        self.final = bool(cfg.get("v6_final"))
+        self.supervision = self.code
+        if self.final:
+            tau, cap, self.supervision = FINAL_ARMS[self.code]
+            ce = self.supervision == "C"
+            if (not cfg.get("controlled_v6") or self.strategy != "sddr" or self.epsilon != .25
+                    or (self.tau, self.task_cap) != (tau, cap)
+                    or self.protocol["method_id"] != ("sddr_ce" if ce else "sddr_replay")
+                    or self.lambda_opsd != (0. if ce else .2)
+                    or (not ce and self.gate_scope != "compat_replay")):
+                raise ValueError("Unexpected v6-final replay parameters")
+        elif (self.strategy != "sddr" or self.epsilon != .25
                 or (self.tau, self.task_cap) != ((.2, 3) if self.code == "M+" else (.1, None))
                 or self.lambda_opsd != (0. if self.code == "C" else .2)
                 or (self.code != "C" and self.gate_scope != "compat_replay")):
             raise ValueError("Unexpected Phase 1 replay parameters")
+
+    def _source_probabilities(self, ids, compatible):
+        if self.final and self.code == "U3":
+            # Uniform by source at each draw, including legal overflow destinations.
+            return [1. / len(ids)] * len(ids) if ids else []
+        return super()._source_probabilities(ids, compatible)
+
+    def _redistribute_overflow(self, picks, remaining, compatible, budget, rng):
+        if self.final:
+            self._pre_cap = [p.source_segment_id for p in picks]
+        super()._redistribute_overflow(picks, remaining, compatible, budget, rng)
 
     def _refresh_holdout_forgetting(self, model):
         super()._refresh_holdout_forgetting(model)
@@ -102,7 +134,7 @@ class ControlledReplay(V4Replay):
         self._v6_stage = sid
         history = {m.segment_id: len(self._holdouts[m.segment_id]) for m in self._memories}
         self._v6_scores = stability(self._v6_monitor_rows, history, set(self._compatible_ids_by_segment()),
-                                    tau=self.tau, epsilon=self.epsilon)
+                                    tau=self.tau, epsilon=self.epsilon, uniform=self.code == "U3")
         if {k: v["degradation"] for k, v in self._v6_scores.items()} != self._forgetting_by_segment:
             raise ValueError("Selection and gate have different monitor histories")
         original = str(segment.sampling_id)
@@ -127,6 +159,20 @@ class ControlledReplay(V4Replay):
             sources[pos] = original
             slots.append(dict(position=pos, source=original, source_name=name, stage=sid, sha256=sha))
         log.update(v6_monitor=scores, v6_slots=slots)
+        if self.final:
+            # A missing eleventh example from the first memory is repeated by
+            # the inherited shortfall allocator after the cap redistribution.
+            realized = [p.source_segment_id for p in picks]
+            initial = list(realized)
+            if self.task_cap is not None:
+                initial[:len(self._pre_cap)] = self._pre_cap
+            changed = [i for i, (a, b) in enumerate(zip(initial, realized, strict=True)) if a != b]
+            if changed != log.get("sddr_overflow_draw_indices", []):
+                raise RuntimeError("Reallocated sources disagree with actual replay")
+            log.update(initial_draw_stages=initial, cap_triggered=bool(changed),
+                       redistributed_slots=len(changed), sampler="uniform" if self.code == "U3" else "sddr")
+            if self.code == "U3":
+                log.update(selector_note="uniform over available past tasks, including redistribution")
         self.v6_context = dict(seed=self.protocol["seed"], stage=self._v6_stage,
-                               method=self.code, sources=sources,
+                               method=self.supervision, sources=sources,
                                gates={src: x["g"] for src, x in scores.items()})

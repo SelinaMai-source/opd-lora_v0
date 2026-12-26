@@ -1,0 +1,607 @@
+{
+  "canonical_sha256": "0270e918b75339ed1ba802ffda5e91c9004ad3049427b29b2044fb1477438f1f",
+  "citb": "bf50533b5bced4c388691ecc75e26773da96b3fd",
+  "final_predictions": 1890,
+  "fit_pool": 1900,
+  "orders": {
+    "B": {
+      "file": "instrdialogpp/citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "manifest_sha256": "7d8fca17c03de5ed050d38216fcefee709eec5cd092badbb8e21263ed4b38bcf",
+      "order_sha256": "ac2ad16f02f2461049618b899428aa07d7d1d617a4d0266c58639639e65bcc49",
+      "seed": 2027,
+      "sha256": "c2398d812e01596bb22e945eb65b179b37d418eacd4e150b0276c6adae124ca5",
+      "tasks": [
+        {
+          "n_eval": 50,
+          "original_segment_id": 10,
+          "task": "task639_multi_woz_user_utterance_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 31,
+          "task": "task636_extract_and_sort_unique_alphabets_in_a_list"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 28,
+          "task": "task1203_atomic_classification_xreact"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 35,
+          "task": "task576_curiosity_dialogs_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 13,
+          "task": "task301_record_question_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 14,
+          "task": "task574_air_dialogue_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 20,
+          "task": "task864_asdiv_singleop_question_answering"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 32,
+          "task": "task848_pubmedqa_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 26,
+          "task": "task1427_country_region_in_world"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 8,
+          "task": "task1590_diplomacy_text_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 7,
+          "task": "task379_agnews_topic_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 3,
+          "task": "task611_mutual_multi_turn_dialogue"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 2,
+          "task": "task1714_convai3_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 34,
+          "task": "task1607_ethos_text_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 37,
+          "task": "task1603_smcalflow_sentence_generation"
+        },
+        {
+          "n_eval": 48,
+          "original_segment_id": 6,
+          "task": "task459_matres_static_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 12,
+          "task": "task1151_swap_max_min"
+        },
+        {
+          "n_eval": 42,
+          "original_segment_id": 0,
+          "task": "task1549_wiqa_answer_generation_missing_step"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 9,
+          "task": "task347_hybridqa_incorrect_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 33,
+          "task": "task1384_deal_or_no_dialog_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 22,
+          "task": "task573_air_dialogue_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 23,
+          "task": "task082_babi_t1_single_supporting_fact_question_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 25,
+          "task": "task1600_smcalflow_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 27,
+          "task": "task1553_cnn_dailymail_summarization"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 4,
+          "task": "task927_yelp_negative_to_positive_style_transfer"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 29,
+          "task": "task967_ruletaker_incorrect_fact_generation_based_on_given_paragraph"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 24,
+          "task": "task1729_personachat_generate_next"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 16,
+          "task": "task1713_convai3_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 18,
+          "task": "task298_storycloze_correct_end_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 15,
+          "task": "task1501_dstc3_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 36,
+          "task": "task565_circa_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 19,
+          "task": "task1730_personachat_choose_next"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 1,
+          "task": "task766_craigslist_bargains_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 30,
+          "task": "task598_cuad_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 5,
+          "task": "task1500_dstc3_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 11,
+          "task": "task1360_numer_sense_multiple_choice_qa_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 17,
+          "task": "task306_jeopardy_answer_generation_double"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 21,
+          "task": "task294_storycommonsense_motiv_text_generation"
+        }
+      ]
+    },
+    "C": {
+      "file": "instrdialogpp/citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "manifest_sha256": "1e27ecc687b347cd1fc9bdaa39ad8c0dc55959903f14bcea39f8d4d501757bb7",
+      "order_sha256": "98750856b36329a1ec4fe40754f757684350dc496e27feb5772d10f849b7efeb",
+      "seed": 2028,
+      "sha256": "39f6b2fde30d5e4114f838a6e74c9ab2af3fe7b89cdb897197065aeccb2a6239",
+      "tasks": [
+        {
+          "n_eval": 50,
+          "original_segment_id": 25,
+          "task": "task1600_smcalflow_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 20,
+          "task": "task864_asdiv_singleop_question_answering"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 33,
+          "task": "task1384_deal_or_no_dialog_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 15,
+          "task": "task1501_dstc3_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 11,
+          "task": "task1360_numer_sense_multiple_choice_qa_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 7,
+          "task": "task379_agnews_topic_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 24,
+          "task": "task1729_personachat_generate_next"
+        },
+        {
+          "n_eval": 42,
+          "original_segment_id": 0,
+          "task": "task1549_wiqa_answer_generation_missing_step"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 19,
+          "task": "task1730_personachat_choose_next"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 12,
+          "task": "task1151_swap_max_min"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 27,
+          "task": "task1553_cnn_dailymail_summarization"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 23,
+          "task": "task082_babi_t1_single_supporting_fact_question_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 14,
+          "task": "task574_air_dialogue_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 31,
+          "task": "task636_extract_and_sort_unique_alphabets_in_a_list"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 22,
+          "task": "task573_air_dialogue_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 2,
+          "task": "task1714_convai3_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 4,
+          "task": "task927_yelp_negative_to_positive_style_transfer"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 5,
+          "task": "task1500_dstc3_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 29,
+          "task": "task967_ruletaker_incorrect_fact_generation_based_on_given_paragraph"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 35,
+          "task": "task576_curiosity_dialogs_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 32,
+          "task": "task848_pubmedqa_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 36,
+          "task": "task565_circa_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 17,
+          "task": "task306_jeopardy_answer_generation_double"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 1,
+          "task": "task766_craigslist_bargains_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 9,
+          "task": "task347_hybridqa_incorrect_answer_generation"
+        },
+        {
+          "n_eval": 48,
+          "original_segment_id": 6,
+          "task": "task459_matres_static_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 3,
+          "task": "task611_mutual_multi_turn_dialogue"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 37,
+          "task": "task1603_smcalflow_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 26,
+          "task": "task1427_country_region_in_world"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 8,
+          "task": "task1590_diplomacy_text_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 30,
+          "task": "task598_cuad_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 18,
+          "task": "task298_storycloze_correct_end_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 13,
+          "task": "task301_record_question_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 16,
+          "task": "task1713_convai3_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 34,
+          "task": "task1607_ethos_text_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 21,
+          "task": "task294_storycommonsense_motiv_text_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 10,
+          "task": "task639_multi_woz_user_utterance_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 28,
+          "task": "task1203_atomic_classification_xreact"
+        }
+      ]
+    },
+    "D": {
+      "file": "instrdialogpp/citb_cl_38_random_tasks_train50_eval50_multiref.json",
+      "manifest_sha256": "5ebb15ddb8ae97b8067aebe5e29d558c8e0c03c321f8a8fba5f72f24728c486b",
+      "order_sha256": "199e94f18748c4409c69b95a2a6feb3b9cab94db034bb5743191678169795bab",
+      "seed": 2029,
+      "sha256": "5e30f70f1b63a591ad3bbfdf158c0a3aed1280abd7c29e7d586217a08b804de6",
+      "tasks": [
+        {
+          "n_eval": 50,
+          "original_segment_id": 32,
+          "task": "task848_pubmedqa_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 13,
+          "task": "task301_record_question_generation"
+        },
+        {
+          "n_eval": 48,
+          "original_segment_id": 6,
+          "task": "task459_matres_static_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 9,
+          "task": "task347_hybridqa_incorrect_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 21,
+          "task": "task294_storycommonsense_motiv_text_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 37,
+          "task": "task1603_smcalflow_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 5,
+          "task": "task1500_dstc3_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 33,
+          "task": "task1384_deal_or_no_dialog_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 36,
+          "task": "task565_circa_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 29,
+          "task": "task967_ruletaker_incorrect_fact_generation_based_on_given_paragraph"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 23,
+          "task": "task082_babi_t1_single_supporting_fact_question_generation"
+        },
+        {
+          "n_eval": 42,
+          "original_segment_id": 0,
+          "task": "task1549_wiqa_answer_generation_missing_step"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 4,
+          "task": "task927_yelp_negative_to_positive_style_transfer"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 10,
+          "task": "task639_multi_woz_user_utterance_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 3,
+          "task": "task611_mutual_multi_turn_dialogue"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 34,
+          "task": "task1607_ethos_text_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 17,
+          "task": "task306_jeopardy_answer_generation_double"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 22,
+          "task": "task573_air_dialogue_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 27,
+          "task": "task1553_cnn_dailymail_summarization"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 19,
+          "task": "task1730_personachat_choose_next"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 26,
+          "task": "task1427_country_region_in_world"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 7,
+          "task": "task379_agnews_topic_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 8,
+          "task": "task1590_diplomacy_text_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 35,
+          "task": "task576_curiosity_dialogs_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 18,
+          "task": "task298_storycloze_correct_end_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 15,
+          "task": "task1501_dstc3_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 11,
+          "task": "task1360_numer_sense_multiple_choice_qa_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 24,
+          "task": "task1729_personachat_generate_next"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 20,
+          "task": "task864_asdiv_singleop_question_answering"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 1,
+          "task": "task766_craigslist_bargains_classification"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 30,
+          "task": "task598_cuad_answer_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 16,
+          "task": "task1713_convai3_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 31,
+          "task": "task636_extract_and_sort_unique_alphabets_in_a_list"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 14,
+          "task": "task574_air_dialogue_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 25,
+          "task": "task1600_smcalflow_sentence_generation"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 28,
+          "task": "task1203_atomic_classification_xreact"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 12,
+          "task": "task1151_swap_max_min"
+        },
+        {
+          "n_eval": 50,
+          "original_segment_id": 2,
+          "task": "task1714_convai3_sentence_generation"
+        }
+      ]
+    }
+  },
+  "split_overlap": 0,
+  "stream": "instrdialogpp"
+}

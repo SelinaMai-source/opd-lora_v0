@@ -833,12 +833,16 @@ class CeOpsdReplayMethod(CeOpsdMethod):
         norm = self.cfg.get("eval_normalization") if isinstance(self.cfg.get("eval_normalization"), dict) else {}
         model_cfg = self.cfg.get("model") if isinstance(self.cfg.get("model"), dict) else {}
         max_new = int(model_cfg.get("gen_max_new_tokens", 64))
+        probes = {} if self.cfg.get("v6_final") else None
         per_seg = score_holdout_map(
             model,
             self._holdouts,
             normalization_cfg=norm,
             max_new_tokens=max_new,
+            probes=probes,
         )
+        if probes is not None:
+            self._last_audit["v6_probes"] = probes
         rows, mean_f, best = forgetting_from_accuracies(per_seg, self._holdout_best)
         self._holdout_best = best
         self._forgetting_by_segment = {int(row["segment_id"]): float(row["forgetting"]) for row in rows}
