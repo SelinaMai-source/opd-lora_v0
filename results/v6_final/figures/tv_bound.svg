@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" width="460.8pt" height="220.16pt" role="img" aria-labelledby="title desc">
+<title id="title">One-probe sensitivity of the sampling distribution</title><desc id="desc">Total variation after changing one monitor observation, compared with the theoretical bound.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect width="720" height="344" fill="white"/>
+<text x="10" y="22" font-size="18" text-anchor="start" fill="#142b40" font-weight="bold">One-probe sensitivity of the sampling distribution</text>
+<text x="10" y="45" font-size="13" text-anchor="start" fill="#41596a">Initial weights before slot allocation    •    Five probes per task    •    Controlled v6 runs</text>
+<text x="39" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">τ</text>
+<text x="94" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">a</text>
+<text x="179" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Flips</text>
+<text x="432" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Mean</text>
+<text x="498" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">P95</text>
+<text x="561" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Max</text>
+<text x="627" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Bound</text>
+<text x="706" y="74" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Breaches</text>
+<text x="280" y="74" font-size="13" text-anchor="middle" fill="#142b40" font-weight="bold">Total variation</text>
+<path d="M10 83L710 83" stroke="#41596a" stroke-width="1"/>
+<text x="39" y="105" font-size="13" text-anchor="end" fill="#142b40">0.1</text>
+<text x="94" y="105" font-size="13" text-anchor="end" fill="#142b40">0.75</text>
+<text x="179" y="105" font-size="13" text-anchor="end" fill="#142b40">104,280</text>
+<text x="432" y="105" font-size="13" text-anchor="end" fill="#142b40">0.0437</text>
+<text x="498" y="105" font-size="13" text-anchor="end" fill="#142b40">0.2623</text>
+<text x="561" y="105" font-size="13" text-anchor="end" fill="#142b40">0.3466</text>
+<text x="627" y="105" font-size="13" text-anchor="end" fill="#142b40">0.3466</text>
+<text x="706" y="105" font-size="13" text-anchor="end" fill="#142b40">0</text>
+<path d="M10 118L710 118" stroke="#d1dce3" stroke-width="1"/>
+<text x="39" y="140" font-size="13" text-anchor="end" fill="#142b40">0.1</text>
+<text x="94" y="140" font-size="13" text-anchor="end" fill="#142b40">1</text>
+<text x="179" y="140" font-size="13" text-anchor="end" fill="#142b40">1,170</text>
+<text x="432" y="140" font-size="13" text-anchor="end" fill="#142b40">0.0976</text>
+<text x="498" y="140" font-size="13" text-anchor="end" fill="#142b40">0.3921</text>
+<text x="561" y="140" font-size="13" text-anchor="end" fill="#142b40">0.4521</text>
+<text x="627" y="140" font-size="13" text-anchor="end" fill="#142b40">0.4621</text>
+<text x="706" y="140" font-size="13" text-anchor="end" fill="#142b40">0</text>
+<path d="M10 153L710 153" stroke="#d1dce3" stroke-width="1"/>
+<text x="39" y="175" font-size="13" text-anchor="end" fill="#142b40">0.2</text>
+<text x="94" y="175" font-size="13" text-anchor="end" fill="#142b40">0.75</text>
+<text x="179" y="175" font-size="13" text-anchor="end" fill="#142b40">93,765</text>
+<text x="432" y="175" font-size="13" text-anchor="end" fill="#142b40">0.0251</text>
+<text x="498" y="175" font-size="13" text-anchor="end" fill="#142b40">0.1109</text>
+<text x="561" y="175" font-size="13" text-anchor="end" fill="#142b40">0.1837</text>
+<text x="627" y="175" font-size="13" text-anchor="end" fill="#142b40">0.1837</text>
+<text x="706" y="175" font-size="13" text-anchor="end" fill="#142b40">0</text>
+<path d="M10 188L710 188" stroke="#d1dce3" stroke-width="1"/>
+<text x="39" y="210" font-size="13" text-anchor="end" fill="#142b40">0.2</text>
+<text x="94" y="210" font-size="13" text-anchor="end" fill="#142b40">1</text>
+<text x="179" y="210" font-size="13" text-anchor="end" fill="#142b40">1,140</text>
+<text x="432" y="210" font-size="13" text-anchor="end" fill="#142b40">0.0534</text>
+<text x="498" y="210" font-size="13" text-anchor="end" fill="#142b40">0.2046</text>
+<text x="561" y="210" font-size="13" text-anchor="end" fill="#142b40">0.2446</text>
+<text x="627" y="210" font-size="13" text-anchor="end" fill="#142b40">0.2449</text>
+<text x="706" y="210" font-size="13" text-anchor="end" fill="#142b40">0</text>
+<path d="M10 223L710 223" stroke="#d1dce3" stroke-width="1"/>
+<text x="39" y="245" font-size="13" text-anchor="end" fill="#142b40">—</text>
+<text x="94" y="245" font-size="13" text-anchor="end" fill="#142b40">0</text>
+<text x="179" y="245" font-size="13" text-anchor="end" fill="#142b40">31,635</text>
+<text x="432" y="245" font-size="13" text-anchor="end" fill="#142b40">0.0000</text>
+<text x="498" y="245" font-size="13" text-anchor="end" fill="#142b40">0.0000</text>
+<text x="561" y="245" font-size="13" text-anchor="end" fill="#142b40">0.0000</text>
+<text x="627" y="245" font-size="13" text-anchor="end" fill="#142b40">0.0000</text>
+<text x="706" y="245" font-size="13" text-anchor="end" fill="#142b40">0</text>
+<path d="M10 258L710 258" stroke="#d1dce3" stroke-width="1"/>
+<path d="M195 84L195 258" stroke="#d1dce3" stroke-width="1"/>
+<text x="195" y="277" font-size="12" text-anchor="middle" fill="#41596a">0.00</text>
+<path d="M279 84L279 258" stroke="#d1dce3" stroke-width="1"/>
+<text x="279" y="277" font-size="12" text-anchor="middle" fill="#41596a">0.25</text>
+<path d="M363 84L363 258" stroke="#d1dce3" stroke-width="1"/>
+<text x="363" y="277" font-size="12" text-anchor="middle" fill="#41596a">0.50</text>
+<path d="M311.454 88L311.454 112" stroke="#142b40" stroke-width="2"/>
+<path d="M195 95L283.126 95" stroke="#006593" stroke-width="5"/>
+<circle cx="311.454" cy="105" r="3.5" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<path d="M350.271 123L350.271 147" stroke="#142b40" stroke-width="2"/>
+<path d="M195 130L326.729 130" stroke="#006593" stroke-width="5"/>
+<circle cx="346.918" cy="140" r="3.5" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<path d="M256.72 158L256.72 182" stroke="#142b40" stroke-width="2"/>
+<path d="M195 165L232.249 165" stroke="#006593" stroke-width="5"/>
+<circle cx="256.72" cy="175" r="3.5" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<path d="M277.293 193L277.293 217" stroke="#142b40" stroke-width="2"/>
+<path d="M195 200L263.749 200" stroke="#006593" stroke-width="5"/>
+<circle cx="277.179" cy="210" r="3.5" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<path d="M195 228L195 252" stroke="#142b40" stroke-width="2"/>
+<path d="M195 235L195 235" stroke="#006593" stroke-width="5"/>
+<circle cx="195" cy="245" r="3.5" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<path d="M12 301L37 301" stroke="#006593" stroke-width="5"/>
+<text x="46" y="306" font-size="13" text-anchor="start" fill="#142b40">P95</text>
+<circle cx="115" cy="301" r="3.5" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="126" y="306" font-size="13" text-anchor="start" fill="#142b40">Maximum</text>
+<path d="M226 293L226 309" stroke="#142b40" stroke-width="2"/>
+<text x="238" y="306" font-size="13" text-anchor="start" fill="#142b40">Bound = a tanh(1 / (20τ))</text>
+<text x="10" y="330" font-size="13" text-anchor="start" fill="#41596a">a is the softmax mass. Uniform U3 has a = 0. Breaches use a tolerance of 10⁻¹².</text>
+</g></svg>

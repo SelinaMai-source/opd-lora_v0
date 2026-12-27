@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 422" width="230.4pt" height="270.08pt" role="img" aria-labelledby="title desc">
+<title id="title">C+ against uniform replay</title><desc id="desc">Paired gains against U3 in final accuracy and Tail4 on Llama 3.1 8B.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect width="360" height="422" fill="white"/>
+<text x="10" y="22" font-size="18" text-anchor="start" fill="#142b40" font-weight="bold">C+ against uniform replay</text>
+<text x="10" y="43" font-size="13" text-anchor="start" fill="#41596a">Llama 3.1 8B    •    U3 draws tasks uniformly.</text>
+<text x="10" y="67" font-size="13" text-anchor="start" fill="#41596a">Seed</text>
+<circle cx="68" cy="62" r="3.7" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<text x="79" y="67" font-size="13" text-anchor="start" fill="#142b40">456</text>
+<rect x="140.3" y="58.3" width="7.4" height="7.4" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<text x="155" y="67" font-size="13" text-anchor="start" fill="#142b40">42</text>
+<path d="M214 57.56l4.144 7.4h-8.288Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="225" y="67" font-size="13" text-anchor="start" fill="#142b40">789</text>
+<text x="10" y="96" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">Final accuracy    C+ − U3</text>
+<text x="350" y="96" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Mean</text>
+<path d="M67 105L67 206" stroke="#d1dce3" stroke-width="1"/>
+<text x="67" y="222" font-size="12" text-anchor="middle" fill="#41596a">−12</text>
+<path d="M119 105L119 206" stroke="#d1dce3" stroke-width="1"/>
+<text x="119" y="222" font-size="12" text-anchor="middle" fill="#41596a">−6</text>
+<path d="M171 105L171 206" stroke="#41596a" stroke-width="1.6"/>
+<text x="171" y="222" font-size="12" text-anchor="middle" fill="#41596a">0</text>
+<path d="M223 105L223 206" stroke="#d1dce3" stroke-width="1"/>
+<text x="223" y="222" font-size="12" text-anchor="middle" fill="#41596a">6</text>
+<path d="M275 105L275 206" stroke="#d1dce3" stroke-width="1"/>
+<text x="275" y="222" font-size="12" text-anchor="middle" fill="#41596a">12</text>
+<text x="10" y="127" font-size="13" text-anchor="start" fill="#142b40">Order B</text>
+<circle cx="172.854" cy="113" r="3" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="173.189" y="119" width="6" height="6" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M141.139 127.4l3.36 6h-6.72Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="127" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">−0.88</text>
+<text x="10" y="160" font-size="13" text-anchor="start" fill="#142b40">Order C</text>
+<circle cx="190.462" cy="146" r="3" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="143.108" y="152" width="6" height="6" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M79.5113 160.4l3.36 6h-6.72Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="160" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">−3.73</text>
+<text x="10" y="193" font-size="13" text-anchor="start" fill="#142b40">Order D</text>
+<circle cx="232.231" cy="179" r="3" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="167.661" y="185" width="6" height="6" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M157.446 193.4l3.36 6h-6.72Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="193" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">+1.82</text>
+<text x="10" y="244" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">Tail4 forgetting    U3 − C+</text>
+<text x="350" y="244" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">Mean</text>
+<path d="M67 253L67 354" stroke="#d1dce3" stroke-width="1"/>
+<text x="67" y="370" font-size="12" text-anchor="middle" fill="#41596a">−40</text>
+<path d="M119 253L119 354" stroke="#d1dce3" stroke-width="1"/>
+<text x="119" y="370" font-size="12" text-anchor="middle" fill="#41596a">−20</text>
+<path d="M171 253L171 354" stroke="#41596a" stroke-width="1.6"/>
+<text x="171" y="370" font-size="12" text-anchor="middle" fill="#41596a">0</text>
+<path d="M223 253L223 354" stroke="#d1dce3" stroke-width="1"/>
+<text x="223" y="370" font-size="12" text-anchor="middle" fill="#41596a">20</text>
+<path d="M275 253L275 354" stroke="#d1dce3" stroke-width="1"/>
+<text x="275" y="370" font-size="12" text-anchor="middle" fill="#41596a">40</text>
+<text x="10" y="275" font-size="13" text-anchor="start" fill="#142b40">Order B</text>
+<circle cx="183.079" cy="261" r="3" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="174.74" y="267" width="6" height="6" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M104.7 275.4l3.36 6h-6.72Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="275" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">−6.09</text>
+<text x="10" y="308" font-size="13" text-anchor="start" fill="#142b40">Order C</text>
+<circle cx="192.814" cy="294" r="3" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="155.271" y="300" width="6" height="6" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M70.4667 308.4l3.36 6h-6.72Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="308" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">−11.72</text>
+<text x="10" y="341" font-size="13" text-anchor="start" fill="#142b40">Order D</text>
+<circle cx="272.183" cy="327" r="3" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="191.4" y="333" width="6" height="6" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M172.3 341.4l3.36 6h-6.72Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="341" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">+16.14</text>
+<path d="M10 379L350 379" stroke="#d1dce3" stroke-width="1"/>
+<text x="10" y="396" font-size="13" text-anchor="start" fill="#41596a">Positive values favor C+ in both panels.</text>
+<text x="10" y="414" font-size="13" text-anchor="start" fill="#41596a">All differences are in percentage points.</text>
+</g></svg>

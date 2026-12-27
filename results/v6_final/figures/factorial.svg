@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="460.8pt" height="244.48pt" role="img" aria-labelledby="title desc">
+<title id="title">Replay sampling and distillation</title><desc id="desc">Final accuracy and paired sampling effects for each Llama task order.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect width="720" height="382" fill="white"/>
+<text x="10" y="22" font-size="18" text-anchor="start" fill="#142b40" font-weight="bold">Replay sampling and distillation</text>
+<text x="10" y="44" font-size="13" text-anchor="start" fill="#41596a">Llama 3.1 8B    •    Final accuracy (%)    •    Mean ± sample SD over seeds 456, 42 and 789</text>
+<text x="10" y="123" font-size="14" text-anchor="start" fill="#142b40" font-weight="bold">CE</text>
+<text x="10" y="141" font-size="13" text-anchor="start" fill="#41596a">C  /  C+</text>
+<text x="10" y="176" font-size="14" text-anchor="start" fill="#142b40" font-weight="bold">CE + OPSD</text>
+<text x="10" y="194" font-size="13" text-anchor="start" fill="#41596a">D  /  D+</text>
+<text x="10" y="225" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">Paired effects (pp)</text>
+<text x="193" y="225" font-size="13" text-anchor="start" fill="#41596a">The interaction is (D+ − D) − (C+ − C).</text>
+<path d="M10 234L710 234" stroke="#d1dce3" stroke-width="1"/>
+<text x="10" y="256" font-size="13" text-anchor="start" fill="#142b40">C+ − C</text>
+<text x="10" y="286" font-size="13" text-anchor="start" fill="#142b40">D+ − D</text>
+<text x="10" y="316" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">Interaction</text>
+<text x="225" y="69" font-size="15" text-anchor="middle" fill="#142b40" font-weight="bold">Order B</text>
+<text x="179" y="92" font-size="13" text-anchor="middle" fill="#41596a">Original</text>
+<text x="271" y="92" font-size="13" text-anchor="middle" fill="#41596a">Stabilized</text>
+<rect x="134" y="100" width="90" height="51" fill="#f1f4f6"/>
+<text x="179" y="121" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">39.14</text>
+<text x="179" y="140" font-size="13" text-anchor="middle" fill="#41596a">± 5.98</text>
+<rect x="226" y="100" width="90" height="51" fill="#dbeef7"/>
+<text x="271" y="121" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">41.58</text>
+<text x="271" y="140" font-size="13" text-anchor="middle" fill="#41596a">± 2.13</text>
+<rect x="134" y="153" width="90" height="51" fill="#f1f4f6"/>
+<text x="179" y="174" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">39.12</text>
+<text x="179" y="193" font-size="13" text-anchor="middle" fill="#41596a">± 2.60</text>
+<rect x="226" y="153" width="90" height="51" fill="#dbeef7"/>
+<text x="271" y="174" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">39.92</text>
+<text x="271" y="193" font-size="13" text-anchor="middle" fill="#41596a">± 1.91</text>
+<path d="M199 238L199 324" stroke="#41596a" stroke-width="1"/>
+<path d="M199 251L234.29 251" stroke="#006593" stroke-width="5"/>
+<circle cx="234.29" cy="251" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="315" y="256" font-size="13" text-anchor="end" fill="#142b40">+2.43</text>
+<path d="M199 281L210.59 281" stroke="#b13d13" stroke-width="5"/>
+<circle cx="210.59" cy="281" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="315" y="286" font-size="13" text-anchor="end" fill="#142b40">+0.80</text>
+<path d="M199 311L175.3 311" stroke="#142b40" stroke-width="5"/>
+<circle cx="175.3" cy="311" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="315" y="316" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">−1.63</text>
+<text x="141" y="340" font-size="12" text-anchor="middle" fill="#41596a">−4</text>
+<text x="199" y="340" font-size="12" text-anchor="middle" fill="#41596a">0</text>
+<text x="257" y="340" font-size="12" text-anchor="middle" fill="#41596a">4</text>
+<text x="420" y="69" font-size="15" text-anchor="middle" fill="#142b40" font-weight="bold">Order C</text>
+<text x="374" y="92" font-size="13" text-anchor="middle" fill="#41596a">Original</text>
+<text x="466" y="92" font-size="13" text-anchor="middle" fill="#41596a">Stabilized</text>
+<rect x="329" y="100" width="90" height="51" fill="#f1f4f6"/>
+<text x="374" y="121" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">40.48</text>
+<text x="374" y="140" font-size="13" text-anchor="middle" fill="#41596a">± 2.95</text>
+<rect x="421" y="100" width="90" height="51" fill="#dbeef7"/>
+<text x="466" y="121" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">36.49</text>
+<text x="466" y="140" font-size="13" text-anchor="middle" fill="#41596a">± 6.56</text>
+<rect x="329" y="153" width="90" height="51" fill="#f1f4f6"/>
+<text x="374" y="174" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">42.56</text>
+<text x="374" y="193" font-size="13" text-anchor="middle" fill="#41596a">± 1.85</text>
+<rect x="421" y="153" width="90" height="51" fill="#dbeef7"/>
+<text x="466" y="174" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">40.88</text>
+<text x="466" y="193" font-size="13" text-anchor="middle" fill="#41596a">± 0.59</text>
+<path d="M394 238L394 324" stroke="#41596a" stroke-width="1"/>
+<path d="M394 251L336.112 251" stroke="#006593" stroke-width="5"/>
+<circle cx="336.112" cy="251" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="510" y="256" font-size="13" text-anchor="end" fill="#142b40">−3.99</text>
+<path d="M394 281L369.615 281" stroke="#b13d13" stroke-width="5"/>
+<circle cx="369.615" cy="281" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="510" y="286" font-size="13" text-anchor="end" fill="#142b40">−1.68</text>
+<path d="M394 311L427.503 311" stroke="#142b40" stroke-width="5"/>
+<circle cx="427.503" cy="311" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="510" y="316" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">+2.31</text>
+<text x="336" y="340" font-size="12" text-anchor="middle" fill="#41596a">−4</text>
+<text x="394" y="340" font-size="12" text-anchor="middle" fill="#41596a">0</text>
+<text x="452" y="340" font-size="12" text-anchor="middle" fill="#41596a">4</text>
+<text x="615" y="69" font-size="15" text-anchor="middle" fill="#142b40" font-weight="bold">Order D</text>
+<text x="569" y="92" font-size="13" text-anchor="middle" fill="#41596a">Original</text>
+<text x="661" y="92" font-size="13" text-anchor="middle" fill="#41596a">Stabilized</text>
+<rect x="524" y="100" width="90" height="51" fill="#f1f4f6"/>
+<text x="569" y="121" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">43.36</text>
+<text x="569" y="140" font-size="13" text-anchor="middle" fill="#41596a">± 0.80</text>
+<rect x="616" y="100" width="90" height="51" fill="#dbeef7"/>
+<text x="661" y="121" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">41.42</text>
+<text x="661" y="140" font-size="13" text-anchor="middle" fill="#41596a">± 2.99</text>
+<rect x="524" y="153" width="90" height="51" fill="#f1f4f6"/>
+<text x="569" y="174" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">42.17</text>
+<text x="569" y="193" font-size="13" text-anchor="middle" fill="#41596a">± 1.66</text>
+<rect x="616" y="153" width="90" height="51" fill="#dbeef7"/>
+<text x="661" y="174" font-size="17" text-anchor="middle" fill="#142b40" font-weight="bold">41.82</text>
+<text x="661" y="193" font-size="13" text-anchor="middle" fill="#41596a">± 1.33</text>
+<path d="M589 238L589 324" stroke="#41596a" stroke-width="1"/>
+<path d="M589 251L560.828 251" stroke="#006593" stroke-width="5"/>
+<circle cx="560.828" cy="251" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="705" y="256" font-size="13" text-anchor="end" fill="#142b40">−1.94</text>
+<path d="M589 281L583.876 281" stroke="#b13d13" stroke-width="5"/>
+<circle cx="583.876" cy="281" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="705" y="286" font-size="13" text-anchor="end" fill="#142b40">−0.35</text>
+<path d="M589 311L612.048 311" stroke="#142b40" stroke-width="5"/>
+<circle cx="612.048" cy="311" r="2" stroke="#142b40" stroke-width="1.5" fill="#142b40"/>
+<text x="705" y="316" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">+1.59</text>
+<text x="531" y="340" font-size="12" text-anchor="middle" fill="#41596a">−4</text>
+<text x="589" y="340" font-size="12" text-anchor="middle" fill="#41596a">0</text>
+<text x="647" y="340" font-size="12" text-anchor="middle" fill="#41596a">4</text>
+<path d="M10 350L710 350" stroke="#d1dce3" stroke-width="1"/>
+<text x="10" y="370" font-size="13" text-anchor="start" fill="#41596a">Original SDDR uses τ = 0.1. Stabilized SDDR uses τ = 0.2 with Cap3. D and D+ distil replay only.</text>
+</g></svg>

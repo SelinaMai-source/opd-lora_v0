@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="230.4pt" height="230.4pt" role="img" aria-labelledby="title desc">
+<title id="title">Replay ablation by model</title><desc id="desc">Order B accuracy for the two components alone and together, and the paired Qwen check.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect width="360" height="360" fill="white"/>
+<text x="10" y="22" font-size="18" text-anchor="start" fill="#142b40" font-weight="bold">Replay ablation by model</text>
+<text x="10" y="44" font-size="13" text-anchor="start" fill="#41596a">Order B    •    Final accuracy (%)</text>
+<text x="10" y="68" font-size="13" text-anchor="start" fill="#41596a">Seed</text>
+<circle cx="68" cy="63" r="3.7" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<text x="79" y="68" font-size="13" text-anchor="start" fill="#142b40">456</text>
+<rect x="140.3" y="59.3" width="7.4" height="7.4" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<text x="155" y="68" font-size="13" text-anchor="start" fill="#142b40">42</text>
+<path d="M214 58.56l4.144 7.4h-8.288Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="225" y="68" font-size="13" text-anchor="start" fill="#142b40">789</text>
+<path d="M88 98L88 292" stroke="#d1dce3" stroke-width="1"/>
+<text x="88" y="309" font-size="12" text-anchor="middle" fill="#41596a">32</text>
+<path d="M123 98L123 292" stroke="#d1dce3" stroke-width="1"/>
+<text x="123" y="309" font-size="12" text-anchor="middle" fill="#41596a">36</text>
+<path d="M158 98L158 292" stroke="#d1dce3" stroke-width="1"/>
+<text x="158" y="309" font-size="12" text-anchor="middle" fill="#41596a">40</text>
+<path d="M193 98L193 292" stroke="#d1dce3" stroke-width="1"/>
+<text x="193" y="309" font-size="12" text-anchor="middle" fill="#41596a">44</text>
+<path d="M228 98L228 292" stroke="#d1dce3" stroke-width="1"/>
+<text x="228" y="309" font-size="12" text-anchor="middle" fill="#41596a">48</text>
+<rect x="9" y="77" width="342" height="23" fill="#edf2f4"/>
+<text x="12" y="93" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">Llama 3.1 8B</text>
+<text x="347" y="93" font-size="13" text-anchor="end" fill="#142b40">Mean ± SD</text>
+<text x="10" y="121" font-size="13" text-anchor="start" fill="#142b40">C</text>
+<circle cx="103.008" cy="109" r="2.9" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="203.686" y="114.1" width="5.8" height="5.8" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M141.868 121.52l3.248 5.8h-6.496Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="121" font-size="13" text-anchor="end" fill="#142b40">39.14 ± 5.98</text>
+<text x="10" y="148" font-size="13" text-anchor="start" fill="#142b40">Temp-only</text>
+<circle cx="129.096" cy="136" r="2.9" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="162.981" y="141.1" width="5.8" height="5.8" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M139.79 148.52l3.248 5.8h-6.496Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="148" font-size="13" text-anchor="end" fill="#142b40">38.51 ± 2.16</text>
+<text x="10" y="175" font-size="13" text-anchor="start" fill="#142b40">Cap-only</text>
+<circle cx="165.234" cy="163" r="2.9" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="155.092" y="168.1" width="5.8" height="5.8" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M148.038 175.52l3.248 5.8h-6.496Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="175" font-size="13" text-anchor="end" fill="#142b40">39.90 ± 0.99</text>
+<text x="10" y="202" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">C+</text>
+<circle cx="178.28" cy="190" r="2.9" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="183.376" y="195.1" width="5.8" height="5.8" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M150.793 202.52l3.248 5.8h-6.496Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="202" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">41.58 ± 2.13</text>
+<rect x="9" y="209" width="342" height="23" fill="#edf2f4"/>
+<text x="12" y="225" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">Qwen2.5 7B</text>
+<text x="347" y="225" font-size="13" text-anchor="end" fill="#142b40">Mean ± SD</text>
+<text x="10" y="253" font-size="13" text-anchor="start" fill="#142b40">C</text>
+<circle cx="204.28" cy="241" r="2.9" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="186.429" y="246.1" width="5.8" height="5.8" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M170.377 253.52l3.248 5.8h-6.496Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="253" font-size="13" text-anchor="end" fill="#142b40">43.43 ± 1.94</text>
+<text x="10" y="280" font-size="13" text-anchor="start" fill="#142b40" font-weight="bold">C+</text>
+<circle cx="197.005" cy="268" r="2.9" stroke="#006593" stroke-width="1.5" fill="#006593"/>
+<rect x="193.198" y="273.1" width="5.8" height="5.8" stroke="#142b40" stroke-width="1.5" fill="white"/>
+<path d="M197.304 280.52l3.248 5.8h-6.496Z" stroke="#b13d13" stroke-width="1.5" fill="#b13d13"/>
+<text x="350" y="280" font-size="13" text-anchor="end" fill="#142b40" font-weight="bold">44.43 ± 0.07</text>
+<path d="M10 317L350 317" stroke="#d1dce3" stroke-width="1"/>
+<text x="10" y="335" font-size="13" text-anchor="start" fill="#41596a">C uses τ = 0.1. Temp-only raises τ to 0.2.</text>
+<text x="10" y="352" font-size="13" text-anchor="start" fill="#41596a">Cap-only adds Cap3. C+ uses both.</text>
+</g></svg>
